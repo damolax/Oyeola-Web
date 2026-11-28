@@ -94,5 +94,18 @@
       "Regional language and imagery reinforce the rural market.",
       "Listing detail supports a more informed enquiry."
     ]
+  },
+  {
+    "slug": "forma-health",
+    "name": "Forma Health",
+    "category": "Clinic & Health",
+    "url": "https://formahealth.ca/",
+    "lead": "A Toronto healthcare website presenting a precision-medicine practice, its clinical approach and founding-member waitlist.",
+    "headline": "Precision care, clearly presented.",
+    "notes": [
+      "Clinical service information",
+      "Membership and FAQs",
+      "Waitlist journey"
+    ]
   }
 ]
