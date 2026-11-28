@@ -1,0 +1,30 @@
+{
+  "slug": "forma-health",
+  "name": "Forma Health",
+  "classification": "external website study; authorship not confirmed",
+  "source": "https://formahealth.ca/",
+  "captures": {
+    "home": {
+      "file": "assets/industry-captures/forma-health/home.webp",
+      "width": 1440,
+      "height": 920,
+      "bytes": 89782,
+      "title": "Forma Health — Precision Medicine for Long-Term Metabolic Health",
+      "source": "https://formahealth.ca/"
+    },
+    "mobile": {
+      "file": "assets/industry-captures/forma-health/mobile.webp",
+      "width": 390,
+      "height": 844,
+      "bytes": 41030,
+      "title": "Forma Health — Precision Medicine for Long-Term Metabolic Health",
+      "source": "https://formahealth.ca/"
+    }
+  },
+  "mockup": {
+    "file": "assets/industry-captures/forma-health/mockup.webp",
+    "width": 1920,
+    "height": 1280,
+    "bytes": 97646
+  }
+}
