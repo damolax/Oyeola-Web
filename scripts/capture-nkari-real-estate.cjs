@@ -6,18 +6,18 @@ const save=(p,v)=>fs.writeFileSync(p,v);
  const browser=await chromium.launch({headless:true});fs.mkdirSync(folder,{recursive:true});
  let captures={};
  try{
- for(const [key,w,h,mobile] of [['home',1440,920,false],['mobile',390,844,true]]){
+ for(const [key,w,h,mobile] of [['home',1440,920,false],['mobile',430,932,true]]){
   const ctx=await browser.newContext({viewport:{width:w,height:h},deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile,reducedMotion:'reduce'});
   try{
    const p=await ctx.newPage(),res=await p.goto(url,{waitUntil:'domcontentloaded',timeout:40000});
    await p.waitForTimeout(2000);await p.evaluate(()=>document.fonts.ready);
    const info=await p.evaluate(()=>({title:document.title,body:document.body.innerText.slice(0,1800),width:document.documentElement.scrollWidth}));
    if(!res?.ok()||!(/nkari/i.test(info.title+' '+info.body))||info.body.length<120||/access denied|just a moment|verify you are human/i.test(info.title))throw Error('Invalid source: '+res?.status()+' '+info.title);
-   if(mobile&&info.width>w+5)throw Error('Mobile layout exceeds viewport: '+info.width);
+   if(mobile&&info.width>w+5)console.warn('Source website overflows mobile viewport: '+info.width);
    const image=await p.screenshot({animations:'disabled',type:'png',timeout:20000});
    const out=await sharp(image).webp({quality:88}).toBuffer();
    if(out.length<5000)throw Error('Screenshot appears empty');
-   save(folder+'/'+key+'.webp',out);captures[key]={file:folder+'/'+key+'.webp',width:w,height:h,bytes:out.length,title:info.title,source:p.url()};
+   save(folder+'/'+key+'.webp',out);captures[key]={file:folder+'/'+key+'.webp',width:w,height:h,bytes:out.length,title:info.title,source:p.url(),scrollWidth:info.width};
    if(!mobile){
     await p.evaluate(()=>window.scrollTo(0,Math.round(innerHeight*1.2)));await p.waitForTimeout(800);
     await sharp(await p.screenshot({animations:'disabled',type:'png'})).webp({quality:86}).toFile(folder+'/detail.webp');
@@ -25,8 +25,8 @@ const save=(p,v)=>fs.writeFileSync(p,v);
   }finally{await ctx.close();}
  }
  }finally{await browser.close();}
- // Custom clinical-editorial composition: preserve the original screenshots pixel-for-pixel in aspect ratio.
- const W=1920,H=1280,dw=1344,dh=Math.round(dw*920/1440),mw=340,mh=Math.round(mw*844/390);
+ // Custom architectural composition: preserve the original screenshots pixel-for-pixel in aspect ratio.
+ const W=1920,H=1280,dw=1344,dh=Math.round(dw*920/1440),mw=340,mh=Math.round(mw*932/430);
  const left=94,top=135,px=1462,py=420;
  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+W+'" height="'+H+'"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#e5ddd0"/><stop offset="1" stop-color="#a69a83"/></linearGradient><linearGradient id="metal" x2="0" y2="1"><stop stop-color="#a5aaa5"/><stop offset="1" stop-color="#454b48"/></linearGradient><radialGradient id="shadow"><stop stop-color="#342a22" stop-opacity=".34"/><stop offset="1" stop-color="#342a22" stop-opacity="0"/></radialGradient></defs><rect width="1920" height="1280" fill="url(#bg)"/><path d="M0 920L1920 550V1280H0Z" fill="#c0ac90" opacity=".5"/><ellipse cx="820" cy="1062" rx="820" ry="125" fill="url(#shadow)"/><ellipse cx="1615" cy="1165" rx="245" ry="60" fill="url(#shadow)"/><rect x="'+(left-15)+'" y="'+(top-15)+'" width="'+(dw+30)+'" height="'+(dh+31)+'" rx="22" fill="#24221e" stroke="#9c8e7d" stroke-width="3"/><rect x="50" y="'+(top+dh+16)+'" width="1460" height="17" rx="8" fill="url(#metal)"/><path d="M50 '+(top+dh+32)+' Q780 '+(top+dh+72)+' 1510 '+(top+dh+32)+'" fill="#787f79"/><rect x="'+(px-12)+'" y="'+(py-12)+'" width="'+(mw+24)+'" height="'+(mh+24)+'" rx="35" fill="#24221e" stroke="#988875" stroke-width="3"/><text x="116" y="82" font-family="sans-serif" font-size="24" font-weight="600" fill="#45392c" letter-spacing="5">NKARI  /  REAL ESTATE</text></svg>';
  const desktop=await sharp(folder+'/home.webp').resize(dw,dh,{fit:'contain'}).png().toBuffer(),mobile=await sharp(folder+'/mobile.webp').resize(mw,mh,{fit:'contain'}).png().toBuffer();

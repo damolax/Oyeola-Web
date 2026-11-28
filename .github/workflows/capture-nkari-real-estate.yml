@@ -17,11 +17,11 @@ jobs:
       - run: |
           npm install --no-save --no-package-lock playwright sharp
           npx playwright install --with-deps chromium
-      - run: node scripts/capture-nkari-real-estate.cjs
+      - run: node scripts/capture-nkari-real-estate.cjs && node scripts/recompose-forma-health.cjs
       - name: Save verified website captures
         run: |
           git config user.name "Oyeola Portfolio Capture"
           git config user.email "56065632+damolax@users.noreply.github.com"
-          git add assets/industry-captures/nkari-real-estate industry-portfolios/nkari-real-estate.html industry-portfolios.html work.html sitemap.xml data/verified-industry-targets.json data/nkari-real-estate-capture.json
+          git add assets/industry-captures/forma-health/mockup.webp assets/industry-captures/nkari-real-estate industry-portfolios/nkari-real-estate.html industry-portfolios.html work.html sitemap.xml data/verified-industry-targets.json data/nkari-real-estate-capture.json
           git diff --cached --quiet || git commit -m "Add Nkari website portfolio presentation"
           git push origin HEAD:portfolio/nkari-real-estate
