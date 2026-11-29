@@ -1,0 +1,23 @@
+{
+  "recordedOn": "2026-11-29T06:13:21.052Z",
+  "report": [
+    {
+      "slug": "forma-health",
+      "source": "https://formahealth.ca/",
+      "output": "assets/industry-captures/forma-health/walkthrough.mp4",
+      "durationSeconds": 21.44,
+      "width": 1440,
+      "height": 900,
+      "bytes": 2931257
+    },
+    {
+      "slug": "nkari-real-estate",
+      "source": "https://nkari.com/",
+      "output": "assets/industry-captures/nkari-real-estate/walkthrough.mp4",
+      "durationSeconds": 21.96,
+      "width": 1440,
+      "height": 900,
+      "bytes": 3532031
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+name: Record Forma Health and Nkari walkthroughs
+on:
+  push:
+    branches: [portfolio/forma-nkari-walkthroughs]
+    paths: ['scripts/record-forma-nkari.cjs','.github/workflows/record-forma-nkari.yml']
+permissions:
+  contents: write
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser and encoder
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+          if ! command -v ffmpeg || ! command -v ffprobe; then sudo apt-get update -q && sudo apt-get install -y ffmpeg; fi
+          ffmpeg -version
+          ffprobe -version
+      - name: Record and validate both walkthroughs
+        run: node scripts/record-forma-nkari.cjs
+      - name: Save verified recordings and portfolio links
+        run: |
+          git config user.name "Oyeola Portfolio"
+          git config user.email "56065632+damolax@users.noreply.github.com"
+          git add assets/industry-captures/forma-health/walkthrough.mp4 assets/industry-captures/nkari-real-estate/walkthrough.mp4 industry-portfolios/forma-health.html industry-portfolios/nkari-real-estate.html industry-portfolios.html data/industry-walkthroughs-forma-nkari.json
+          git diff --cached --quiet || git commit -m "Add verified high-resolution Forma Health and Nkari screen recordings"
+          git push origin HEAD:portfolio/forma-nkari-walkthroughs

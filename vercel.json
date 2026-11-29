@@ -7,6 +7,96 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/case-studies/aster-bloom-klaviyo-welcome-flow.html",
+      "destination": "https://drive.google.com/drive/folders/1H3RngMQSx72rtcAOj0mcBenZ1SVWPK9V",
+      "permanent": false
+    },
+    {
+      "source": "/case-studies/aster-bloom-klaviyo-welcome-flow",
+      "destination": "https://drive.google.com/drive/folders/1H3RngMQSx72rtcAOj0mcBenZ1SVWPK9V",
+      "permanent": false
+    },
+    {
+      "source": "/additional-portfolios/automation.html",
+      "destination": "/additional-services",
+      "permanent": false
+    },
+    {
+      "source": "/additional-portfolios/automation",
+      "destination": "/additional-services",
+      "permanent": false
+    },
+    {
+      "source": "/additional-portfolios/digital-planners.html",
+      "destination": "/additional-services",
+      "permanent": false
+    },
+    {
+      "source": "/additional-portfolios/digital-planners",
+      "destination": "/additional-services",
+      "permanent": false
+    },
+    {
+      "source": "/additional-portfolios/content-video.html",
+      "destination": "/additional-services",
+      "permanent": false
+    },
+    {
+      "source": "/additional-portfolios/content-video",
+      "destination": "/additional-services",
+      "permanent": false
+    },
+    {
+      "source": "/additional-portfolios/virtual-assistance.html",
+      "destination": "/additional-services",
+      "permanent": false
+    },
+    {
+      "source": "/additional-portfolios/virtual-assistance",
+      "destination": "/additional-services",
+      "permanent": false
+    },
+    {
+      "source": "/additional-portfolios/social-post-design.html",
+      "destination": "/additional-services",
+      "permanent": false
+    },
+    {
+      "source": "/additional-portfolios/social-post-design",
+      "destination": "/additional-services",
+      "permanent": false
+    },
+    {
+      "source": "/additional-portfolios/social-media-management.html",
+      "destination": "/additional-services",
+      "permanent": false
+    },
+    {
+      "source": "/additional-portfolios/social-media-management",
+      "destination": "/additional-services",
+      "permanent": false
+    },
+    {
+      "source": "/additional-portfolios/klaviyo.html",
+      "destination": "https://drive.google.com/drive/folders/1H3RngMQSx72rtcAOj0mcBenZ1SVWPK9V",
+      "permanent": false
+    },
+    {
+      "source": "/additional-portfolios/klaviyo",
+      "destination": "https://drive.google.com/drive/folders/1H3RngMQSx72rtcAOj0mcBenZ1SVWPK9V",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
+      "source": "/industry-portfolios.html",
+      "destination": "/work",
+      "permanent": true
+    },
+    {
       "source": "/industry-portfolios/park-lane-copenhagen",
       "destination": "/industry-portfolios",
       "permanent": true
