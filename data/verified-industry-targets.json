@@ -107,5 +107,18 @@
       "Membership and FAQs",
       "Waitlist journey"
     ]
+  },
+  {
+    "slug": "nkari-real-estate",
+    "name": "Nkari Real Estate",
+    "category": "Property & Real Estate",
+    "url": "https://nkari.com/",
+    "lead": "A luxury real estate website in Abuja, bringing architectural imagery, residential developments and property enquiries together in a refined digital experience.",
+    "headline": "A distinct sense of place.",
+    "notes": [
+      "Editorial property presentation",
+      "Development discovery",
+      "Enquiry journey"
+    ]
   }
 ]

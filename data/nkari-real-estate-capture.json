@@ -1,0 +1,32 @@
+{
+  "slug": "nkari-real-estate",
+  "name": "Nkari Real Estate",
+  "classification": "external website study; authorship not confirmed",
+  "source": "https://nkari.com/",
+  "captures": {
+    "home": {
+      "file": "assets/industry-captures/nkari-real-estate/home.webp",
+      "width": 1440,
+      "height": 920,
+      "bytes": 38760,
+      "title": "Nkari Real Estate — Quiet Confidence. Enduring Value.",
+      "source": "https://nkari.com/",
+      "scrollWidth": 1440
+    },
+    "mobile": {
+      "file": "assets/industry-captures/nkari-real-estate/mobile.webp",
+      "width": 430,
+      "height": 932,
+      "bytes": 23670,
+      "title": "Nkari Real Estate — Quiet Confidence. Enduring Value.",
+      "source": "https://nkari.com/",
+      "scrollWidth": 430
+    }
+  },
+  "mockup": {
+    "file": "assets/industry-captures/nkari-real-estate/mockup.webp",
+    "width": 1920,
+    "height": 1280,
+    "bytes": 56754
+  }
+}
