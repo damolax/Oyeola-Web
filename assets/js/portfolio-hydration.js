@@ -4,7 +4,7 @@
  if(!isCase&&!list.length)return;
  if(/\/case-studies\/ah-dental-services(?:\.html)?\/?$/.test(location.pathname))return;
  const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
- const allowed=x=>{try{const u=new URL(x,location.origin);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return''}};
+ const allowed=x=>{if(typeof x!=='string'||!x.trim()||/^(?:undefined|null)$/i.test(x.trim()))return '';try{const u=new URL(x.trim(),location.origin);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return''}};
  fetch('/api/content?type=project').then(r=>r.ok?r.json():{items:[]}).then(({items=[]})=>{
   const bySlug=new Map(items.map(x=>[x.slug,x]));
   for(const a of list){if(a.querySelector('[data-oy-device-mockup]')||a.closest('.pp-grid-card,.home-work-track,.service-related-work')||a.getAttribute('href')?.includes('ah-dental-services'))continue;const m=a.getAttribute('href')?.match(/case-studies\/([^/?#]+)(?:\.html)?/);if(!m)continue;const slug=m[1].replace(/\.html$/,'');const data=bySlug.get(slug)?.data||{};const url=allowed(data.fullpage_image_url||data.hero_image_url);if(!url)continue;const image=a.querySelector('img');if(image&&image.src!==url){image.src=url;image.alt=(bySlug.get(slug)?.title||slug)+' — original project screenshot';image.style.objectPosition='top center';image.style.objectFit='contain';image.loading='lazy';}}
