@@ -3255,3 +3255,15 @@ html[data-theme="light"] .cta-band .container{padding:clamp(24px,3.8vw,44px)!imp
  .actions .btn{max-width:100%!important}
 }
 @media(max-width:360px){.footer-grid{grid-template-columns:minmax(0,1fr)!important}.footer-grid>div{grid-column:1/-1!important}}
+
+/* Milestone 4 — page-specific refinements, shared tokens retained. */
+.oy-directory-crosslink{display:flex;align-items:center;justify-content:space-between;gap:clamp(16px,3vw,36px);padding:var(--oy-card-inset,24px);margin-top:var(--oy-grid-gap,22px);background:var(--oy-panel);border:1px solid var(--oy-line);border-radius:var(--oy-radius-card,16px)}
+.oy-directory-crosslink>div{min-width:0}
+.oy-directory-crosslink h3{font-size:clamp(20px,2.2vw,28px);line-height:1.2;color:var(--oy-text);margin:0 0 8px}
+.oy-directory-crosslink p:not(.eyebrow){margin:0;color:var(--oy-muted);max-width:55ch}
+.home-work-track>.work-card img,.service-related-work article>a>img{object-fit:contain!important;object-position:center!important;background:var(--oy-panel-2,#e6ece4)}
+.home-work-track>.work-card img{aspect-ratio:16/10}
+.home-work-track>.work-card{min-width:0}
+.oy-enquiry-context{margin:12px 0 0;padding:12px 14px;border:1px solid var(--oy-line);border-radius:10px;background:var(--oy-bg-soft);color:var(--oy-text)!important;font-size:13px;line-height:1.6}
+.oy-enquiry-context[hidden]{display:none!important}
+@media(max-width:680px){.oy-directory-crosslink{align-items:flex-start;flex-direction:column}.oy-directory-crosslink>.btn{max-width:100%}}
