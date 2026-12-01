@@ -1,4 +1,4 @@
-import { getSql } from './_neon.js';
+import { getSql, logDatabaseError } from './_neon.js';
 import crypto from 'node:crypto';
 const allowedTypes=new Set(['contact','website-check','operations-check','planner-download','start-here']);
 const fallbackEmail='hello@oyeolaonline.com';
@@ -41,7 +41,7 @@ export default async function handler(req,res){
     const sql=getSql(),slug='lead-'+Date.now()+'-'+crypto.randomBytes(5).toString('hex');
     await sql`insert into cms_items(item_type,slug,title,status,featured_home,sort_order,data) values('lead',${slug},${'Lead: '+(payload.name||payload.email)},'draft',false,0,${JSON.stringify({...payload,excerpt:payload.problem||payload.desired_result||payload.email})}::jsonb)`;
     capture='neon';
-  }catch(error){console.error('Neon lead insert failed',error)}
+  }catch(error){logDatabaseError('Neon lead insert failed',error)}
   if(!capture){
     try{await deliverByEmail(payload);capture='email'}catch(error){return res.status(502).json({error:'Your enquiry could not be delivered automatically. Please email Oyeola directly.'})}
   }
