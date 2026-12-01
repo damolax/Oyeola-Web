@@ -1,10 +1,31 @@
 import { neon } from '@neondatabase/serverless';
 import crypto from 'node:crypto';
 
+// Resolve only syntactically valid Postgres URLs. Never log the URL or its credentials.
+export function resolveDatabaseUrl(env=process.env){
+  const names=['DATABASE_URL','NEON_DATABASE_URL','POSTGRES_URL_NON_POOLING','POSTGRES_PRISMA_URL','POSTGRES_URL'];
+  const invalid=[];
+  for(const name of names){
+    const raw=env[name];
+    if(typeof raw!=='string'||!raw.trim())continue;
+    const value=raw.trim().replace(/^(["'])(.*)\1$/s,'$2').trim();
+    try{
+      const url=new URL(value);
+      if(!['postgres:','postgresql:'].includes(url.protocol)||!url.hostname||!url.username||!url.password||url.pathname.length<2)throw new Error('Invalid connection URL');
+      return value;
+    }catch{invalid.push(name)}
+  }
+  const error=new Error(invalid.length?'Invalid Postgres connection configuration: '+invalid.join(', '):'No Postgres connection variable configured');
+  error.code='DB_CONFIGURATION_INVALID';
+  throw error;
+}
 export function getSql(){
-  const url=process.env.DATABASE_URL || process.env.NEON_DATABASE_URL || process.env.POSTGRES_URL_NON_POOLING || process.env.POSTGRES_PRISMA_URL;
-  if(!url) throw new Error('NEON_DATABASE_URL is not configured');
-  return neon(url);
+  return neon(resolveDatabaseUrl());
+}
+export function logDatabaseError(context,error){
+  // Drivers may embed credentials in error messages. Do not log raw errors.
+  const code=typeof error?.code==='string'&&/^(?:[A-Z0-9_]{2,40})$/.test(error.code)?error.code:'DB_OPERATION_FAILED';
+  console.error(context,{code});
 }
 export function sha256(value){
   return crypto.createHash('sha256').update(String(value)).digest('hex');
