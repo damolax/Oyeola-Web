@@ -27,7 +27,7 @@
     <form class="diagnostic lead-form contact-form-card" data-lead-form data-success="Thanks — your project context was sent to Oyeola.">
       <input type="hidden" name="type" value="contact">
       <div class="honeypot" aria-hidden="true"><label>Company fax<input name="company_fax" tabindex="-1" autocomplete="off"></label></div>
-      <div class="contact-form-heading"><span class="contact-form-overline">Project enquiry</span><h2>Let's start with the essentials.</h2><p>Only a few fields are required. Tell me what matters most.</p></div>
+      <div class="contact-form-heading"><span class="contact-form-overline">Project enquiry</span><h2>Let's start with the essentials.</h2><p>Only four fields are required. Tell me what matters most.</p><p class="oy-enquiry-context" data-enquiry-context hidden></p></div>
       <fieldset class="contact-form-group">
         <legend><span>01</span> About you</legend>
         <div class="form-grid">
@@ -41,13 +41,13 @@
           <div class="field"><label for="contact-service">Project type <span aria-hidden="true">*</span></label><select id="contact-service" name="service_type" required><option value="">Choose a service</option><option>New website</option><option>Website redesign</option><option>Ecommerce website</option><option>Leads, bookings or conversion</option><option>Interactive website feature</option><option>Website maintenance</option><option>Additional partner-led service</option><option>Not sure yet</option></select></div>
           <div class="field"><label for="contact-timeline">Ideal timeline</label><select id="contact-timeline" name="timeline"><option value="">Flexible / not sure</option><option>As soon as practical</option><option>2–4 weeks</option><option>1–3 months</option><option>Exploring options</option></select></div>
           <div class="field"><label for="contact-budget">Approximate budget <span class="contact-optional">(optional)</span></label><select id="contact-budget" name="budget"><option value="">Prefer not to say</option><option>Under $500</option><option>$500–$1,500</option><option>$1,500–$5,000</option><option>$5,000+</option><option>Not sure yet</option></select></div>
-          <div class="field"><label for="contact-url">Website or reference URL</label><input id="contact-url" name="business_url" type="url" placeholder="https://"></div>
+          <div class="field"><label for="contact-url">Website or reference URL</label><input id="contact-url" name="business_url" type="url" autocomplete="url" placeholder="https://"></div>
           <div class="field full"><label for="contact-problem">What do you want to build or improve? <span aria-hidden="true">*</span></label><textarea id="contact-problem" name="problem" rows="5" placeholder="Tell me a little about your business, your website or the problem you want solved." required></textarea></div>
           <div class="field full"><label for="contact-result">What would a good result look like? <span class="contact-optional">(optional)</span></label><textarea id="contact-result" name="desired_result" rows="3" placeholder="More enquiries, easier bookings, a better shopping experience..."></textarea></div>
         </div>
       </fieldset>
       <div class="contact-form-footer"><button class="btn" type="submit">Send project enquiry <span aria-hidden="true">↗</span></button><p>Your details are used only to respond to your enquiry. <a href="privacy.html">Privacy policy</a></p></div>
-      <p class="form-status" data-form-status aria-live="polite"></p>
+      <p class="form-status" data-form-status role="status" aria-live="polite"></p>
     </form>
   </div>
 </section>
