@@ -45,7 +45,7 @@
       })
     });
     const result = await response.json().catch(() => ({}));
-    if (!response.ok || result.success === false) {
+    if (!response.ok || ![true, 'true'].includes(result.success)) {
       throw new Error(result.message || 'The email delivery fallback could not send your enquiry.');
     }
     return result;
@@ -65,6 +65,7 @@
 
     try {
       let saved = false;
+      let rejected = false;
 
       try {
         const response = await fetch('/api/lead', {
@@ -74,6 +75,8 @@
         });
         const result = await response.json().catch(() => ({}));
         saved = response.ok && result.ok === true;
+        rejected = [400, 413, 429].includes(response.status);
+        if (rejected) { if (status) { status.textContent = result.error || 'Please review your enquiry and try again.'; status.className = 'form-status error'; } return; }
       } catch (_) {
         saved = false;
       }
@@ -97,6 +100,10 @@
         `Service: ${data.service_type || ''}`,
         `URL: ${data.business_url || ''}`,
         `Timeline: ${data.timeline || ''}`,
+        `Budget: ${data.budget || ''}`,
+        `Project: ${data.project || ''}`,
+        `Selected service: ${data.service || ''}`,
+        `Request: ${data.request || ''}`,
         '',
         'What is happening now?',
         data.problem || '',
