@@ -25,7 +25,8 @@ async function deliverByEmail(payload){
     _subject:`Oyeola ${payload.type} enquiry from ${payload.name||payload.email}`,_template:'table',_captcha:'false',
     name:payload.name,email:payload.email,service_type:payload.service_type,business_url:payload.business_url,problem:payload.problem,desired_result:payload.desired_result,timeline:payload.timeline,source_page:payload.source_page,score:payload.score??'',result_label:payload.result_label,details:JSON.stringify(payload.details||{}),submitted_at:payload.created_at
   })});
-  if(!response.ok) throw new Error('FormSubmit fallback failed');
+  const result=await response.json().catch(()=>null);
+  if(!response.ok||!result||![true,'true'].includes(result.success)) throw new Error('FormSubmit fallback failed');
 }
 export default async function handler(req,res){
   if(req.method!=='POST') return res.status(405).json({error:'Method not allowed'});
@@ -34,7 +35,7 @@ export default async function handler(req,res){
   if(isRateLimited(req))return res.status(429).json({error:'Too many requests. Please try again later.'});
   const type=clean(body.type,50),email=clean(body.email,320).toLowerCase();
   if(!allowedTypes.has(type)||!email||!/^\S+@\S+\.\S+$/.test(email)) return res.status(400).json({error:'Please provide a valid email and enquiry type.'});
-  const payload={type,name:clean(body.name,160),email,service_type:clean(body.service_type,120),business_url:clean(body.business_url,1000),problem:clean(body.problem,4000),desired_result:clean(body.desired_result,4000),timeline:clean(body.timeline,200),source_page:clean(body.source_page,500),score:Number.isFinite(Number(body.score))?Number(body.score):null,result_label:clean(body.result_label,120),details:body.details&&typeof body.details==='object'?body.details:{},created_at:new Date().toISOString()};
+  const payload={type,name:clean(body.name,160),email,service_type:clean(body.service_type,120),business_url:clean(body.business_url,1000),problem:clean(body.problem,4000),desired_result:clean(body.desired_result,4000),timeline:clean(body.timeline,200),source_page:clean(body.source_page,500),score:Number.isFinite(Number(body.score))?Number(body.score):null,result_label:clean(body.result_label,120),details:{...(body.details&&typeof body.details==='object'&&!Array.isArray(body.details)?body.details:{}),...Object.fromEntries(['demo','result','source','service','project','request','utm_source','utm_medium','utm_campaign','budget'].filter(key=>typeof body[key]==='string'&&body[key].trim()).map(key=>[key,clean(body[key],500)]))},created_at:new Date().toISOString()};
   let capture='';
   try{
     const sql=getSql(),slug='lead-'+Date.now()+'-'+crypto.randomBytes(5).toString('hex');
@@ -49,7 +50,7 @@ export default async function handler(req,res){
     const receipt=type==='planner-download'
       ? 'Your requested planner sample is unlocked on the page.'
       : 'Your enquiry has been received.';
-    const note='<div style="font-family:Arial,sans-serif;line-height:1.6"><h2>New Oyeola enquiry</h2><p><strong>Type:</strong> '+safeHtml(type)+'</p><p><strong>From:</strong> '+safeHtml(payload.name)+' ('+safeHtml(payload.email)+')</p><p><strong>Service:</strong> '+safeHtml(payload.service_type)+'</p><p><strong>Source:</strong> '+safeHtml(payload.source_page)+'</p><p><strong>What they need:</strong> '+safeHtml(payload.problem)+'</p><p><strong>Desired outcome:</strong> '+safeHtml(payload.desired_result)+'</p><p>Saved through: '+safeHtml(capture)+'</p></div>';
+    const note='<div style="font-family:Arial,sans-serif;line-height:1.6"><h2>New Oyeola enquiry</h2><p><strong>Type:</strong> '+safeHtml(type)+'</p><p><strong>From:</strong> '+safeHtml(payload.name)+' ('+safeHtml(payload.email)+')</p><p><strong>Service:</strong> '+safeHtml(payload.service_type)+'</p><p><strong>Source:</strong> '+safeHtml(payload.source_page)+'</p><p><strong>Enquiry context:</strong> '+safeHtml(JSON.stringify(payload.details))+'</p><p><strong>What they need:</strong> '+safeHtml(payload.problem)+'</p><p><strong>Desired outcome:</strong> '+safeHtml(payload.desired_result)+'</p><p>Saved through: '+safeHtml(capture)+'</p></div>';
     const toOwner=process.env.OYEOLA_NOTIFY_EMAIL||fallbackEmail;
     const results=await Promise.allSettled([
       sendResendMail(toOwner,'New Oyeola '+type+' enquiry from '+(payload.name||payload.email),note),
