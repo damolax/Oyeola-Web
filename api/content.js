@@ -1,4 +1,4 @@
-import { getSql, mapItem } from './_neon.js';
+import { getSql, mapItem , logDatabaseError } from './_neon.js';
 const TYPES=new Set(['project','review','service','tool','skill','credential','demo','stat','setting','blog']);
 
 export default async function handler(req,res){
@@ -13,7 +13,7 @@ export default async function handler(req,res){
     res.setHeader('Cache-Control','s-maxage=60, stale-while-revalidate=300');
     return res.status(200).json({items:rows.map(mapItem),backend:'neon'});
   }catch(error){
-    console.error('Neon content read failed',error);
-    return res.status(503).json({error:'Blog content is temporarily unavailable.'});
+    logDatabaseError('Neon content read failed',error);
+    return res.status(503).json({error:'Content is temporarily unavailable.'});
   }
 }
