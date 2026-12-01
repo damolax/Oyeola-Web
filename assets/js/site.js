@@ -561,6 +561,74 @@
     }
   }));
 
+  // Milestone 3 — only use existing, published media sources.
+  if (path.includes('/industry-portfolios/')) {
+    const hero = $('.pp-hero .pp-lead');
+    if (hero && !$('.pp-reference-disclosure')) {
+      const note = document.createElement('p');
+      note.className = 'pp-reference-disclosure';
+      note.textContent = 'Third-party design reference. This website is showcased for design inspiration and is not claimed as an Oyeola client project.';
+      hero.after(note);
+    }
+    $$('.pp-back').forEach(a => {
+      if (/all portfolio projects|all projects/i.test(a.textContent)) {
+        a.href = root + 'work.html?type=reference';
+        a.textContent = '← All design references';
+      }
+    });
+    $$('.pp-order').forEach(el => el.hidden = true);
+  }
+
+  $$('.oy-selected-views .oy-view-card').forEach(card => {
+    const original = $(':scope > a[href]', card);
+    const caption = $('figcaption', card);
+    if (!original || !caption || $('.oy-original-link', card)) return;
+    const url = new URL(original.href, location.href);
+    if (url.origin !== location.origin || !url.pathname.startsWith('/assets/')) return;
+    const link = document.createElement('a');
+    link.className = 'oy-original-link';
+    link.href = original.href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'View original image ↗';
+    link.setAttribute('aria-label', 'View original image: ' + ($('strong', caption)?.textContent || 'website capture'));
+    caption.append(link);
+  });
+
+  $$('.oy-walkthrough video').forEach(video => {
+    const src = video.querySelector('source[src]')?.getAttribute('src') || video.getAttribute('src');
+    if (!src || video.dataset.oyMediaReady) return;
+    const url = new URL(src, location.href);
+    if (url.origin !== location.origin || !url.pathname.startsWith('/assets/')) return;
+    video.dataset.oyMediaReady = 'true';
+    video.controls = true;
+    video.autoplay = false;
+    video.removeAttribute('autoplay');
+    video.preload = 'none';
+    video.playsInline = true;
+    const status = document.createElement('p');
+    status.className = 'oy-media-status';
+    const message = document.createElement('span');
+    message.textContent = 'Screen recording · Play when ready. ';
+    message.setAttribute('aria-live', 'polite');
+    const link = document.createElement('a');
+    link.href = url.href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'Open recording separately ↗';
+    status.append(message, link);
+    video.after(status);
+    const onError = () => { message.textContent = 'The embedded player could not load the recording. '; };
+    video.addEventListener('error', onError);
+    video.querySelectorAll('source').forEach(source => source.addEventListener('error', onError));
+    video.addEventListener('loadedmetadata', () => {
+      const seconds = Math.round(video.duration);
+      if (Number.isFinite(seconds) && seconds > 0) {
+        message.textContent = 'Screen recording · ' + Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2,'0') + ' · ';
+      }
+    });
+  });
+
   const load = src => {
     const script = document.createElement('script');
     script.src = root + src;
