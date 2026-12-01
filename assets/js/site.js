@@ -5,7 +5,9 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const path = location.pathname.toLowerCase();
-  const savedTheme = localStorage.getItem('oyeola-theme');
+  let savedTheme = null;
+  try { savedTheme = localStorage.getItem('oyeola-theme'); } catch (_) { /* storage may be unavailable */ }
+  if (!['light','dark'].includes(savedTheme)) savedTheme = null;
   const systemLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
   let theme = savedTheme || (systemLight ? 'light' : 'dark');
   document.documentElement.dataset.theme = theme;
@@ -16,10 +18,10 @@
   const root = '../'.repeat(directoryDepth);
   const isHome = path === '/' || path === '/index' || path === '/index.html';
   const active = isHome ? 'home'
-    : path.includes('/case-studies/') || /\/work(?:\.html)?$/.test(path) || /\/project(?:\.html)?$/.test(path) ? 'work'
+    : (path.includes('/case-studies/') || path.includes('/industry-portfolios/')) || /\/work(?:\.html)?$/.test(path) || /\/project(?:\.html)?$/.test(path) ? 'work'
     : path.includes('demos') || path.includes('demo-') || path.includes('smart-match') || path.includes('configure') || path.includes('planner-demo') || path.includes('/showroom/') ? 'showroom'
     : path.includes('/services/') || path.includes('services') || path.includes('website') || path.includes('operations') || path.includes('digital-planners') ? 'services'
-    : path.includes('/blog') ? 'blog' : path.includes('about') ? 'about' : '';
+    : path.includes('/blog') ? 'blog' : path.includes('about') ? 'about' : /\/contact(?:\.html)?\/?$/.test(path) ? 'contact' : '';
   const loaderStartedAt = performance.now();
   if (!document.querySelector('.site-loader')) {
     document.body.classList.add('site-loading');
@@ -46,7 +48,7 @@
   const finishSiteLoad = () => {
     if (loaderFinished || !siteLoader) return;
     loaderFinished = true;
-    const minimumIntro = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 120 : 1150;
+    const minimumIntro = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300;
     const wait = Math.max(0, minimumIntro - (performance.now() - loaderStartedAt));
     window.setTimeout(() => {
       siteLoader.classList.add('is-loaded');
@@ -55,9 +57,9 @@
       window.setTimeout(() => siteLoader.remove(), 760);
     }, wait);
   };
-  if (document.readyState === 'complete') finishSiteLoad();
-  else window.addEventListener('load', finishSiteLoad, { once:true });
-  window.setTimeout(finishSiteLoad, 9000);
+  if (document.readyState !== 'loading') finishSiteLoad();
+  else document.addEventListener('DOMContentLoaded', finishSiteLoad, { once:true });
+  window.setTimeout(finishSiteLoad, 1800);
 
 
   // Continuous four-word hero: text remains meaningful if JavaScript is unavailable.
@@ -136,7 +138,7 @@
             <a class="${active==='services'?'active':''}" href="${root}services.html"><span>03</span>Services</a>
             <a class="${active==='blog'?'active':''}" href="${root}blog.html"><span>04</span>Insights</a>
             <a class="${active==='about'?'active':''}" href="${root}about.html"><span>05</span>About</a>
-            <a href="${root}contact.html"><span>06</span>Contact</a>
+            <a class="${active==='contact'?'active':''}" href="${root}contact.html"><span>06</span>Contact</a>
           </nav>
           <div class="studio-menu-meta">
             <div><small>Services</small><a href="${root}websites.html">Website design</a><a href="${root}services/ecommerce-website.html">Ecommerce websites</a><a href="${root}additional-services.html">Additional services</a></div>
@@ -167,7 +169,7 @@
   const applyTheme = next => {
     theme = next;
     document.documentElement.dataset.theme = next;
-    localStorage.setItem('oyeola-theme', next);
+    try { localStorage.setItem('oyeola-theme', next); } catch (_) { /* session theme still works */ }
     const logo = $('[data-theme-logo]');
     if (logo) logo.src = root + 'assets/logos/' + (next === 'light' ? 'logo-horizontal-light.svg' : 'logo-horizontal-dark.svg');
     const toggle = $('.theme-toggle');
@@ -279,7 +281,7 @@
     }
     if (event.key !== 'Tab') return;
     // Keep keyboard focus inside the open modal navigation.
-    const focusable = $('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])', menuPanel)
+    const focusable = $$('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])', menuPanel)
       .filter(element => element.getClientRects().length > 0);
     if (!focusable.length) {
       event.preventDefault();
