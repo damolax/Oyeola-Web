@@ -257,17 +257,17 @@ html[data-theme="light"] .klaviyo-deliverable{background:#fff!important;border-c
 }
 
 /* Additional Services: minimal directory, portfolio pages and keyboard-safe hover actions */
-.additional-services-page .as-hero{padding-block:clamp(40px,6vw,80px)!important}
+.additional-services-page .as-hero{padding-block:clamp(34px,4.8vw,66px)!important}
 .additional-services-page .as-hero h1{max-width:18ch}
 .additional-services-page .as-hero .lead{max-width:62ch;font-size:clamp(15px,1.5vw,18px);line-height:1.8}
-.additional-services-page .as-directory-section{padding-block:clamp(38px,5vw,78px)!important}
+.additional-services-page .as-directory-section{padding-block:var(--oy-section-gap,56px)!important}
 .as-directory-heading{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:clamp(20px,2.5vw,33px)}
 .as-directory-heading>div{min-width:0}
 .as-directory-heading .eyebrow{margin-bottom:8px}
 .as-directory-heading h2{color:var(--oy-text);letter-spacing:-.044em;font-size:clamp(27px,3.3vw,42px);line-height:1.18;margin:0}
 .as-directory-heading>p{color:var(--oy-muted);font-size:13px;line-height:1.75;margin:0 0 2px;max-width:27ch}
 .as-service-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(13px,1.6vw,21px)}
-.as-service-card{display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:282px;padding:clamp(20px,2.2vw,30px);border:1px solid var(--oy-line);border-radius:19px;background:var(--oy-panel);position:relative;isolation:isolate;overflow:hidden;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
+.as-service-card{display:flex;flex-direction:column;justify-content:space-between;min-width:0;min-height:252px;padding:var(--oy-card-inset,24px);border:1px solid var(--oy-line);border-radius:19px;background:var(--oy-panel);position:relative;isolation:isolate;overflow:hidden;transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease}
 .as-service-card:before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--oy-green),transparent 85%);opacity:.35;transition:opacity .2s ease;pointer-events:none}
 .as-service-card:hover,.as-service-card:focus-within{transform:translateY(-3px);border-color:var(--oy-line-strong);box-shadow:0 17px 45px rgba(0,0,0,.08)}
 .as-service-card:hover:before,.as-service-card:focus-within:before{opacity:1}
@@ -295,7 +295,7 @@ html[data-theme="light"] .klaviyo-deliverable{background:#fff!important;border-c
 .as-service-bottom .btn{flex-shrink:0}
 /* Portfolio pages share the same identity, with their own clear destination and scope */
 .as-portfolio-page{overflow:clip}
-.as-portfolio-page .asp-hero{background:var(--oy-bg-soft);border-bottom:1px solid var(--oy-line);padding:clamp(40px,5vw,75px) 0 clamp(48px,6vw,82px)}
+.as-portfolio-page .asp-hero{background:var(--oy-bg-soft);border-bottom:1px solid var(--oy-line);padding:clamp(34px,4.8vw,66px) 0 clamp(30px,4vw,56px)}
 .as-portfolio-page .asp-back{color:var(--oy-green);font-size:12px;font-weight:750;text-decoration:none;display:inline-flex;margin-bottom:clamp(26px,4vw,48px)}
 .as-portfolio-page .asp-back:hover{text-decoration:underline;text-underline-offset:4px}
 .asp-hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.7fr);gap:clamp(24px,6vw,110px);align-items:center}
@@ -349,7 +349,7 @@ html[data-theme="light"] .asp-hero .lead,html[data-theme="light"] .asp-section-h
  .as-directory-heading{align-items:start;flex-direction:column;gap:8px}
  .as-directory-heading>p{max-width:55ch}
  .as-service-grid{grid-template-columns:1fr;gap:13px}
- .as-service-card{min-height:230px}
+ .as-service-card{min-height:0}
  .as-service-card-top{margin-bottom:17px}
  .as-service-copy>p:not(.as-service-kicker){margin-bottom:20px!important}
  .as-service-actions{gap:9px}
