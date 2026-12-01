@@ -4,8 +4,21 @@
 
   const fallbackEmail = 'hello@oyeolaonline.com';
   const pageParams = new URLSearchParams(location.search);
-  const contextFields = ['demo','result','source','utm_source','utm_medium','utm_campaign'];
+  const contextFields = ['demo','result','source','service','project','request','utm_source','utm_medium','utm_campaign'];
+  const serviceLabels = {'klaviyo':'Klaviyo Email Marketing','social-media-management':'Social Media Management','social-post-design':'Social Media Post Design','virtual-assistance':'Virtual Assistance','content-video':'Content & Video','digital-planners':'Digital Planner Design','automation':'Standalone Automation'};
   forms.forEach(form => {
+    const context = form.querySelector('[data-enquiry-context]');
+    const service = serviceLabels[pageParams.get('service')];
+    const project = pageParams.get('project');
+    if (context && service && pageParams.get('source') === 'additional-service') {
+      context.textContent = (pageParams.get('request') === 'portfolio' ? 'Portfolio request: ' : 'Selected service: ') + service + '.';
+      context.hidden = false;
+      const select = form.querySelector('[name="service_type"]');
+      if (select && !select.value) select.value = 'Additional partner-led service';
+    } else if (context && project && pageParams.get('source') === 'case-study') {
+      context.textContent = 'Project inspiration: ' + project.slice(0,120) + '.';
+      context.hidden = false;
+    }
     const demo = pageParams.get('demo');
     if (demo) {
       const note = document.createElement('div');
