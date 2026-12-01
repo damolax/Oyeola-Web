@@ -1,0 +1,1858 @@
+{
+  "milestone": 1,
+  "date": "2026-12-01",
+  "scope": "Source-level inventory and reconciliation; no fresh visual or playback validation claimed.",
+  "basePreviewCommit": "336648097e30973cbb8c5f5aac6c8ab010e02a4b",
+  "productionCommit": "832bd9ba5574c07fc1d6c055ab4246b839ae3cab",
+  "summary": {
+    "production": 25,
+    "preview": 57,
+    "existingProjectEntries": 17,
+    "websiteProjectEntries": 16,
+    "uiUx": 1,
+    "externalReferenceEntries": 40,
+    "previewOnly": 32,
+    "videoLed": 24,
+    "staticLed": 33,
+    "videoBytes": 81639929,
+    "duplicatePagePaths": 0,
+    "missingPageFiles": 0,
+    "missingCoverFiles": 0,
+    "missingVideoFiles": 0,
+    "originalSuppliedUrlAudit": 70,
+    "latestRemainingAttempted": 46,
+    "latestRemainingVerified": 32,
+    "latestRemainingNotPublished": 14,
+    "initialMainGalleryTarget": 58,
+    "conditionalAddition": "Spice & Easy Cyprus, completed Wix redesign; source and approved presentation must pass capture and portfolio permission review."
+  },
+  "policies": [
+    "Website and Figma portfolios on Oyeola Online; additional service portfolios link directly to appropriate Google Drive folders.",
+    "Keep external design references visibly distinct from Oyeola projects; avoid unverified authorship and results claims.",
+    "Preserve original supplied screenshots unchanged and offer original-resolution viewing; do not crop, compress or replace originals. New derived preview assets must be clearly separate.",
+    "When screenshot display is poor, use a genuine accessible browser walkthrough; never fabricate media or force a broken phone mockup.",
+    "Honor AH Dental Services privacy and Park Lane Copenhagen removal request."
+  ],
+  "entries": [
+    {
+      "slug": "ah-dental-services",
+      "name": "AH Dental Services",
+      "type": "Website",
+      "origin": "project",
+      "meta": "Healthcare · Wix · 2023",
+      "page": "case-studies/ah-dental-services.html",
+      "pageExists": true,
+      "publication": "production",
+      "sourceUrl": null,
+      "sourcePrivacy": "domain omitted by owner request",
+      "mediaMode": "video-led",
+      "coverAssets": [
+        {
+          "path": "assets/portfolio/live-captures/ah-dental-services/home.webp",
+          "exists": true,
+          "bytes": 74614
+        }
+      ],
+      "walkthrough": {
+        "path": "assets/portfolio/live-captures/ah-dental-services/walkthrough.mp4",
+        "exists": true,
+        "bytes": 2195810,
+        "reportedDurationSeconds": 14,
+        "controls": true,
+        "autoplay": false,
+        "playbackVisualQA": "pending"
+      },
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Respect original supplied project evidence; omit client domain/contact details from public presentation."
+    },
+    {
+      "slug": "arbequina-apartment",
+      "name": "Arbequina Apartment",
+      "type": "Website",
+      "origin": "project",
+      "meta": "Hospitality · Wix",
+      "page": "case-studies/arbequina-apartment.html",
+      "pageExists": true,
+      "publication": "production",
+      "sourceUrl": "https://www.myarbequina.com/",
+      "mediaMode": "video-led",
+      "coverAssets": [
+        {
+          "path": "assets/portfolio/live-captures/arbequina-apartment/home.webp",
+          "exists": true,
+          "bytes": 51794
+        }
+      ],
+      "walkthrough": {
+        "path": "assets/portfolio/live-captures/arbequina-apartment/walkthrough.mp4",
+        "exists": true,
+        "bytes": 2693250,
+        "reportedDurationSeconds": 13.96,
+        "controls": true,
+        "autoplay": false,
+        "playbackVisualQA": "pending"
+      },
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Use existing verified-file walkthrough if visual QA passes; retain original captures."
+    },
+    {
+      "slug": "local-legends-training",
+      "name": "Local Legends Training",
+      "type": "Website",
+      "origin": "project",
+      "meta": "Sports · WordPress",
+      "page": "case-studies/local-legends-training.html",
+      "pageExists": true,
+      "publication": "production",
+      "sourceUrl": "https://locallegendstraining.com/",
+      "mediaMode": "desktop-mobile",
+      "coverAssets": [
+        {
+          "path": "assets/portfolio/live-captures/local-legends-training/home.webp",
+          "exists": true,
+          "bytes": 61270
+        },
+        {
+          "path": "assets/portfolio/live-captures/local-legends-training/mobile.webp",
+          "exists": true,
+          "bytes": 25772
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+    },
+    {
+      "slug": "k-pet-supplies-and-more",
+      "name": "K Pet Supplies & More",
+      "type": "Website",
+      "origin": "project",
+      "meta": "Pet ecommerce · Shopify",
+      "page": "case-studies/k-pet-supplies-and-more.html",
+      "pageExists": true,
+      "publication": "production",
+      "sourceUrl": "https://www.kpetsuppliesandmore.com/",
+      "mediaMode": "desktop-mobile",
+      "coverAssets": [
+        {
+          "path": "assets/portfolio/live-captures/k-pet-supplies-and-more/home.webp",
+          "exists": true,
+          "bytes": 100716
+        },
+        {
+          "path": "assets/portfolio/live-captures/k-pet-supplies-and-more/mobile.webp",
+          "exists": true,
+          "bytes": 37684
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+    },
+    {
+      "slug": "warranty-wizards-figma",
+      "name": "Warranty Wizards",
+      "type": "UI/UX",
+      "origin": "project",
+      "meta": "Insurance · Figma UI/UX",
+      "page": "case-studies/warranty-wizards-figma.html",
+      "pageExists": true,
+      "publication": "production",
+      "sourceUrl": null,
+      "mediaMode": "design-artwork",
+      "coverAssets": [
+        {
+          "path": "assets/portfolio/thumbs/warranty-wizards-figma.svg",
+          "exists": true,
+          "bytes": 3833
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Figma project; inspect original design evidence, not a fabricated live-site screenshot."
+    },
+    {
+      "slug": "bambo-oladipo",
+      "name": "Bambo Oladipo",
+      "type": "Website",
+      "origin": "project",
+      "meta": "Personal brand",
+      "page": "case-studies/bambo-oladipo.html",
+      "pageExists": true,
+      "publication": "production",
+      "sourceUrl": "https://olabambodatapro.wixsite.com/bambo-oladipo",
+      "mediaMode": "video-led",
+      "coverAssets": [
+        {
+          "path": "assets/portfolio/live-captures/bambo-oladipo/home.webp",
+          "exists": true,
+          "bytes": 77062
+        }
+      ],
+      "walkthrough": {
+        "path": "assets/portfolio/live-captures/bambo-oladipo/walkthrough.mp4",
+        "exists": true,
+        "bytes": 2161734,
+        "reportedDurationSeconds": 14,
+        "controls": true,
+        "autoplay": false,
+        "playbackVisualQA": "pending"
+      },
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Use existing verified-file walkthrough if visual QA passes; retain original captures."
+    },
+    {
+      "slug": "bare-canvas-media",
+      "name": "Bare Canvas Media",
+      "type": "Website",
+      "origin": "project",
+      "meta": "Agency · Wix Studio",
+      "page": "case-studies/bare-canvas-media.html",
+      "pageExists": true,
+      "publication": "production",
+      "sourceUrl": null,
+      "mediaMode": "desktop-only",
+      "coverAssets": [
+        {
+          "path": "assets/portfolio/thumbs/bare-canvas-media.jpg",
+          "exists": true,
+          "bytes": 62082
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Single-image card; verify genuine media and whether a walkthrough is warranted."
+    },
+    {
+      "slug": "concierge-wellness",
+      "name": "Concierge Wellness & Consulting",
+      "type": "Website",
+      "origin": "project",
+      "meta": "Wellness · GoDaddy",
+      "page": "case-studies/concierge-wellness.html",
+      "pageExists": true,
+      "publication": "production",
+      "sourceUrl": "https://conciergewellnessaz.com/",
+      "mediaMode": "desktop-mobile",
+      "coverAssets": [
+        {
+          "path": "assets/portfolio/live-captures/concierge-wellness/home.webp",
+          "exists": true,
+          "bytes": 89416
+        },
+        {
+          "path": "assets/portfolio/live-captures/concierge-wellness/mobile.webp",
+          "exists": true,
+          "bytes": 46050
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+    },
+    {
+      "slug": "davinci-resolve-craftsman",
+      "name": "DaVinci Resolve Craftsman",
+      "type": "Website",
+      "origin": "project",
+      "meta": "Creator website",
+      "page": "case-studies/davinci-resolve-craftsman.html",
+      "pageExists": true,
+      "publication": "production",
+      "sourceUrl": null,
+      "mediaMode": "desktop-only",
+      "coverAssets": [
+        {
+          "path": "assets/portfolio/thumbs/davinci-resolve-craftsman.jpg",
+          "exists": true,
+          "bytes": 80920
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Source DNS failure documented; keep archived project proof only if authentic; do not present broken live site."
+    },
+    {
+      "slug": "dr-akira",
+      "name": "Dr. Akira",
+      "type": "Website",
+      "origin": "project",
+      "meta": "Mental health · WordPress",
+      "page": "case-studies/dr-akira.html",
+      "pageExists": true,
+      "publication": "production",
+      "sourceUrl": "https://drakira.com/",
+      "mediaMode": "desktop-mobile",
+      "coverAssets": [
+        {
+          "path": "assets/portfolio/live-captures/dr-akira/home.webp",
+          "exists": true,
+          "bytes": 45564
+        },
+        {
+          "path": "assets/portfolio/live-captures/dr-akira/mobile.webp",
+          "exists": true,
+          "bytes": 19930
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+    },
+    {
+      "slug": "guestwork-property-management",
+      "name": "Guestwork Property Management",
+      "type": "Website",
+      "origin": "project",
+      "meta": "Property · WordPress",
+      "page": "case-studies/guestwork-property-management.html",
+      "pageExists": true,
+      "publication": "production",
+      "sourceUrl": "https://guestwork.ca/",
+      "mediaMode": "desktop-mobile",
+      "coverAssets": [
+        {
+          "path": "assets/portfolio/live-captures/guestwork-property-management/home.webp",
+          "exists": true,
+          "bytes": 63808
+        },
+        {
+          "path": "assets/portfolio/live-captures/guestwork-property-management/mobile.webp",
+          "exists": true,
+          "bytes": 39242
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+    },
+    {
+      "slug": "latonya-speaks",
+      "name": "Latonya Speaks",
+      "type": "Website",
+      "origin": "project",
+      "meta": "Speaker · Personal brand",
+      "page": "case-studies/latonya-speaks.html",
+      "pageExists": true,
+      "publication": "production",
+      "sourceUrl": "https://latonyadebruce.com/",
+      "mediaMode": "desktop-mobile",
+      "coverAssets": [
+        {
+          "path": "assets/portfolio/live-captures/latonya-speaks/home.webp",
+          "exists": true,
+          "bytes": 75638
+        },
+        {
+          "path": "assets/portfolio/live-captures/latonya-speaks/mobile.webp",
+          "exists": true,
+          "bytes": 41598
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+    },
+    {
+      "slug": "one-love-beauty",
+      "name": "One Love Beauty",
+      "type": "Website",
+      "origin": "project",
+      "meta": "Beauty · Wix",
+      "page": "case-studies/one-love-beauty.html",
+      "pageExists": true,
+      "publication": "production",
+      "sourceUrl": "https://onelovebeaut.com/",
+      "mediaMode": "desktop-mobile",
+      "coverAssets": [
+        {
+          "path": "assets/portfolio/live-captures/one-love-beauty/home.webp",
+          "exists": true,
+          "bytes": 57866
+        },
+        {
+          "path": "assets/portfolio/live-captures/one-love-beauty/mobile.webp",
+          "exists": true,
+          "bytes": 25572
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+    },
+    {
+      "slug": "somatra-healing",
+      "name": "Somatra Healing",
+      "type": "Website",
+      "origin": "project",
+      "meta": "Wellness · Wix",
+      "page": "case-studies/somatra-healing.html",
+      "pageExists": true,
+      "publication": "production",
+      "sourceUrl": "https://www.somatrahealing.com/",
+      "mediaMode": "video-led",
+      "coverAssets": [
+        {
+          "path": "assets/portfolio/live-captures/somatra-healing/home.webp",
+          "exists": true,
+          "bytes": 48620
+        }
+      ],
+      "walkthrough": {
+        "path": "assets/portfolio/live-captures/somatra-healing/walkthrough.mp4",
+        "exists": true,
+        "bytes": 2092232,
+        "reportedDurationSeconds": 13.96,
+        "controls": true,
+        "autoplay": false,
+        "playbackVisualQA": "pending"
+      },
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Use existing verified-file walkthrough if visual QA passes; retain original captures."
+    },
+    {
+      "slug": "three-nails-one-cross",
+      "name": "3 Nails 1 Cross",
+      "type": "Website",
+      "origin": "project",
+      "meta": "Faith brand · Ecommerce",
+      "page": "case-studies/three-nails-one-cross.html",
+      "pageExists": true,
+      "publication": "production",
+      "sourceUrl": "https://www.3nails1cross.com/",
+      "mediaMode": "video-led",
+      "coverAssets": [
+        {
+          "path": "assets/portfolio/live-captures/three-nails-one-cross/home.webp",
+          "exists": true,
+          "bytes": 118810
+        }
+      ],
+      "walkthrough": {
+        "path": "assets/portfolio/live-captures/three-nails-one-cross/walkthrough.mp4",
+        "exists": true,
+        "bytes": 1638523,
+        "reportedDurationSeconds": 12.16,
+        "controls": true,
+        "autoplay": false,
+        "playbackVisualQA": "pending"
+      },
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Use existing verified-file walkthrough if visual QA passes; retain original captures."
+    },
+    {
+      "slug": "vapourvend",
+      "name": "VapourVend",
+      "type": "Website",
+      "origin": "project",
+      "meta": "Ecommerce",
+      "page": "case-studies/vapourvend.html",
+      "pageExists": true,
+      "publication": "production",
+      "sourceUrl": "https://vapourvend.wixsite.com/website",
+      "mediaMode": "video-led",
+      "coverAssets": [
+        {
+          "path": "assets/portfolio/live-captures/vapourvend/home.webp",
+          "exists": true,
+          "bytes": 68670
+        }
+      ],
+      "walkthrough": {
+        "path": "assets/portfolio/live-captures/vapourvend/walkthrough.mp4",
+        "exists": true,
+        "bytes": 2218939,
+        "reportedDurationSeconds": 14,
+        "controls": true,
+        "autoplay": false,
+        "playbackVisualQA": "pending"
+      },
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Use existing verified-file walkthrough if visual QA passes; retain original captures."
+    },
+    {
+      "slug": "zentravels",
+      "name": "ZenTravels",
+      "type": "Website",
+      "origin": "project",
+      "meta": "Travel · Wix",
+      "page": "case-studies/zentravels.html",
+      "pageExists": true,
+      "publication": "production",
+      "sourceUrl": "https://www.zentravels.us/",
+      "mediaMode": "video-led",
+      "coverAssets": [
+        {
+          "path": "assets/portfolio/live-captures/zentravels/home.webp",
+          "exists": true,
+          "bytes": 150374
+        }
+      ],
+      "walkthrough": {
+        "path": "assets/portfolio/live-captures/zentravels/walkthrough.mp4",
+        "exists": true,
+        "bytes": 1922411,
+        "reportedDurationSeconds": 14,
+        "controls": true,
+        "autoplay": false,
+        "playbackVisualQA": "pending"
+      },
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Use existing verified-file walkthrough if visual QA passes; retain original captures."
+    },
+    {
+      "slug": "birth-control-care-center",
+      "name": "Birth Control Care Center",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Healthcare",
+      "page": "industry-portfolios/birth-control-care-center.html",
+      "pageExists": true,
+      "publication": "production",
+      "sourceUrl": "https://birthcontrolcarecenter.com/",
+      "mediaMode": "desktop-mobile",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/birth-control-care-center/home.webp",
+          "exists": true,
+          "bytes": 45060
+        },
+        {
+          "path": "assets/industry-captures/birth-control-care-center/mobile.webp",
+          "exists": true,
+          "bytes": 27266
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+    },
+    {
+      "slug": "xigera-safari-lodge",
+      "name": "Xigera Safari Lodge",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Hotel & Resort",
+      "page": "industry-portfolios/xigera-safari-lodge.html",
+      "pageExists": true,
+      "publication": "production",
+      "sourceUrl": "https://www.xigera.com/",
+      "mediaMode": "desktop-mobile",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/xigera-safari-lodge/home.webp",
+          "exists": true,
+          "bytes": 14446
+        },
+        {
+          "path": "assets/industry-captures/xigera-safari-lodge/mobile.webp",
+          "exists": true,
+          "bytes": 11506
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+    },
+    {
+      "slug": "miraval-resorts",
+      "name": "Miraval Resorts & Spas",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Hotel & Resort",
+      "page": "industry-portfolios/miraval-resorts.html",
+      "pageExists": true,
+      "publication": "production",
+      "sourceUrl": "https://www.miravalresorts.com/",
+      "mediaMode": "desktop-mobile",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/miraval-resorts/home.webp",
+          "exists": true,
+          "bytes": 145324
+        },
+        {
+          "path": "assets/industry-captures/miraval-resorts/mobile.webp",
+          "exists": true,
+          "bytes": 35108
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+    },
+    {
+      "slug": "populus-seattle",
+      "name": "Populus Seattle",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Hospitality",
+      "page": "industry-portfolios/populus-seattle.html",
+      "pageExists": true,
+      "publication": "production",
+      "sourceUrl": "https://populusseattle.com/",
+      "mediaMode": "desktop-mobile",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/populus-seattle/home.webp",
+          "exists": true,
+          "bytes": 53100
+        },
+        {
+          "path": "assets/industry-captures/populus-seattle/mobile.webp",
+          "exists": true,
+          "bytes": 17160
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+    },
+    {
+      "slug": "roostiq-bar",
+      "name": "Roostiq Bar",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Restaurant",
+      "page": "industry-portfolios/roostiq-bar.html",
+      "pageExists": true,
+      "publication": "production",
+      "sourceUrl": "https://bar.roostiq.com/en/",
+      "mediaMode": "desktop-mobile",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/roostiq-bar/home.webp",
+          "exists": true,
+          "bytes": 136452
+        },
+        {
+          "path": "assets/industry-captures/roostiq-bar/mobile.webp",
+          "exists": true,
+          "bytes": 45164
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+    },
+    {
+      "slug": "rural-habitat",
+      "name": "Rural Habitat",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Real Estate",
+      "page": "industry-portfolios/rural-habitat.html",
+      "pageExists": true,
+      "publication": "production",
+      "sourceUrl": "https://www.ruralhabitat.com/",
+      "mediaMode": "desktop-mobile",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/rural-habitat/home.webp",
+          "exists": true,
+          "bytes": 61458
+        },
+        {
+          "path": "assets/industry-captures/rural-habitat/mobile.webp",
+          "exists": true,
+          "bytes": 35320
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+    },
+    {
+      "slug": "forma-health",
+      "name": "Forma Health",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Healthcare",
+      "page": "industry-portfolios/forma-health.html",
+      "pageExists": true,
+      "publication": "production",
+      "sourceUrl": "https://formahealth.ca/",
+      "mediaMode": "video-led",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/forma-health/mockup.webp",
+          "exists": true,
+          "bytes": 100908
+        }
+      ],
+      "walkthrough": {
+        "path": "assets/industry-captures/forma-health/walkthrough.mp4",
+        "exists": true,
+        "bytes": 2469682,
+        "reportedDurationSeconds": 7.96,
+        "controls": true,
+        "autoplay": false,
+        "playbackVisualQA": "pending"
+      },
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Use existing verified-file walkthrough if visual QA passes; retain original captures."
+    },
+    {
+      "slug": "nkari-real-estate",
+      "name": "Nkari Real Estate",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Real Estate",
+      "page": "industry-portfolios/nkari-real-estate.html",
+      "pageExists": true,
+      "publication": "production",
+      "sourceUrl": "https://nkari.com/",
+      "mediaMode": "video-led",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/nkari-real-estate/mockup.webp",
+          "exists": true,
+          "bytes": 56754
+        }
+      ],
+      "walkthrough": {
+        "path": "assets/industry-captures/nkari-real-estate/walkthrough.mp4",
+        "exists": true,
+        "bytes": 2896029,
+        "reportedDurationSeconds": 15.96,
+        "controls": true,
+        "autoplay": false,
+        "playbackVisualQA": "pending"
+      },
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Use existing verified-file walkthrough if visual QA passes; retain original captures."
+    },
+    {
+      "slug": "the-mobile-phlebotomist",
+      "name": "The Mobile Phlebotomist",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Wix",
+      "page": "industry-portfolios/the-mobile-phlebotomist.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://www.themobilephlebotomist.com/",
+      "mediaMode": "video-led",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/the-mobile-phlebotomist/home.webp",
+          "exists": true,
+          "bytes": 99144
+        }
+      ],
+      "walkthrough": {
+        "path": "assets/industry-captures/the-mobile-phlebotomist/walkthrough.mp4",
+        "exists": true,
+        "bytes": 3768980,
+        "reportedDurationSeconds": 14.12,
+        "controls": true,
+        "autoplay": false,
+        "playbackVisualQA": "pending"
+      },
+      "knownCaptureIssue": "Error: Source has horizontal mobile overflow",
+      "visualQA": "pending",
+      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest."
+    },
+    {
+      "slug": "respire-usa",
+      "name": "Respire USA",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Wix",
+      "page": "industry-portfolios/respire-usa.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://www.respireusa.com/",
+      "mediaMode": "desktop-mobile",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/respire-usa/home.webp",
+          "exists": true,
+          "bytes": 67914
+        },
+        {
+          "path": "assets/industry-captures/respire-usa/mobile.webp",
+          "exists": true,
+          "bytes": 44634
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+    },
+    {
+      "slug": "meagan-starr",
+      "name": "Meagan Starr",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Wix",
+      "page": "industry-portfolios/meagan-starr.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://www.meaganstarr.com/",
+      "mediaMode": "video-led",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/meagan-starr/home.webp",
+          "exists": true,
+          "bytes": 64198
+        }
+      ],
+      "walkthrough": {
+        "path": "assets/industry-captures/meagan-starr/walkthrough.mp4",
+        "exists": true,
+        "bytes": 2395418,
+        "reportedDurationSeconds": 7.96,
+        "controls": true,
+        "autoplay": false,
+        "playbackVisualQA": "pending"
+      },
+      "knownCaptureIssue": "Error: Source has horizontal mobile overflow",
+      "visualQA": "pending",
+      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest."
+    },
+    {
+      "slug": "wwex",
+      "name": "WWEX",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Wix",
+      "page": "industry-portfolios/wwex.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://www.wwex.com/",
+      "mediaMode": "desktop-mobile",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/wwex/home.webp",
+          "exists": true,
+          "bytes": 138514
+        },
+        {
+          "path": "assets/industry-captures/wwex/mobile.webp",
+          "exists": true,
+          "bytes": 68588
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+    },
+    {
+      "slug": "clean-life",
+      "name": "Clean Life",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Wix",
+      "page": "industry-portfolios/clean-life.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://cleanlife1926.wixsite.com/clean-life",
+      "mediaMode": "video-led",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/clean-life/home.webp",
+          "exists": true,
+          "bytes": 57758
+        }
+      ],
+      "walkthrough": {
+        "path": "assets/industry-captures/clean-life/walkthrough.mp4",
+        "exists": true,
+        "bytes": 935537,
+        "reportedDurationSeconds": 7.96,
+        "controls": true,
+        "autoplay": false,
+        "playbackVisualQA": "pending"
+      },
+      "knownCaptureIssue": "Error: Source has horizontal mobile overflow",
+      "visualQA": "pending",
+      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest."
+    },
+    {
+      "slug": "annies-sole-paint",
+      "name": "Annie's Sole Paint",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Wix",
+      "page": "industry-portfolios/annies-sole-paint.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://www.anniessolepaint.com/",
+      "mediaMode": "video-led",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/annies-sole-paint/home.webp",
+          "exists": true,
+          "bytes": 72144
+        }
+      ],
+      "walkthrough": {
+        "path": "assets/industry-captures/annies-sole-paint/walkthrough.mp4",
+        "exists": true,
+        "bytes": 4835243,
+        "reportedDurationSeconds": 14.48,
+        "controls": true,
+        "autoplay": false,
+        "playbackVisualQA": "pending"
+      },
+      "knownCaptureIssue": "Error: Source has horizontal mobile overflow",
+      "visualQA": "pending",
+      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest."
+    },
+    {
+      "slug": "d-k-books",
+      "name": "D&K Books",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Wix",
+      "page": "industry-portfolios/d-k-books.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://www.dkbooks.co/",
+      "mediaMode": "video-led",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/d-k-books/home.webp",
+          "exists": true,
+          "bytes": 146894
+        }
+      ],
+      "walkthrough": {
+        "path": "assets/industry-captures/d-k-books/walkthrough.mp4",
+        "exists": true,
+        "bytes": 3778366,
+        "reportedDurationSeconds": 15.96,
+        "controls": true,
+        "autoplay": false,
+        "playbackVisualQA": "pending"
+      },
+      "knownCaptureIssue": "Error: Source has horizontal mobile overflow",
+      "visualQA": "pending",
+      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest."
+    },
+    {
+      "slug": "shop-ship-express",
+      "name": "Shop & Ship Express",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Wix",
+      "page": "industry-portfolios/shop-ship-express.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://www.shopandshipexpress.com/",
+      "mediaMode": "video-led",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/shop-ship-express/home.webp",
+          "exists": true,
+          "bytes": 78274
+        }
+      ],
+      "walkthrough": {
+        "path": "assets/industry-captures/shop-ship-express/walkthrough.mp4",
+        "exists": true,
+        "bytes": 2513772,
+        "reportedDurationSeconds": 15.92,
+        "controls": true,
+        "autoplay": false,
+        "playbackVisualQA": "pending"
+      },
+      "knownCaptureIssue": "Error: Source has horizontal mobile overflow",
+      "visualQA": "pending",
+      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest."
+    },
+    {
+      "slug": "petal-escape",
+      "name": "Petal Escape",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Wix",
+      "page": "industry-portfolios/petal-escape.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://www.petalescape.com/",
+      "mediaMode": "video-led",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/petal-escape/home.webp",
+          "exists": true,
+          "bytes": 258268
+        }
+      ],
+      "walkthrough": {
+        "path": "assets/industry-captures/petal-escape/walkthrough.mp4",
+        "exists": true,
+        "bytes": 7222721,
+        "reportedDurationSeconds": 15.96,
+        "controls": true,
+        "autoplay": false,
+        "playbackVisualQA": "pending"
+      },
+      "knownCaptureIssue": "Error: Source has horizontal mobile overflow",
+      "visualQA": "pending",
+      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest."
+    },
+    {
+      "slug": "unsealed-the-time-of-the-end",
+      "name": "Unsealed the Time of the End",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Wix",
+      "page": "industry-portfolios/unsealed-the-time-of-the-end.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://www.nowunsealed.com/",
+      "mediaMode": "video-led",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/unsealed-the-time-of-the-end/home.webp",
+          "exists": true,
+          "bytes": 110228
+        }
+      ],
+      "walkthrough": {
+        "path": "assets/industry-captures/unsealed-the-time-of-the-end/walkthrough.mp4",
+        "exists": true,
+        "bytes": 6590001,
+        "reportedDurationSeconds": 16,
+        "controls": true,
+        "autoplay": false,
+        "playbackVisualQA": "pending"
+      },
+      "knownCaptureIssue": "Error: Source has horizontal mobile overflow",
+      "visualQA": "pending",
+      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest."
+    },
+    {
+      "slug": "latricia-buckner",
+      "name": "Latricia Buckner",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Wix",
+      "page": "industry-portfolios/latricia-buckner.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://latriciabuckner.com/",
+      "mediaMode": "desktop-mobile",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/latricia-buckner/home.webp",
+          "exists": true,
+          "bytes": 86098
+        },
+        {
+          "path": "assets/industry-captures/latricia-buckner/mobile.webp",
+          "exists": true,
+          "bytes": 33540
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+    },
+    {
+      "slug": "precision-dental-claims",
+      "name": "Precision Dental Claims",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Wix",
+      "page": "industry-portfolios/precision-dental-claims.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://www.precisiondentalclaims.com/",
+      "mediaMode": "video-led",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/precision-dental-claims/home.webp",
+          "exists": true,
+          "bytes": 91258
+        }
+      ],
+      "walkthrough": {
+        "path": "assets/industry-captures/precision-dental-claims/walkthrough.mp4",
+        "exists": true,
+        "bytes": 1933588,
+        "reportedDurationSeconds": 15.92,
+        "controls": true,
+        "autoplay": false,
+        "playbackVisualQA": "pending"
+      },
+      "knownCaptureIssue": "Error: Source has horizontal mobile overflow",
+      "visualQA": "pending",
+      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest."
+    },
+    {
+      "slug": "real-estate-photography-of-myrtle-beach",
+      "name": "Real Estate Photography of Myrtle Beach",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Wix",
+      "page": "industry-portfolios/real-estate-photography-of-myrtle-beach.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://www.realestatephotographyofmyrtlebeach.com/",
+      "mediaMode": "video-led",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/real-estate-photography-of-myrtle-beach/home.webp",
+          "exists": true,
+          "bytes": 196690
+        }
+      ],
+      "walkthrough": {
+        "path": "assets/industry-captures/real-estate-photography-of-myrtle-beach/walkthrough.mp4",
+        "exists": true,
+        "bytes": 4490112,
+        "reportedDurationSeconds": 16,
+        "controls": true,
+        "autoplay": false,
+        "playbackVisualQA": "pending"
+      },
+      "knownCaptureIssue": "Error: Source has horizontal mobile overflow",
+      "visualQA": "pending",
+      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest."
+    },
+    {
+      "slug": "sb-billing-llc",
+      "name": "SB Billing LLC",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Wix",
+      "page": "industry-portfolios/sb-billing-llc.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://www.sbbillingllc.com/",
+      "mediaMode": "video-led",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/sb-billing-llc/home.webp",
+          "exists": true,
+          "bytes": 91350
+        }
+      ],
+      "walkthrough": {
+        "path": "assets/industry-captures/sb-billing-llc/walkthrough.mp4",
+        "exists": true,
+        "bytes": 3025411,
+        "reportedDurationSeconds": 15.92,
+        "controls": true,
+        "autoplay": false,
+        "playbackVisualQA": "pending"
+      },
+      "knownCaptureIssue": "Error: Source has horizontal mobile overflow",
+      "visualQA": "pending",
+      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest."
+    },
+    {
+      "slug": "tillman-tough",
+      "name": "Tillman Tough",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Wix",
+      "page": "industry-portfolios/tillman-tough.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://www.tillmantough.com/",
+      "mediaMode": "video-led",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/tillman-tough/home.webp",
+          "exists": true,
+          "bytes": 237738
+        }
+      ],
+      "walkthrough": {
+        "path": "assets/industry-captures/tillman-tough/walkthrough.mp4",
+        "exists": true,
+        "bytes": 3905493,
+        "reportedDurationSeconds": 16,
+        "controls": true,
+        "autoplay": false,
+        "playbackVisualQA": "pending"
+      },
+      "knownCaptureIssue": "Error: Source has horizontal mobile overflow",
+      "visualQA": "pending",
+      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest."
+    },
+    {
+      "slug": "tuels-equipment-repair",
+      "name": "Tuel's Equipment Repair",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Wix",
+      "page": "industry-portfolios/tuels-equipment-repair.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://www.tuelsequipment.com/?rc=test-site",
+      "mediaMode": "video-led",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/tuels-equipment-repair/home.webp",
+          "exists": true,
+          "bytes": 127520
+        }
+      ],
+      "walkthrough": {
+        "path": "assets/industry-captures/tuels-equipment-repair/walkthrough.mp4",
+        "exists": true,
+        "bytes": 4703888,
+        "reportedDurationSeconds": 15.92,
+        "controls": true,
+        "autoplay": false,
+        "playbackVisualQA": "pending"
+      },
+      "knownCaptureIssue": "Error: Source has horizontal mobile overflow",
+      "visualQA": "pending",
+      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest."
+    },
+    {
+      "slug": "skyrocket-press",
+      "name": "Skyrocket Press",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Wix",
+      "page": "industry-portfolios/skyrocket-press.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://www.skyrocketpress.com/?rc=test-site",
+      "mediaMode": "video-led",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/skyrocket-press/home.webp",
+          "exists": true,
+          "bytes": 93172
+        }
+      ],
+      "walkthrough": {
+        "path": "assets/industry-captures/skyrocket-press/walkthrough.mp4",
+        "exists": true,
+        "bytes": 4539268,
+        "reportedDurationSeconds": 16,
+        "controls": true,
+        "autoplay": false,
+        "playbackVisualQA": "pending"
+      },
+      "knownCaptureIssue": "Error: Source has horizontal mobile overflow",
+      "visualQA": "pending",
+      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest."
+    },
+    {
+      "slug": "bellori-couture",
+      "name": "Bellori Couture",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Wix Studio",
+      "page": "industry-portfolios/bellori-couture.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://belloricouture.com/",
+      "mediaMode": "desktop-mobile",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/bellori-couture/home.webp",
+          "exists": true,
+          "bytes": 109122
+        },
+        {
+          "path": "assets/industry-captures/bellori-couture/mobile.webp",
+          "exists": true,
+          "bytes": 47084
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+    },
+    {
+      "slug": "donor-concierge",
+      "name": "Donor Concierge",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Wix Studio",
+      "page": "industry-portfolios/donor-concierge.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://www.donorconcierge.com/",
+      "mediaMode": "desktop-mobile",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/donor-concierge/home.webp",
+          "exists": true,
+          "bytes": 118758
+        },
+        {
+          "path": "assets/industry-captures/donor-concierge/mobile.webp",
+          "exists": true,
+          "bytes": 29138
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+    },
+    {
+      "slug": "laserglow",
+      "name": "Laserglow",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Wix Studio",
+      "page": "industry-portfolios/laserglow.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://laserglow.com/",
+      "mediaMode": "desktop-mobile",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/laserglow/home.webp",
+          "exists": true,
+          "bytes": 72688
+        },
+        {
+          "path": "assets/industry-captures/laserglow/mobile.webp",
+          "exists": true,
+          "bytes": 22862
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+    },
+    {
+      "slug": "celebrity-oceanfront-estate",
+      "name": "Celebrity Oceanfront Estate",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "GoDaddy",
+      "page": "industry-portfolios/celebrity-oceanfront-estate.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://celebrityoceanfrontestate.com/",
+      "mediaMode": "desktop-mobile",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/celebrity-oceanfront-estate/home.webp",
+          "exists": true,
+          "bytes": 168152
+        },
+        {
+          "path": "assets/industry-captures/celebrity-oceanfront-estate/mobile.webp",
+          "exists": true,
+          "bytes": 52660
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+    },
+    {
+      "slug": "warm-lounge",
+      "name": "Warm Lounge",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "GoDaddy",
+      "page": "industry-portfolios/warm-lounge.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://warmlounge.com/",
+      "mediaMode": "desktop-mobile",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/warm-lounge/home.webp",
+          "exists": true,
+          "bytes": 133118
+        },
+        {
+          "path": "assets/industry-captures/warm-lounge/mobile.webp",
+          "exists": true,
+          "bytes": 50286
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+    },
+    {
+      "slug": "traveling-with-ears",
+      "name": "Traveling with Ears",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "GoDaddy",
+      "page": "industry-portfolios/traveling-with-ears.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://travelingwithears.com/",
+      "mediaMode": "video-led",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/traveling-with-ears/home.webp",
+          "exists": true,
+          "bytes": 44274
+        },
+        {
+          "path": "assets/industry-captures/traveling-with-ears/mobile.webp",
+          "exists": true,
+          "bytes": 72572
+        }
+      ],
+      "walkthrough": {
+        "path": "assets/industry-captures/traveling-with-ears/walkthrough.mp4",
+        "exists": true,
+        "bytes": 6713521,
+        "reportedDurationSeconds": 15.96,
+        "controls": true,
+        "autoplay": false,
+        "playbackVisualQA": "pending"
+      },
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Use existing verified-file walkthrough if visual QA passes; retain original captures."
+    },
+    {
+      "slug": "dance-culture",
+      "name": "Dance Culture",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "GoDaddy",
+      "page": "industry-portfolios/dance-culture.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://danceculture.co/",
+      "mediaMode": "desktop-mobile",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/dance-culture/home.webp",
+          "exists": true,
+          "bytes": 100306
+        },
+        {
+          "path": "assets/industry-captures/dance-culture/mobile.webp",
+          "exists": true,
+          "bytes": 60882
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+    },
+    {
+      "slug": "aunt-elsies-homestays",
+      "name": "Aunt Elsie's Homestays",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "WordPress",
+      "page": "industry-portfolios/aunt-elsies-homestays.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://auntelsiehomestay.com/aehs/",
+      "mediaMode": "desktop-mobile",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/aunt-elsies-homestays/home.webp",
+          "exists": true,
+          "bytes": 55422
+        },
+        {
+          "path": "assets/industry-captures/aunt-elsies-homestays/mobile.webp",
+          "exists": true,
+          "bytes": 65412
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+    },
+    {
+      "slug": "it-takes-a-village-amsa-edition",
+      "name": "It Takes a Village AMSA Edition",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "WordPress",
+      "page": "industry-portfolios/it-takes-a-village-amsa-edition.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://ittakesavillageamsaedition.com/",
+      "mediaMode": "desktop-mobile",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/it-takes-a-village-amsa-edition/home.webp",
+          "exists": true,
+          "bytes": 81856
+        },
+        {
+          "path": "assets/industry-captures/it-takes-a-village-amsa-edition/mobile.webp",
+          "exists": true,
+          "bytes": 35632
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+    },
+    {
+      "slug": "molano-advisors",
+      "name": "Molano Advisors",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "WordPress",
+      "page": "industry-portfolios/molano-advisors.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://www.molano.com/",
+      "mediaMode": "desktop-mobile",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/molano-advisors/home.webp",
+          "exists": true,
+          "bytes": 77546
+        },
+        {
+          "path": "assets/industry-captures/molano-advisors/mobile.webp",
+          "exists": true,
+          "bytes": 42990
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+    },
+    {
+      "slug": "creative-products-for-reading",
+      "name": "Creative Products for Reading",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "WordPress",
+      "page": "industry-portfolios/creative-products-for-reading.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://readcprnow.com/",
+      "mediaMode": "desktop-mobile",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/creative-products-for-reading/home.webp",
+          "exists": true,
+          "bytes": 77060
+        },
+        {
+          "path": "assets/industry-captures/creative-products-for-reading/mobile.webp",
+          "exists": true,
+          "bytes": 45142
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+    },
+    {
+      "slug": "fleur-du-mal",
+      "name": "Fleur du Mal",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Shopify",
+      "page": "industry-portfolios/fleur-du-mal.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://fleurdumal.com/",
+      "mediaMode": "desktop-mobile",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/fleur-du-mal/home.webp",
+          "exists": true,
+          "bytes": 105758
+        },
+        {
+          "path": "assets/industry-captures/fleur-du-mal/mobile.webp",
+          "exists": true,
+          "bytes": 49524
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+    },
+    {
+      "slug": "chamberlain-coffee",
+      "name": "Chamberlain Coffee",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Shopify",
+      "page": "industry-portfolios/chamberlain-coffee.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://chamberlaincoffee.com/",
+      "mediaMode": "desktop-mobile",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/chamberlain-coffee/home.webp",
+          "exists": true,
+          "bytes": 62466
+        },
+        {
+          "path": "assets/industry-captures/chamberlain-coffee/mobile.webp",
+          "exists": true,
+          "bytes": 36242
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+    },
+    {
+      "slug": "4ocean",
+      "name": "4ocean",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Shopify",
+      "page": "industry-portfolios/4ocean.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://www.4ocean.com/",
+      "mediaMode": "desktop-mobile",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/4ocean/home.webp",
+          "exists": true,
+          "bytes": 101830
+        },
+        {
+          "path": "assets/industry-captures/4ocean/mobile.webp",
+          "exists": true,
+          "bytes": 97098
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+    },
+    {
+      "slug": "moss-ball-pets",
+      "name": "Moss Ball Pets",
+      "type": "Website",
+      "origin": "reference",
+      "meta": "Terrarium",
+      "page": "industry-portfolios/moss-ball-pets.html",
+      "pageExists": true,
+      "publication": "preview-only",
+      "sourceUrl": "https://mossballpets.com/",
+      "mediaMode": "desktop-mobile",
+      "coverAssets": [
+        {
+          "path": "assets/industry-captures/moss-ball-pets/home.webp",
+          "exists": true,
+          "bytes": 151348
+        },
+        {
+          "path": "assets/industry-captures/moss-ball-pets/mobile.webp",
+          "exists": true,
+          "bytes": 63444
+        }
+      ],
+      "walkthrough": null,
+      "knownCaptureIssue": null,
+      "visualQA": "pending",
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+    }
+  ],
+  "additionalServices": [
+    {
+      "service": "Klaviyo Email Marketing",
+      "currentDestination": "https://drive.google.com/drive/folders/1H3RngMQSx72rtcAOj0mcBenZ1SVWPK9V",
+      "requiredDestination": "Google Drive portfolio folder",
+      "status": "folder located; permission metadata owner-only; verify visitor access before release"
+    },
+    {
+      "service": "Social Media Management",
+      "currentDestination": "/contact?source=additional-service&service=social-media-management&request=portfolio",
+      "requiredDestination": "Google Drive portfolio folder",
+      "status": "currently contact enquiry, matching public portfolio folder not verified"
+    },
+    {
+      "service": "Social Media Post Design",
+      "currentDestination": "/contact?source=additional-service&service=social-post-design&request=portfolio",
+      "requiredDestination": "Google Drive portfolio folder",
+      "status": "currently contact enquiry, matching public portfolio folder not verified"
+    },
+    {
+      "service": "Virtual Assistance",
+      "currentDestination": "/contact?source=additional-service&service=virtual-assistance&request=portfolio",
+      "requiredDestination": "Google Drive portfolio folder",
+      "status": "currently contact enquiry, matching public portfolio folder not verified"
+    },
+    {
+      "service": "Content & Video",
+      "currentDestination": "/contact?source=additional-service&service=content-video&request=portfolio",
+      "requiredDestination": "Google Drive portfolio folder",
+      "status": "currently contact enquiry, matching public portfolio folder not verified"
+    },
+    {
+      "service": "Digital Planner Design",
+      "currentDestination": "/contact?source=additional-service&service=digital-planners&request=portfolio",
+      "requiredDestination": "Google Drive portfolio folder",
+      "status": "currently contact enquiry, matching public portfolio folder not verified"
+    },
+    {
+      "service": "Standalone Automation",
+      "currentDestination": "/contact?source=additional-service&service=automation&request=portfolio",
+      "requiredDestination": "Google Drive portfolio folder",
+      "status": "currently contact enquiry, matching public portfolio folder not verified"
+    }
+  ],
+  "excludedLatest": [
+    {
+      "name": "KraveBeauty",
+      "reason": "Error: Blank or nearly uniform capture",
+      "source": "https://kravebeauty.com/",
+      "status": "hold; no fake or broken media"
+    },
+    {
+      "name": "Budd Pools",
+      "reason": "Error: Inaccessible or incomplete page: 403 Just a moment...",
+      "source": "https://www.buddpools.com/",
+      "status": "hold; no fake or broken media"
+    },
+    {
+      "name": "Mass Precision Coating",
+      "reason": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.massprecisioncoating.com/\nCall log:\n  - navigating to \"https://www.massprecisioncoating.com/\", waiting until \"domcontentloaded\"\n",
+      "source": "https://www.massprecisioncoating.com/",
+      "status": "hold; no fake or broken media"
+    },
+    {
+      "name": "Beach Cities Cinema",
+      "reason": "Error: Inaccessible or incomplete page: 404 Reconnect Your Domain | Wix.com",
+      "source": "https://www.beachcitiescinema.com/",
+      "status": "hold; no fake or broken media"
+    },
+    {
+      "name": "ASL Kids Club",
+      "reason": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.aslkidsclub.org/\nCall log:\n  - navigating to \"https://www.aslkidsclub.org/\", waiting until \"domcontentloaded\"\n",
+      "source": "https://www.aslkidsclub.org/",
+      "status": "hold; no fake or broken media"
+    },
+    {
+      "name": "EWI BD",
+      "reason": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.ewi-bd.com/\nCall log:\n  - navigating to \"https://www.ewi-bd.com/\", waiting until \"domcontentloaded\"\n",
+      "source": "https://www.ewi-bd.com/",
+      "status": "hold; no fake or broken media"
+    },
+    {
+      "name": "B Better Now",
+      "reason": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.bbetternow.com/\nCall log:\n  - navigating to \"https://www.bbetternow.com/\", waiting until \"domcontentloaded\"\n",
+      "source": "https://www.bbetternow.com/",
+      "status": "hold; no fake or broken media"
+    },
+    {
+      "name": "Blaccroc Insurance",
+      "reason": "Error: Inaccessible or incomplete page: 404 Reconnect Your Domain | Wix.com",
+      "source": "https://www.blaccrocinsurance.group/",
+      "status": "hold; no fake or broken media"
+    },
+    {
+      "name": "The Bookshop",
+      "reason": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.thebookshop.biz/\nCall log:\n  - navigating to \"https://www.thebookshop.biz/\", waiting until \"domcontentloaded\"\n",
+      "source": "https://www.thebookshop.biz/",
+      "status": "hold; no fake or broken media"
+    },
+    {
+      "name": "Pound Ridge Car Show",
+      "reason": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://poundridgecarshow.com/\nCall log:\n  - navigating to \"https://poundridgecarshow.com/\", waiting until \"domcontentloaded\"\n",
+      "source": "https://poundridgecarshow.com/",
+      "status": "hold; no fake or broken media"
+    },
+    {
+      "name": "Fix My Alopecia",
+      "reason": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://fixmyalopecia.com/\nCall log:\n  - navigating to \"https://fixmyalopecia.com/\", waiting until \"domcontentloaded\"\n",
+      "source": "https://fixmyalopecia.com/",
+      "status": "hold; no fake or broken media"
+    },
+    {
+      "name": "MRO City",
+      "reason": "Error: Inaccessible or incomplete page: 404 Reconnect Your Domain | Wix.com",
+      "source": "https://www.mrocity.info/",
+      "status": "hold; no fake or broken media"
+    },
+    {
+      "name": "Wix Studio Ebook Store",
+      "reason": "Error: Inaccessible or incomplete page: 404 404 Error: Page Not Found | Wix Studio",
+      "source": "https://mt2976.wixstudio.com/ebook-store",
+      "status": "hold; no fake or broken media"
+    },
+    {
+      "name": "GBG Consulting LLC",
+      "reason": "Error: Inaccessible or incomplete page: 404 Squarespace - Website Expired",
+      "source": "https://gbgconsultingllc.com/",
+      "status": "hold; no fake or broken media"
+    }
+  ],
+  "removedByRequest": [
+    {
+      "name": "Park Lane Copenhagen",
+      "reason": "Removed at owner's request; capture quality unsuitable."
+    }
+  ],
+  "skipped": [
+    {
+      "name": "Warranty Wizards Figma",
+      "reason": "Already represented in portfolio"
+    },
+    {
+      "name": "Booing Bicycle Figma",
+      "reason": "Design file requires separate authorized Figma capture"
+    },
+    {
+      "name": "DaVinci Resolve Craftsman",
+      "reason": "Already represented in portfolio"
+    }
+  ],
+  "pendingCandidates": [
+    {
+      "name": "Spice & Easy Cyprus",
+      "status": "conditional addition; locate approved final asset/permission and inspect actual current website"
+    },
+    {
+      "name": "Booing Bicycle Figma",
+      "status": "separate authorized Figma capture needed; not counted in 58"
+    }
+  ],
+  "nextMilestone": "Global spacing and shared component system; maintain this inventory as single source for subsequent visual QA."
+}
