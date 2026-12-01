@@ -5,7 +5,7 @@
 
 /* Shared services: credible metrics as one composed editorial panel */
 .service-proof-strip{
-  padding:clamp(42px,6vw,84px) 0!important;
+  padding:var(--oy-section-gap,56px) 0!important;
   border-block:1px solid var(--oy-line)!important;
   background:var(--oy-bg-soft,#0e1912)!important;
 }
@@ -104,7 +104,7 @@
 .commerce-page .commerce-hero.service-hero{
   display:block!important;
   min-height:0!important;
-  padding:clamp(50px,6vw,96px) 0!important;
+  padding:clamp(38px,4.8vw,66px) 0!important;
 }
 .commerce-hero-layout{
   display:grid!important;
@@ -209,12 +209,12 @@
 
 /* Contact: one focused two-column enquiry, no duplicate giant hero. */
 .contact-page{background:var(--oy-bg)!important}
-.contact-stage{padding:clamp(46px,6vw,92px) 0 clamp(64px,7vw,110px)}
+.contact-stage{padding:var(--oy-section-gap,56px) 0}
 .contact-stage-grid{
   display:grid!important;
   grid-template-columns:minmax(0,.83fr) minmax(0,1.17fr);
   align-items:start;
-  gap:clamp(35px,6vw,100px);
+  gap:clamp(28px,4vw,56px);
 }
 .contact-stage-grid>*{min-width:0}
 .contact-intro{position:sticky;top:115px}
@@ -254,7 +254,7 @@
 .contact-form-card.diagnostic{
   background:var(--oy-panel)!important;
   border:1px solid var(--oy-line)!important;
-  padding:clamp(23px,3.8vw,48px)!important;
+  padding:clamp(20px,3vw,36px)!important;
   border-radius:20px!important;
   box-shadow:0 20px 55px rgba(0,0,0,.07)!important;
   min-width:0;
@@ -387,7 +387,7 @@ html[data-theme="light"] .contact-form-group+.contact-form-group{border-color:#e
   .commerce-page .commerce-hero h1{font-size:clamp(36px,8.5vw,49px)!important}
   .commerce-image-wrap{min-height:0}
   .commerce-image-wrap img{height:275px}
-  .contact-stage{padding:42px 0 60px}
+  .contact-stage{padding:34px 0 42px}
   .contact-intro h1{font-size:clamp(36px,8.5vw,49px)!important}
   .contact-intro-rule{margin:28px 0 14px}
   .contact-form-group .form-grid{grid-template-columns:1fr!important}
@@ -412,7 +412,7 @@ html[data-theme="light"] .contact-form-group+.contact-form-group{border-color:#e
 .service-proof-strip .service-proof-inner article:first-child,
 .service-proof-strip .service-proof-inner article:last-child{
   min-width:0;
-  min-height:clamp(205px,17vw,245px)!important;
+  min-height:clamp(172px,15vw,210px)!important;
   padding:clamp(22px,2.5vw,34px)!important;
   border:1px solid var(--oy-line)!important;
   border-radius:18px!important;
@@ -425,7 +425,7 @@ html[data-theme="light"] .contact-form-group+.contact-form-group{border-color:#e
   border-left:1px solid var(--oy-line)!important;
 }
 .service-proof-strip .service-proof-index{
-  margin-bottom:clamp(25px,3.4vw,49px)!important;
+  margin-bottom:clamp(16px,2vw,28px)!important;
   font-size:10px!important;
   line-height:1.45!important;
 }
