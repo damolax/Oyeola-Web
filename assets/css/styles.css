@@ -3267,3 +3267,12 @@ html[data-theme="light"] .cta-band .container{padding:clamp(24px,3.8vw,44px)!imp
 .oy-enquiry-context{margin:12px 0 0;padding:12px 14px;border:1px solid var(--oy-line);border-radius:10px;background:var(--oy-bg-soft);color:var(--oy-text)!important;font-size:13px;line-height:1.6}
 .oy-enquiry-context[hidden]{display:none!important}
 @media(max-width:680px){.oy-directory-crosslink{align-items:flex-start;flex-direction:column}.oy-directory-crosslink>.btn{max-width:100%}}
+
+/* QA: constrain brand artwork and keep header controls independently clickable. */
+.studio-header-row>.studio-brand{flex:0 1 auto;min-width:0;max-width:100%;position:relative}
+.studio-brand>.brand-infinity{flex:0 0 58px;min-width:0;max-width:100%;overflow:hidden}
+.studio-brand>.brand-infinity>svg{display:block;width:100%!important;height:100%!important;max-width:100%;overflow:hidden;pointer-events:none}
+.studio-header-row>.studio-header-actions{position:relative;z-index:1;flex:0 0 auto;min-width:0}
+.studio-header-actions>.theme-toggle{width:44px!important;height:44px!important;min-width:44px;flex:0 0 44px}
+@media(max-width:720px){.studio-header-actions>.studio-project-cta{display:none!important}.studio-brand>.brand-infinity{flex-basis:50px}.studio-header-row{gap:10px!important}}
+@media(max-width:440px){.studio-brand>.brand-infinity{flex-basis:44px}.studio-brand-type{display:none!important}.studio-header-row>.studio-brand{flex:0 0 auto}.studio-header-actions>.studio-menu-btn{min-width:96px!important}}
