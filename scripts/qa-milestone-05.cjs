@@ -24,61 +24,53 @@ const results=[]; const failures=[];const record=(name,ok,details)=>{results.pus
  try{
  const core=['index.html','services.html','websites.html','industries.html','platforms.html','about.html','contact.html','blog.html','additional-services.html','work.html','showroom/index.html','testimonials.html','privacy.html'];
  for(const width of [1440,768,390,320]){
-  const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
+ for(const theme of ['light','dark']){
+  const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce',colorScheme:theme});
   await context.route('**/*',async route=>{const url=route.request().url();if(url.startsWith(base))await route.continue();else await route.abort()});
   const page=await context.newPage();
-  for(const theme of ['light','dark']){
    await page.addInitScript(t=>localStorage.setItem('oyeola-theme',t),theme);
    for(const file of [...core,...inv.entries.map(e=>e.page)]){
     try{
      const response=await page.goto(base+file,{waitUntil:'domcontentloaded',timeout:15000});
-     await page.evaluate(t=>{document.documentElement.dataset.theme=t;},theme);
+     if(file!=='showroom/index.html')await page.waitForFunction(t=>document.documentElement.dataset.theme===t,theme,{timeout:5000});
      const detail=await page.evaluate(async()=>{
        const imgs=[...document.querySelectorAll('main img[src]')].filter(i=>new URL(i.src).origin===location.origin);
        for(const i of imgs)i.loading='eager';
        await Promise.race([Promise.all(imgs.map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,3500))]);
-       return {overflow:document.documentElement.scrollWidth>innerWidth+3,width:document.documentElement.scrollWidth,broken:imgs.filter(i=>i.complete&&i.naturalWidth===0).map(i=>i.getAttribute('src')),pendingImages:imgs.filter(i=>!i.complete).length,h1:document.querySelectorAll('main h1').length,theme:document.documentElement.dataset.theme};
+       return {overflow:document.documentElement.scrollWidth>innerWidth+3,width:document.documentElement.scrollWidth,broken:imgs.filter(i=>i.complete&&i.naturalWidth===0).map(i=>i.getAttribute('src')),pendingImages:imgs.filter(i=>!i.complete).length,h1:document.querySelectorAll('main h1').length,theme:document.documentElement.dataset.theme||null,overflowElements:document.documentElement.scrollWidth>innerWidth+3?[...document.querySelectorAll('body *')].filter(el=>{const r=el.getBoundingClientRect();return r.width&&r.right>innerWidth+3&&getComputedStyle(el).position!=='fixed'}).slice(0,12).map(el=>({tag:el.tagName,cls:typeof el.className==='string'?el.className:'',right:Math.round(el.getBoundingClientRect().right)})):[]};
      });
-     record(file+' '+width+' '+theme,response?.ok()&&!detail.overflow&&!detail.broken.length&&!detail.pendingImages&&detail.h1===1&&detail.theme===theme,detail);
+     record(file+' '+width+' '+theme,response?.ok()&&!detail.overflow&&!detail.broken.length&&!detail.pendingImages&&detail.h1===1&&(file==='showroom/index.html'||detail.theme===theme),detail);
     }catch(e){record(file+' '+width+' '+theme,false,String(e))}
    }
-  }
   await context.close();
+ }
  }
  const context=await browser.newContext({viewport:{width:390,height:844},reducedMotion:'reduce'});
  await context.route('**/*',async route=>{const u=route.request().url();if(u.startsWith(base))await route.continue();else await route.abort()});
  const page=await context.newPage();
+ page.setDefaultTimeout(8000);
+ const check=async(name,fn)=>{try{const result=await fn();record(name,!!result,{})}catch(e){record(name,false,String(e).slice(0,1200))}};
  await page.goto(base+'work.html');
  for(const [type,expected] of [['project',17],['reference',40],['all',57]]){
-  await page.locator('[data-unified-filter="'+type+'"]').click();
-  record('Gallery filter '+type,await page.locator('.pp-grid-card:not([hidden])').count()===expected,{expected});
+  await check('Gallery filter '+type,async()=>{await page.locator('[data-unified-filter="'+type+'"]').click();return await page.locator('.pp-grid-card:not([hidden])').count()===expected});
  }
- await page.locator('#portfolio-search').fill('zz-no-match-zz');
- record('Empty search state',await page.locator('#portfolio-empty').isVisible(),{});
- await page.locator('#portfolio-reset').click();
- record('Reset gallery',await page.locator('.pp-grid-card:not([hidden])').count()===57,{});
- await page.locator('.studio-menu-btn').click();
- await page.locator('.studio-menu-close').waitFor({state:'visible'});
- await page.keyboard.press('Escape');
- record('Menu Escape and restored focus',await page.locator('.studio-menu-btn').getAttribute('aria-expanded')==='false',{});
- const before=await page.locator('html').getAttribute('data-theme');await page.locator('.theme-toggle').click();
- record('Theme toggle',await page.locator('html').getAttribute('data-theme')!==before,{});
+ await check('Empty search state',async()=>{await page.locator('#portfolio-search').fill('zz-no-match-zz');return await page.locator('#portfolio-empty').isVisible()});
+ await check('Reset gallery',async()=>{await page.locator('#portfolio-reset').click();return await page.locator('.pp-grid-card:not([hidden])').count()===57});
+ await check('Menu Escape and restored focus',async()=>{await page.locator('.studio-menu-btn').click();await page.locator('.studio-menu-close').waitFor({state:'visible'});await page.keyboard.press('Escape');await page.locator('#studio-menu').waitFor({state:'hidden'});return await page.locator('.studio-menu-btn').getAttribute('aria-expanded')==='false'&&await page.locator('.studio-menu-btn').evaluate(el=>document.activeElement===el)});
+ await check('Theme toggle',async()=>{const before=await page.locator('html').getAttribute('data-theme');await page.locator('.theme-toggle').click();return await page.locator('html').getAttribute('data-theme')!==before});
  await page.goto(base+'contact.html?source=additional-service&service=klaviyo&request=portfolio');
- record('Contact context',await page.locator('[data-enquiry-context]').isVisible()&&await page.locator('#contact-service').inputValue()==='Additional partner-led service',{});
- record('Required fields',await page.locator('form[data-lead-form]').evaluate(f=>!f.checkValidity()),{});
+ await check('Contact context',async()=>{await page.locator('[data-enquiry-context]').waitFor({state:'visible'});return await page.locator('#contact-service').inputValue()==='Additional partner-led service'});
+ await check('Required fields',async()=>await page.locator('form[data-lead-form]').evaluate(f=>!f.checkValidity()));
  let mockPayload=null;
  await page.route('**/api/lead',async route=>{mockPayload=route.request().postDataJSON();await route.fulfill({json:{ok:true,capture:'test'}})});
- await page.locator('#contact-name').fill('QA Test');await page.locator('#contact-email').fill('qa@example.invalid');await page.locator('#contact-problem').fill('Mock-only regression test.');
- await page.locator('form[data-lead-form] button[type=submit]').click();
- await page.locator('[data-form-status].success').waitFor();
- record('Mock enquiry context and success',mockPayload?.service==='klaviyo'&&mockPayload?.request==='portfolio',{});
+ await check('Mock enquiry context and success',async()=>{await page.locator('#contact-name').fill('QA Test');await page.locator('#contact-email').fill('qa@example.invalid');await page.locator('#contact-problem').fill('Mock-only regression test.');await page.locator('form[data-lead-form] button[type=submit]').click();await page.locator('[data-form-status].success').waitFor();return mockPayload?.service==='klaviyo'&&mockPayload?.request==='portfolio'});
  for(const e of inv.entries.filter(x=>x.walkthrough)){
   try{await page.goto(base+e.page,{waitUntil:'domcontentloaded'});
-   const v=page.locator('video').filter({has:page.locator('source[src$="walkthrough.mp4"]')}).first();
+   const v=page.locator('video[src$="walkthrough.mp4"],video:has(source[src$="walkthrough.mp4"])').first();
    const detail=await v.evaluate(async el=>{el.muted=true;el.preload='auto';el.load();try{await Promise.race([el.play(),new Promise((_,r)=>setTimeout(()=>r(Error('play timeout')),8000))]);await new Promise(r=>setTimeout(r,350));const d={duration:el.duration,time:el.currentTime,controls:el.controls,error:el.error?.message};el.pause();return d}catch(e){return {error:String(e)}}});
    record('Video '+e.slug,detail.controls&&detail.duration>0&&detail.time>0&&!detail.error,detail);
   }catch(e){record('Video '+e.slug,false,String(e))}
  }
  await context.close();
  }finally{await browser.close()}
-})().catch(e=>record('Suite execution',false,String(e))).finally(()=>{fs.writeFileSync('milestone-05-qa.json',JSON.stringify({results,failures},null,2));console.log(JSON.stringify({checks:results.length,failures:failures.length,examples:failures.slice(0,20)}));server.close();process.exitCode=failures.length?1:0});
+})().catch(e=>record('Suite execution',false,String(e))).finally(()=>{fs.writeFileSync('milestone-05-qa.json',JSON.stringify({results,failures},null,2));console.log(JSON.stringify({checks:results.length,failures:failures.length,examples:failures.slice(0,20),diagnostics:results.filter(r=>!r.ok).slice(0,30)}));server.close();process.exitCode=failures.length?1:0});
