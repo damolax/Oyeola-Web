@@ -1,0 +1,43 @@
+name: Milestone 5 read-only responsive QA
+on:
+  push:
+    branches: [design/milestone-05-qa]
+    paths:
+      - 'scripts/qa-milestone-05.cjs'
+      - '.github/workflows/milestone-05-qa.yml'
+      - 'assets/**'
+      - '**/*.html'
+      - 'api/lead.js'
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependency
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Check JavaScript syntax
+        run: |
+          node --check api/lead.js
+          node --check assets/js/site.js
+          node --check assets/js/forms.js
+          node --check assets/js/portfolio-hydration.js
+          node --check scripts/qa-milestone-05.cjs
+      - name: Run local regression suite
+        run: node scripts/qa-milestone-05.cjs
+      - name: Upload QA report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: milestone-05-qa
+          path: milestone-05-qa.json
+          if-no-files-found: warn
