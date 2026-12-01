@@ -2696,10 +2696,10 @@ html body footer.footer .footer-logo img{display:block!important;width:190px!imp
    Responsive rules here deliberately win over historic overlapping breakpoints. */
 :root{
   --oy-layout-max:1200px;
-  --oy-gutter:clamp(18px,4vw,58px);
-  --oy-section-gap:clamp(56px,7vw,100px);
-  --oy-grid-gap:clamp(14px,2.1vw,24px);
-  --oy-card-inset:clamp(20px,2.35vw,30px);
+  --oy-gutter:clamp(18px,3.5vw,48px);
+  --oy-section-gap:clamp(44px,5.2vw,76px);
+  --oy-grid-gap:clamp(14px,1.8vw,22px);
+  --oy-card-inset:clamp(18px,2vw,26px);
   --oy-focus-ring:0 0 0 3px rgba(99,244,109,.5);
 }
 html{scroll-padding-top:100px;scrollbar-gutter:stable}
@@ -2727,7 +2727,7 @@ body{line-height:1.6}
 .section{padding-block:var(--oy-section-gap)!important}
 .section-head{
   gap:clamp(18px,3vw,44px)!important;
-  margin-bottom:clamp(26px,3.5vw,46px)!important;
+  margin-bottom:clamp(20px,2.6vw,34px)!important;
   align-items:end;
 }
 .section-head:has(> :only-child){grid-template-columns:minmax(0,1fr)!important}
@@ -2738,7 +2738,7 @@ body{line-height:1.6}
 }
 .section-head p:not(.eyebrow){line-height:1.68!important;max-width:60ch}
 .page-hero,.service-hero,.case-hero{
-  padding-block:clamp(52px,6vw,88px) clamp(42px,5vw,72px)!important;
+  padding-block:clamp(38px,4.8vw,66px) clamp(32px,4vw,56px)!important;
 }
 .page-hero .display,.service-hero h1{
   font-size:clamp(38px,5.8vw,74px)!important;
@@ -2769,7 +2769,7 @@ body{line-height:1.6}
 
 /* Hero: preserve original founder image and infinity animation, remove
    fixed minimum column widths that otherwise cause tablet overflow. */
-.hero{padding-block:clamp(46px,6vw,90px)!important}
+.hero{padding-block:clamp(32px,4.4vw,64px)!important}
 .hero-shell{max-width:100%;min-width:0}
 .hero-shell .hero-grid{
   grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)!important;
@@ -2855,7 +2855,7 @@ body{line-height:1.6}
   .footer-grid>div:last-child{grid-column:auto!important}
 }
 @media(max-width:680px){
-  :root{--oy-gutter:18px;--oy-section-gap:56px;--oy-card-inset:20px}
+  :root{--oy-gutter:18px;--oy-section-gap:42px;--oy-card-inset:18px}
   .studio-header-row{min-height:68px!important;gap:8px!important}
   .studio-header-actions{gap:8px!important}
   .studio-brand-type strong{font-size:14px}
@@ -2871,16 +2871,16 @@ body{line-height:1.6}
   }
   .studio-menu-meta{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px!important}
   .studio-menu-cta{grid-column:1/-1}
-  .hero{padding-block:26px 44px!important}
+  .hero{padding-block:22px 32px!important}
   .hero-shell{border-radius:22px!important}
   .hero-shell .hero-grid{padding:26px 22px 0!important}
   .hero-shell .hero-copy .display{font-size:clamp(38px,10vw,54px)!important;line-height:1.08!important}
   .hero-shell .lead{font-size:16px!important}
   .hero-portrait img{max-height:420px!important}
-  .page-hero,.service-hero,.case-hero{padding-block:42px 38px!important}
+  .page-hero,.service-hero,.case-hero{padding-block:34px 30px!important}
   .page-hero .display,.service-hero h1{font-size:clamp(34px,8.4vw,48px)!important}
   .section-head h2,.copy h2{font-size:clamp(29px,7.6vw,39px)!important}
-  .section-head{margin-bottom:26px!important}
+  .section-head{margin-bottom:22px!important}
   .cta-band .cta-inner{align-items:flex-start!important}
   .footer-grid{grid-template-columns:minmax(0,1fr)!important}
   .footer-bottom{align-items:flex-start;flex-direction:column;gap:10px!important}
@@ -3230,3 +3230,28 @@ html[data-theme="light"] .cta-band .container :is(h2,h3){color:#ffffff!important
 html[data-theme="light"] .cta-band .container :is(p,.eyebrow){color:#b9ddc1!important}
 html[data-theme="light"] .cta-band .btn,
 html[data-theme="light"] .cta-band .btn :is(span,strong){color:#0d2618!important}
+
+/* Milestone 2: shared compact rhythm and accessible interaction sizing. */
+:root{--oy-heading-gap:clamp(14px,2vw,22px);--oy-section-title:clamp(30px,3.7vw,50px);--oy-page-title:clamp(38px,5.4vw,72px);--oy-radius-card:16px}
+.section-head h2,.copy h2{font-size:var(--oy-section-title)!important;line-height:1.15!important}
+.page-hero .display,.service-hero h1{font-size:var(--oy-page-title)!important;line-height:1.09!important;margin-bottom:var(--oy-heading-gap)!important}
+.actions .btn,.cta-band .btn,.studio-project-cta{min-width:0!important;white-space:normal!important;max-width:100%!important;text-align:center}
+.service-grid,.feature-grid,.testimonial-grid,.learning-grid,.toolbox-grid{align-items:stretch}
+.service-tile,.feature-card,.testimonial-card{border-radius:var(--oy-radius-card)!important}
+.studio-header-row{min-height:70px!important}
+.studio-menu-btn,.theme-toggle,.studio-menu-close{min-height:44px}
+.studio-menu-nav a{line-height:1.16!important}
+.footer-grid{gap:clamp(20px,2.6vw,36px)!important}
+html[data-theme] .footer{padding-top:clamp(28px,3.4vw,46px)!important;padding-bottom:22px!important}
+html[data-theme="light"] .cta-band{padding:var(--oy-section-gap) 0!important}
+html[data-theme="light"] .cta-band .container{padding:clamp(24px,3.8vw,44px)!important}
+@media(max-width:680px){
+ :root{--oy-section-title:clamp(28px,7.1vw,38px);--oy-page-title:clamp(34px,8.4vw,48px);--oy-radius-card:14px}
+ .studio-header-row{min-height:64px!important}
+ .studio-menu-nav a{padding-block:10px!important}
+ .footer-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px 14px!important}
+ .footer-grid>div:first-child,.footer-grid>div:last-child{grid-column:1/-1!important}
+ .footer-grid a{overflow-wrap:anywhere}
+ .actions .btn{max-width:100%!important}
+}
+@media(max-width:360px){.footer-grid{grid-template-columns:minmax(0,1fr)!important}.footer-grid>div{grid-column:1/-1!important}}
