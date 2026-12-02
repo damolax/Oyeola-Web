@@ -1,5 +1,6 @@
 import { getSql, logDatabaseError } from './_neon.js';
 import crypto from 'node:crypto';
+import { notifyOwner } from './_lead-notification.js';
 const allowedTypes=new Set(['contact','website-check','operations-check','planner-download','start-here']);
 const fallbackEmail='hello@oyeolaonline.com';
 const clean=(v,max=2000)=>String(v??'').trim().slice(0,max);
@@ -15,13 +16,13 @@ function isRateLimited(req){
 }
 const safeHtml=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
 async function sendResendMail(to,subject,html){
-  const response=await fetch('https://api.resend.com/emails',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+process.env.RESEND_API_KEY},body:JSON.stringify({from:process.env.OYEOLA_FROM_EMAIL,to:[to],subject,html})});
+  const response=await fetch('https://api.resend.com/emails',{method:'POST',signal:AbortSignal.timeout(10000),headers:{'Content-Type':'application/json',Authorization:'Bearer '+process.env.RESEND_API_KEY},body:JSON.stringify({from:process.env.OYEOLA_FROM_EMAIL,to:[to],subject,html})});
   if(!response.ok)throw new Error('Email provider returned '+response.status);
 }
 
 
 async function deliverByEmail(payload){
-  const response=await fetch(`https://formsubmit.co/ajax/${fallbackEmail}`,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({
+  const response=await fetch(`https://formsubmit.co/ajax/${fallbackEmail}`,{method:'POST',signal:AbortSignal.timeout(10000),headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({
     _subject:`Oyeola ${payload.type} enquiry from ${payload.name||payload.email}`,_template:'table',_captcha:'false',
     name:payload.name,email:payload.email,service_type:payload.service_type,business_url:payload.business_url,problem:payload.problem,desired_result:payload.desired_result,timeline:payload.timeline,source_page:payload.source_page,score:payload.score??'',result_label:payload.result_label,details:JSON.stringify(payload.details||{}),submitted_at:payload.created_at
   })});
@@ -45,19 +46,23 @@ export default async function handler(req,res){
   if(!capture){
     try{await deliverByEmail(payload);capture='email'}catch(error){return res.status(502).json({error:'Your enquiry could not be delivered automatically. Please email Oyeola directly.'})}
   }
-  // Await notifications so Vercel does not terminate requests with email sends still running.
-  if(process.env.RESEND_API_KEY&&process.env.OYEOLA_FROM_EMAIL){
-    const receipt=type==='planner-download'
-      ? 'Your requested planner sample is unlocked on the page.'
-      : 'Your enquiry has been received.';
-    const note='<div style="font-family:Arial,sans-serif;line-height:1.6"><h2>New Oyeola enquiry</h2><p><strong>Type:</strong> '+safeHtml(type)+'</p><p><strong>From:</strong> '+safeHtml(payload.name)+' ('+safeHtml(payload.email)+')</p><p><strong>Service:</strong> '+safeHtml(payload.service_type)+'</p><p><strong>Source:</strong> '+safeHtml(payload.source_page)+'</p><p><strong>Enquiry context:</strong> '+safeHtml(JSON.stringify(payload.details))+'</p><p><strong>What they need:</strong> '+safeHtml(payload.problem)+'</p><p><strong>Desired outcome:</strong> '+safeHtml(payload.desired_result)+'</p><p>Saved through: '+safeHtml(capture)+'</p></div>';
-    const toOwner=process.env.OYEOLA_NOTIFY_EMAIL||fallbackEmail;
-    const results=await Promise.allSettled([
-      sendResendMail(toOwner,'New Oyeola '+type+' enquiry from '+(payload.name||payload.email),note),
-      sendResendMail(email,'Oyeola received your enquiry','<div style="font-family:Arial,sans-serif;line-height:1.6"><h2>Thanks'+(payload.name?', '+safeHtml(payload.name):'')+'.</h2><p>'+safeHtml(receipt)+'</p></div>')
-    ]);
-    results.forEach((result,i)=>{if(result.status==='rejected')console.error(i===0?'Owner notification failed':'Lead receipt failed',result.reason)});
+  // Save is independent of notification. Never report an email as sent unless the provider accepts it.
+  const receipt=type==='planner-download'
+    ? 'Your requested planner sample is unlocked on the page.'
+    : 'Your enquiry has been received.';
+  const note='<div style="font-family:Arial,sans-serif;line-height:1.6"><h2>New Oyeola enquiry</h2><p><strong>Type:</strong> '+safeHtml(type)+'</p><p><strong>From:</strong> '+safeHtml(payload.name)+' ('+safeHtml(payload.email)+')</p><p><strong>Service:</strong> '+safeHtml(payload.service_type)+'</p><p><strong>Source:</strong> '+safeHtml(payload.source_page)+'</p><p><strong>Enquiry context:</strong> '+safeHtml(JSON.stringify(payload.details))+'</p><p><strong>What they need:</strong> '+safeHtml(payload.problem)+'</p><p><strong>Desired outcome:</strong> '+safeHtml(payload.desired_result)+'</p><p>Saved through: '+safeHtml(capture)+'</p></div>';
+  const resendConfigured=Boolean(process.env.RESEND_API_KEY&&process.env.OYEOLA_FROM_EMAIL);
+  const notification=await notifyOwner({
+    capture,
+    resendConfigured,
+    resend:()=>sendResendMail(process.env.OYEOLA_NOTIFY_EMAIL||fallbackEmail,'New Oyeola '+type+' enquiry from '+(payload.name||payload.email),note),
+    fallback:()=>deliverByEmail(payload)
+  });
+  if(notification==='unconfirmed')console.warn('Lead saved but owner email notification unconfirmed');
+  if(resendConfigured){
+    try{await sendResendMail(email,'Oyeola received your enquiry','<div style="font-family:Arial,sans-serif;line-height:1.6"><h2>Thanks'+(payload.name?', '+safeHtml(payload.name):'')+'.</h2><p>'+safeHtml(receipt)+'</p></div>')}
+    catch{console.warn('Lead receipt notification unconfirmed')}
   }
 
-  return res.status(200).json({ok:true,capture});
+  return res.status(200).json({ok:true,capture,notification});
 }
