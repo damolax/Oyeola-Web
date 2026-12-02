@@ -4,6 +4,7 @@ on:
     branches: [design/milestone-05-qa]
     paths:
       - 'scripts/qa-milestone-05.cjs'
+      - 'scripts/visual-qa.cjs'
       - '.github/workflows/milestone-05-qa.yml'
       - 'assets/**'
       - '**/*.html'
@@ -42,6 +43,16 @@ jobs:
           node --check scripts/qa-milestone-05.cjs
       - name: Run local regression suite
         run: node scripts/qa-milestone-05.cjs
+      - name: Capture visual QA
+        if: always()
+        run: node scripts/visual-qa.cjs
+      - name: Upload visual screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: milestone-06-visual-qa
+          path: visual-qa/
+          if-no-files-found: warn
       - name: Upload QA report
         if: always()
         uses: actions/upload-artifact@v4
