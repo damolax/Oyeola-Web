@@ -22,7 +22,11 @@ const results=[]; const failures=[];const record=(name,ok,details)=>{results.pus
  const base='http://127.0.0.1:8098/';
  const browser=await chromium.launch({headless:true});
  try{
- const core=['index.html','services.html','websites.html','industries.html','platforms.html','about.html','contact.html','blog.html','additional-services.html','work.html','showroom/index.html','testimonials.html','privacy.html'];
+ const core=['index.html','services.html','websites.html','industries.html','platforms.html','about.html','contact.html','blog.html','additional-services.html','work.html','showroom/index.html','testimonials.html','privacy.html','additional-portfolios/klaviyo.html','case-studies/aster-bloom-klaviyo-welcome-flow.html'];
+ const deployConfig=JSON.parse(fs.readFileSync('vercel.json','utf8'));
+ const klaviyoPaths=['/additional-portfolios/klaviyo','/additional-portfolios/klaviyo.html','/case-studies/aster-bloom-klaviyo-welcome-flow','/case-studies/aster-bloom-klaviyo-welcome-flow.html'];
+ record('Klaviyo routes are not redirected to private Drive',!deployConfig.redirects.some(r=>klaviyoPaths.includes(r.source)),{});
+ record('Klaviyo directory link is local',fs.readFileSync('additional-services.html','utf8').includes('href="/additional-portfolios/klaviyo"'),{});
  for(const width of [1440,768,390,320]){
  for(const theme of ['light','dark']){
   const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce',colorScheme:theme});
