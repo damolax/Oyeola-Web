@@ -8,6 +8,7 @@ on:
       - 'assets/**'
       - '**/*.html'
       - 'api/**'
+      - 'vercel.json'
       - 'scripts/test-neon-config.mjs'
       - 'scripts/test-lead-notification.mjs'
 permissions:
