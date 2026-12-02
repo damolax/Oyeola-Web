@@ -241,30 +241,38 @@
   const menuClose = $('.studio-menu-close');
   const menuBackdrop = $('[data-menu-backdrop]');
   let menuHideTimer = 0;
-
+  let menuTransition = 0;
   const setMenu = open => {
     if (!menu || !menuPanel) return;
+    const transition = ++menuTransition;
     window.clearTimeout(menuHideTimer);
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Move focus before hiding the dialog; stale animation callbacks must never reopen it.
+    if (!open && menuPanel.contains(document.activeElement)) menu.focus({preventScroll:true});
     menu.setAttribute('aria-expanded', String(open));
     menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     menuPanel.setAttribute('aria-hidden', String(!open));
+    menuPanel.inert = !open;
 
     if (open) {
       menuPanel.hidden = false;
       document.body.classList.add('studio-menu-open');
-      requestAnimationFrame(() => requestAnimationFrame(() => {
+      const finishOpen = () => {
+        if (transition !== menuTransition || menu.getAttribute('aria-expanded') !== 'true') return;
         menuPanel.classList.add('is-open');
         menuClose?.focus({preventScroll:true});
-      }));
+      };
+      if (reduceMotion) finishOpen();
+      else requestAnimationFrame(() => requestAnimationFrame(finishOpen));
       return;
     }
 
     menuPanel.classList.remove('is-open');
     document.body.classList.remove('studio-menu-open');
-    const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 650;
-    menuHideTimer = window.setTimeout(() => {
-      if (menu.getAttribute('aria-expanded') === 'false') menuPanel.hidden = true;
-    }, delay);
+    if (reduceMotion) menuPanel.hidden = true;
+    else menuHideTimer = window.setTimeout(() => {
+      if (transition === menuTransition && menu.getAttribute('aria-expanded') === 'false') menuPanel.hidden = true;
+    }, 650);
   };
 
   menu?.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
