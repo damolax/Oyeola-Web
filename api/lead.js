@@ -1,6 +1,6 @@
 import { getSql, logDatabaseError } from './_neon.js';
 import crypto from 'node:crypto';
-import { notifyOwner } from './_lead-notification.js';
+import { notifyOwner, persistOwnerNotification } from './_lead-notification.js';
 const allowedTypes=new Set(['contact','website-check','operations-check','planner-download','start-here']);
 const fallbackEmail='hello@oyeolaonline.com';
 const clean=(v,max=2000)=>String(v??'').trim().slice(0,max);
@@ -61,7 +61,7 @@ export default async function handler(req,res){
   if(notification==='unconfirmed')console.warn('Lead saved but owner email notification unconfirmed');
   // Keep notification status in the private lead record; never confuse provider acceptance with inbox receipt.
   if(savedSql&&savedSlug){
-    try{await savedSql`update cms_items set data=data || ${JSON.stringify({owner_notification:notification,owner_notification_checked_at:new Date().toISOString()})}::jsonb, updated_at=now() where item_type='lead' and slug=${savedSlug}`}
+    try{await persistOwnerNotification(savedSql,savedSlug,notification)}
     catch(error){logDatabaseError('Lead notification status update failed',error)}
   }
   if(resendConfigured){
