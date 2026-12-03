@@ -108,7 +108,7 @@ const results=[]; const failures=[];const record=(name,ok,details)=>{results.pus
  await page.route('**/api/config',r=>r.fulfill({json:{}}));
  await page.route('**/api/admin-auth?*',r=>r.fulfill({json:{setupRequired:false,email:'qa@example.invalid'}}));
  await page.route('**/api/admin-content',r=>{adminLoads++;return r.fulfill({json:{items:mockLeads}})});
- await page.goto(base+'admin/index.html');
+ await page.goto(base+'admin/lead-inbox.html');
  await check('Private dashboard counts saved and unconfirmed leads',async()=>{await page.waitForFunction(()=>document.querySelector('#count-lead')?.textContent==='2');return await page.locator('#count-lead-alert').textContent()==='1'});
  await check('Private lead list shows truthful provider statuses',async()=>{await page.locator('[data-section="lead"]').click();const t=await page.locator('#content-list').textContent();return t.includes('Private enquiry')&&t.includes('Email provider accepted')&&t.includes('Email unconfirmed')&&!t.includes('Email delivered')});
  await check('Private lead refresh fetches current records',async()=>{const before=adminLoads;await page.locator('#refresh-leads-btn').click();await page.waitForFunction(()=>document.querySelector('#lead-alert-note')?.textContent.includes('Lead list refreshed'));return adminLoads===before+1});
