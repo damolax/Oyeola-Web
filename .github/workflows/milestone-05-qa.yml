@@ -1,7 +1,7 @@
 name: Milestone 5 read-only responsive QA
 on:
   push:
-    branches: [design/milestone-05-qa]
+    branches: [design/milestone-05-qa, 'fix/post-launch-*']
     paths:
       - 'scripts/qa-milestone-05.cjs'
       - 'scripts/visual-qa.cjs'
@@ -10,6 +10,9 @@ on:
       - '**/*.html'
       - 'api/**'
       - 'vercel.json'
+      - 'admin/**'
+      - 'sitemap.xml'
+      - 'robots.txt'
       - 'scripts/test-neon-config.mjs'
       - 'scripts/test-lead-notification.mjs'
       - 'scripts/test-public-content.mjs'
@@ -39,6 +42,7 @@ jobs:
           node --check api/lead.js
           node --test scripts/test-neon-config.mjs scripts/test-lead-notification.mjs scripts/test-public-content.mjs
           node --check api/admin-content.js
+          node --check admin/admin.js
           node --check assets/js/additional-previews.js
           node --check assets/js/site.js
           node --check assets/js/forms.js
