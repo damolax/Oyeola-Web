@@ -1,0 +1,42 @@
+name: One-time Oyeola contact delivery verification
+on:
+  push:
+    branches: [ops/lead-delivery-check-20261203]
+    paths: ['.github/workflows/one-time-contact-qa.yml']
+permissions:
+  contents: read
+jobs:
+  single-test:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Send one labelled internal test only
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          const marker='OYEOLA-QA-20261203-01';
+          const name='Internal QA '+marker;
+          const email='hello@oyeolaonline.com';
+          const problem='Internal authorized operational delivery check '+marker+'. Not a customer enquiry. Please disregard.';
+          const preview='https://oyeola-71iqjaou2-oyeola.vercel.app';
+          const opts={redirect:'manual',signal:AbortSignal.timeout(15000)};
+          let probe;
+          try{probe=await fetch(preview+'/contact',opts)}catch(e){console.log(JSON.stringify({previewAccessible:false,reason:e.name}))}
+          const accessible=probe?.ok && (await probe.text()).includes('data-lead-form');
+          console.log(JSON.stringify({previewStatus:probe?.status??null,previewAccessible:!!accessible}));
+          if(accessible){
+            const r=await fetch(preview+'/api/lead',{method:'POST',redirect:'manual',signal:AbortSignal.timeout(45000),headers:{'Content-Type':'application/json'},body:JSON.stringify({type:'contact',name,email,service_type:'Website design',problem,source_page:'/contact',details:{qa_marker:marker}})});
+            const j=await r.json().catch(()=>({}));
+            console.log(JSON.stringify({mode:'preview-api',marker,status:r.status,ok:j.ok===true,capture:j.capture??null,notification:j.notification??null}));
+          }else{
+            // Protected preview cannot be submitted without access; test its existing provider directly.
+            // This does not test Neon capture or claim inbox delivery.
+            const r=await fetch('https://formsubmit.co/ajax/hello@oyeolaonline.com',{method:'POST',redirect:'manual',signal:AbortSignal.timeout(30000),headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({_subject:'Internal Oyeola contact delivery QA '+marker,_template:'table',_captcha:'false',name,email,service_type:'Website design',problem,source_page:'/contact',details:JSON.stringify({qa_marker:marker}),submitted_at:new Date().toISOString()})});
+            const j=await r.json().catch(()=>({}));
+            console.log(JSON.stringify({mode:'provider-only',marker,status:r.status,accepted:r.ok&&[true,'true'].includes(j.success),activationMentioned:/activat|confirm/i.test(String(j.message??''))}));
+          }
+          NODE
