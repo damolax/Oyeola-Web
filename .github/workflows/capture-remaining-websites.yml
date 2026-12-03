@@ -1,0 +1,30 @@
+name: Verify and capture remaining website portfolio
+on:
+  push:
+    branches: [portfolio/remaining-website-captures]
+    paths: ['scripts/capture-remaining-websites.cjs','.github/workflows/capture-remaining-websites.yml']
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser and video encoder
+        run: |
+          npm install --no-save --no-package-lock playwright sharp
+          npx playwright install --with-deps chromium
+          if ! command -v ffmpeg || ! command -v ffprobe; then sudo apt-get update -q && sudo apt-get install -y ffmpeg; fi
+      - name: Capture and verify accessible websites
+        run: node scripts/capture-remaining-websites.cjs
+      - name: Commit verified additions and improved recordings to preview branch
+        run: |
+          git config user.name "Oyeola Portfolio"
+          git config user.email "56065632+damolax@users.noreply.github.com"
+          git add work.html sitemap.xml industry-portfolios assets/industry-captures data/remaining-website-capture-report.json
+          git diff --cached --quiet || git commit -m "Add browser-verified remaining websites and concise walkthroughs"
+          git push origin HEAD:portfolio/remaining-website-captures

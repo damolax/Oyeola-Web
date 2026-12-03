@@ -4,8 +4,22 @@
 
   const fallbackEmail = 'hello@oyeolaonline.com';
   const pageParams = new URLSearchParams(location.search);
-  const contextFields = ['demo','result','source','utm_source','utm_medium','utm_campaign'];
+  const contextFields = ['demo','result','source','service','project','request','utm_source','utm_medium','utm_campaign'];
+  const serviceLabels = {'klaviyo':'Klaviyo Email Marketing','social-media-management':'Social Media Management','social-post-design':'Social Media Post Design','virtual-assistance':'Virtual Assistance','content-video':'Content & Video','digital-planners':'Digital Planner Design','automation':'Standalone Automation'};
   forms.forEach(form => {
+    const context = form.querySelector('[data-enquiry-context]');
+    const serviceKey = pageParams.get('service');
+    const service = Object.hasOwn(serviceLabels,serviceKey) ? serviceLabels[serviceKey] : null;
+    const project = pageParams.get('project');
+    if (context && service && pageParams.get('source') === 'additional-service') {
+      context.textContent = (pageParams.get('request') === 'portfolio' ? 'Portfolio request: ' : 'Selected service: ') + service + '.';
+      context.hidden = false;
+      const select = form.querySelector('[name="service_type"]');
+      if (select && !select.value) select.value = 'Additional partner-led service';
+    } else if (context && project && pageParams.get('source') === 'case-study') {
+      context.textContent = 'Project inspiration: ' + project.slice(0,120) + '.';
+      context.hidden = false;
+    }
     const demo = pageParams.get('demo');
     if (demo) {
       const note = document.createElement('div');
@@ -32,7 +46,7 @@
       })
     });
     const result = await response.json().catch(() => ({}));
-    if (!response.ok || result.success === false) {
+    if (!response.ok || ![true, 'true'].includes(result.success)) {
       throw new Error(result.message || 'The email delivery fallback could not send your enquiry.');
     }
     return result;
@@ -52,6 +66,8 @@
 
     try {
       let saved = false;
+      let rejected = false;
+      let notification = null;
 
       try {
         const response = await fetch('/api/lead', {
@@ -61,6 +77,9 @@
         });
         const result = await response.json().catch(() => ({}));
         saved = response.ok && result.ok === true;
+        notification = result.notification;
+        rejected = [400, 413, 429].includes(response.status);
+        if (rejected) { if (status) { status.textContent = result.error || 'Please review your enquiry and try again.'; status.className = 'form-status error'; } return; }
       } catch (_) {
         saved = false;
       }
@@ -70,7 +89,7 @@
       }
 
       if (status) {
-        status.textContent = form.dataset.success || 'Thanks — your details were sent.';
+        status.textContent = notification === 'unconfirmed' ? 'Your enquiry was saved. Email notification could not be confirmed; you can also contact hello@oyeolaonline.com.' : (form.dataset.success || 'Thanks — your details were received.');
         status.className = 'form-status success';
       }
       form.querySelectorAll('[data-unlock]').forEach(el => el.hidden = false);
@@ -84,6 +103,10 @@
         `Service: ${data.service_type || ''}`,
         `URL: ${data.business_url || ''}`,
         `Timeline: ${data.timeline || ''}`,
+        `Budget: ${data.budget || ''}`,
+        `Project: ${data.project || ''}`,
+        `Selected service: ${data.service || ''}`,
+        `Request: ${data.request || ''}`,
         '',
         'What is happening now?',
         data.problem || '',

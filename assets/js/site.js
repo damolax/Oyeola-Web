@@ -5,7 +5,9 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const path = location.pathname.toLowerCase();
-  const savedTheme = localStorage.getItem('oyeola-theme');
+  let savedTheme = null;
+  try { savedTheme = localStorage.getItem('oyeola-theme'); } catch (_) { /* storage may be unavailable */ }
+  if (!['light','dark'].includes(savedTheme)) savedTheme = null;
   const systemLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
   let theme = savedTheme || (systemLight ? 'light' : 'dark');
   document.documentElement.dataset.theme = theme;
@@ -16,10 +18,10 @@
   const root = '../'.repeat(directoryDepth);
   const isHome = path === '/' || path === '/index' || path === '/index.html';
   const active = isHome ? 'home'
-    : path.includes('/case-studies/') || /\/work(?:\.html)?$/.test(path) || /\/project(?:\.html)?$/.test(path) ? 'work'
+    : (path.includes('/case-studies/') || path.includes('/industry-portfolios/')) || /\/work(?:\.html)?$/.test(path) || /\/project(?:\.html)?$/.test(path) ? 'work'
     : path.includes('demos') || path.includes('demo-') || path.includes('smart-match') || path.includes('configure') || path.includes('planner-demo') || path.includes('/showroom/') ? 'showroom'
     : path.includes('/services/') || path.includes('services') || path.includes('website') || path.includes('operations') || path.includes('digital-planners') ? 'services'
-    : path.includes('/blog') ? 'blog' : path.includes('about') ? 'about' : '';
+    : path.includes('/blog') ? 'blog' : path.includes('about') ? 'about' : /\/contact(?:\.html)?\/?$/.test(path) ? 'contact' : '';
   const loaderStartedAt = performance.now();
   if (!document.querySelector('.site-loader')) {
     document.body.classList.add('site-loading');
@@ -46,7 +48,7 @@
   const finishSiteLoad = () => {
     if (loaderFinished || !siteLoader) return;
     loaderFinished = true;
-    const minimumIntro = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 120 : 1150;
+    const minimumIntro = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 300;
     const wait = Math.max(0, minimumIntro - (performance.now() - loaderStartedAt));
     window.setTimeout(() => {
       siteLoader.classList.add('is-loaded');
@@ -55,9 +57,9 @@
       window.setTimeout(() => siteLoader.remove(), 760);
     }, wait);
   };
-  if (document.readyState === 'complete') finishSiteLoad();
-  else window.addEventListener('load', finishSiteLoad, { once:true });
-  window.setTimeout(finishSiteLoad, 9000);
+  if (document.readyState !== 'loading') finishSiteLoad();
+  else document.addEventListener('DOMContentLoaded', finishSiteLoad, { once:true });
+  window.setTimeout(finishSiteLoad, 1800);
 
 
   // Continuous four-word hero: text remains meaningful if JavaScript is unavailable.
@@ -136,7 +138,7 @@
             <a class="${active==='services'?'active':''}" href="${root}services.html"><span>03</span>Services</a>
             <a class="${active==='blog'?'active':''}" href="${root}blog.html"><span>04</span>Insights</a>
             <a class="${active==='about'?'active':''}" href="${root}about.html"><span>05</span>About</a>
-            <a href="${root}contact.html"><span>06</span>Contact</a>
+            <a class="${active==='contact'?'active':''}" href="${root}contact.html"><span>06</span>Contact</a>
           </nav>
           <div class="studio-menu-meta">
             <div><small>Services</small><a href="${root}websites.html">Website design</a><a href="${root}services/ecommerce-website.html">Ecommerce websites</a><a href="${root}additional-services.html">Additional services</a></div>
@@ -167,7 +169,7 @@
   const applyTheme = next => {
     theme = next;
     document.documentElement.dataset.theme = next;
-    localStorage.setItem('oyeola-theme', next);
+    try { localStorage.setItem('oyeola-theme', next); } catch (_) { /* session theme still works */ }
     const logo = $('[data-theme-logo]');
     if (logo) logo.src = root + 'assets/logos/' + (next === 'light' ? 'logo-horizontal-light.svg' : 'logo-horizontal-dark.svg');
     const toggle = $('.theme-toggle');
@@ -239,30 +241,38 @@
   const menuClose = $('.studio-menu-close');
   const menuBackdrop = $('[data-menu-backdrop]');
   let menuHideTimer = 0;
-
+  let menuTransition = 0;
   const setMenu = open => {
     if (!menu || !menuPanel) return;
+    const transition = ++menuTransition;
     window.clearTimeout(menuHideTimer);
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Move focus before hiding the dialog; stale animation callbacks must never reopen it.
+    if (!open && menuPanel.contains(document.activeElement)) menu.focus({preventScroll:true});
     menu.setAttribute('aria-expanded', String(open));
     menu.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
     menuPanel.setAttribute('aria-hidden', String(!open));
+    menuPanel.inert = !open;
 
     if (open) {
       menuPanel.hidden = false;
       document.body.classList.add('studio-menu-open');
-      requestAnimationFrame(() => requestAnimationFrame(() => {
+      const finishOpen = () => {
+        if (transition !== menuTransition || menu.getAttribute('aria-expanded') !== 'true') return;
         menuPanel.classList.add('is-open');
         menuClose?.focus({preventScroll:true});
-      }));
+      };
+      if (reduceMotion) finishOpen();
+      else requestAnimationFrame(() => requestAnimationFrame(finishOpen));
       return;
     }
 
     menuPanel.classList.remove('is-open');
     document.body.classList.remove('studio-menu-open');
-    const delay = window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 0 : 650;
-    menuHideTimer = window.setTimeout(() => {
-      if (menu.getAttribute('aria-expanded') === 'false') menuPanel.hidden = true;
-    }, delay);
+    if (reduceMotion) menuPanel.hidden = true;
+    else menuHideTimer = window.setTimeout(() => {
+      if (transition === menuTransition && menu.getAttribute('aria-expanded') === 'false') menuPanel.hidden = true;
+    }, 650);
   };
 
   menu?.addEventListener('click', () => setMenu(menu.getAttribute('aria-expanded') !== 'true'));
@@ -279,7 +289,7 @@
     }
     if (event.key !== 'Tab') return;
     // Keep keyboard focus inside the open modal navigation.
-    const focusable = $('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])', menuPanel)
+    const focusable = $$('a[href],button:not([disabled]),input:not([disabled]),select:not([disabled]),textarea:not([disabled]),[tabindex]:not([tabindex="-1"])', menuPanel)
       .filter(element => element.getClientRects().length > 0);
     if (!focusable.length) {
       event.preventDefault();
@@ -558,6 +568,74 @@
       window.oyeolaTrack('conversion_click', { label, href: element.getAttribute('href') || '' });
     }
   }));
+
+  // Milestone 3 — only use existing, published media sources.
+  if (path.includes('/industry-portfolios/')) {
+    const hero = $('.pp-hero .pp-lead');
+    if (hero && !$('.pp-reference-disclosure')) {
+      const note = document.createElement('p');
+      note.className = 'pp-reference-disclosure';
+      note.textContent = 'Third-party design reference. This website is showcased for design inspiration and is not claimed as an Oyeola client project.';
+      hero.after(note);
+    }
+    $$('.pp-back').forEach(a => {
+      if (/all portfolio projects|all projects/i.test(a.textContent)) {
+        a.href = root + 'work.html?type=reference';
+        a.textContent = '← All design references';
+      }
+    });
+    $$('.pp-order').forEach(el => el.hidden = true);
+  }
+
+  $$('.oy-selected-views .oy-view-card').forEach(card => {
+    const original = $(':scope > a[href]', card);
+    const caption = $('figcaption', card);
+    if (!original || !caption || $('.oy-original-link', card)) return;
+    const url = new URL(original.href, location.href);
+    if (url.origin !== location.origin || !url.pathname.startsWith('/assets/')) return;
+    const link = document.createElement('a');
+    link.className = 'oy-original-link';
+    link.href = original.href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'View original image ↗';
+    link.setAttribute('aria-label', 'View original image: ' + ($('strong', caption)?.textContent || 'website capture'));
+    caption.append(link);
+  });
+
+  $$('.oy-walkthrough video').forEach(video => {
+    const src = video.querySelector('source[src]')?.getAttribute('src') || video.getAttribute('src');
+    if (!src || video.dataset.oyMediaReady) return;
+    const url = new URL(src, location.href);
+    if (url.origin !== location.origin || !url.pathname.startsWith('/assets/')) return;
+    video.dataset.oyMediaReady = 'true';
+    video.controls = true;
+    video.autoplay = false;
+    video.removeAttribute('autoplay');
+    video.preload = 'none';
+    video.playsInline = true;
+    const status = document.createElement('p');
+    status.className = 'oy-media-status';
+    const message = document.createElement('span');
+    message.textContent = 'Screen recording · Play when ready. ';
+    message.setAttribute('aria-live', 'polite');
+    const link = document.createElement('a');
+    link.href = url.href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = 'Open recording separately ↗';
+    status.append(message, link);
+    video.after(status);
+    const onError = () => { message.textContent = 'The embedded player could not load the recording. '; };
+    video.addEventListener('error', onError);
+    video.querySelectorAll('source').forEach(source => source.addEventListener('error', onError));
+    video.addEventListener('loadedmetadata', () => {
+      const seconds = Math.round(video.duration);
+      if (Number.isFinite(seconds) && seconds > 0) {
+        message.textContent = 'Screen recording · ' + Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2,'0') + ' · ';
+      }
+    });
+  });
 
   const load = src => {
     const script = document.createElement('script');

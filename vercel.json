@@ -7,16 +7,6 @@
   "trailingSlash": false,
   "redirects": [
     {
-      "source": "/case-studies/aster-bloom-klaviyo-welcome-flow.html",
-      "destination": "https://drive.google.com/drive/folders/1H3RngMQSx72rtcAOj0mcBenZ1SVWPK9V",
-      "permanent": false
-    },
-    {
-      "source": "/case-studies/aster-bloom-klaviyo-welcome-flow",
-      "destination": "https://drive.google.com/drive/folders/1H3RngMQSx72rtcAOj0mcBenZ1SVWPK9V",
-      "permanent": false
-    },
-    {
       "source": "/additional-portfolios/automation.html",
       "destination": "/additional-services",
       "permanent": false
@@ -74,16 +64,6 @@
     {
       "source": "/additional-portfolios/social-media-management",
       "destination": "/additional-services",
-      "permanent": false
-    },
-    {
-      "source": "/additional-portfolios/klaviyo.html",
-      "destination": "https://drive.google.com/drive/folders/1H3RngMQSx72rtcAOj0mcBenZ1SVWPK9V",
-      "permanent": false
-    },
-    {
-      "source": "/additional-portfolios/klaviyo",
-      "destination": "https://drive.google.com/drive/folders/1H3RngMQSx72rtcAOj0mcBenZ1SVWPK9V",
       "permanent": false
     },
     {

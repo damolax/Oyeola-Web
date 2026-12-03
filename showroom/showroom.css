@@ -44,3 +44,14 @@
 
 /* Small-screen polish */
 @media(max-width:420px){.wrap{width:calc(100% - 28px)}.hero h1{font-size:clamp(48px,13vw,72px)}.site-card{min-width:0}.site-content{min-width:0}.feature-chips{flex-wrap:wrap}.site-actions{flex-wrap:wrap}.headin{gap:10px}.logo .brand-logo{max-width:145px}.collection h2{overflow-wrap:break-word}}
+/* QA: allow the 320px showroom layout to reflow instead of clipping. */
+@media(max-width:420px){
+ .hero-layout,.project-grid,.approach-grid{grid-template-columns:minmax(0,1fr)}
+ .hero-copy,.collection-top>*,.approach-head>*,.final-layout>*,.site-content>*{min-width:0;max-width:100%}
+ .hero h1{font-size:clamp(37px,11.7vw,48px);overflow-wrap:anywhere}
+ .collection h2,.approach h2,.final-cta h2{font-size:clamp(34px,10.5vw,42px);overflow-wrap:anywhere}
+ .hero-base,.approach-head,.footer nav,.head nav,.platform-caption{flex-wrap:wrap;min-width:0}
+ .hero-base>*{min-width:0;overflow-wrap:anywhere}
+ .site-content h3,.site-type,.site-intro,.platform-tags>span,.feature-chips>span{overflow-wrap:anywhere;white-space:normal;max-width:100%}
+ .head .logo,.footer .logo{flex-shrink:1;max-width:145px}.head nav{max-width:100%}
+}

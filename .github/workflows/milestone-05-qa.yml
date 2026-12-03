@@ -1,0 +1,65 @@
+name: Milestone 5 read-only responsive QA
+on:
+  push:
+    branches: [design/milestone-05-qa]
+    paths:
+      - 'scripts/qa-milestone-05.cjs'
+      - 'scripts/visual-qa.cjs'
+      - '.github/workflows/milestone-05-qa.yml'
+      - 'assets/**'
+      - '**/*.html'
+      - 'api/**'
+      - 'vercel.json'
+      - 'scripts/test-neon-config.mjs'
+      - 'scripts/test-lead-notification.mjs'
+      - 'scripts/test-public-content.mjs'
+permissions:
+  contents: read
+jobs:
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install browser test dependency
+        run: |
+          npm install --no-save --no-package-lock playwright
+          npx playwright install --with-deps chromium
+      - name: Check JavaScript syntax
+        run: |
+          node --check api/_neon.js
+          node --check api/content.js
+          node --check api/blog-page.js
+          node --check api/blog-sitemap.js
+          node --check api/lead.js
+          node --test scripts/test-neon-config.mjs scripts/test-lead-notification.mjs scripts/test-public-content.mjs
+          node --check api/admin-content.js
+          node --check assets/js/additional-previews.js
+          node --check assets/js/site.js
+          node --check assets/js/forms.js
+          node --check assets/js/portfolio-hydration.js
+          node --check scripts/qa-milestone-05.cjs
+      - name: Run local regression suite
+        run: node scripts/qa-milestone-05.cjs
+      - name: Capture visual QA
+        if: always()
+        run: node scripts/visual-qa.cjs
+      - name: Upload visual screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: milestone-06-visual-qa
+          path: visual-qa/
+          if-no-files-found: warn
+      - name: Upload QA report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: milestone-05-qa
+          path: milestone-05-qa.json
+          if-no-files-found: warn

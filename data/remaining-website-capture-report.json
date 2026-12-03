@@ -1,0 +1,951 @@
+{
+  "attempted": 46,
+  "verified": 32,
+  "skipped": [
+    {
+      "name": "Warranty Wizards Figma",
+      "url": "https://www.figma.com/design/c5E82bajK6XPMIAzejfBjD/Warranty-Wizards?node-id=0-1",
+      "reason": "Already represented in portfolio"
+    },
+    {
+      "name": "Booing Bicycle Figma",
+      "url": "https://www.figma.com/design/HP0pfvQqaoNSH10q5az93t/Booing-Bicycle?node-id=0-1",
+      "reason": "Design file requires separate authorized Figma capture"
+    },
+    {
+      "name": "DaVinci Resolve Craftsman",
+      "url": "https://www.davinciresolvecraftsman.com/",
+      "reason": "Already represented in portfolio"
+    }
+  ],
+  "report": [
+    {
+      "slug": "respire-usa",
+      "name": "Respire USA",
+      "source": "https://www.respireusa.com/",
+      "title": "Respire USA | Sustainable Living Made Simple",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 67914
+      },
+      "mobile": {
+        "width": 430,
+        "height": 932,
+        "bytes": 44634
+      },
+      "detail": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 12734,
+        "source": "https://www.respireusa.com/pages/contact"
+      },
+      "video": null,
+      "status": "verified"
+    },
+    {
+      "slug": "wwex",
+      "name": "WWEX",
+      "source": "https://www.wwex.com/",
+      "title": "3PL Shipping Solutions for Freight, Parcel and Growth | Worldwide Express",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 138514
+      },
+      "mobile": {
+        "width": 430,
+        "height": 932,
+        "bytes": 68588
+      },
+      "detail": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 176578,
+        "source": "https://www.wwex.com/contact-us"
+      },
+      "video": null,
+      "status": "verified"
+    },
+    {
+      "slug": "meagan-starr",
+      "name": "Meagan Starr",
+      "source": "https://www.meaganstarr.com/",
+      "title": "Home | Mysite",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 64198
+      },
+      "mobile": null,
+      "detail": null,
+      "video": {
+        "pages": [
+          "https://www.meaganstarr.com/"
+        ],
+        "duration": 7.96,
+        "bytes": 2395418
+      },
+      "mobileError": "Error: Source has horizontal mobile overflow",
+      "status": "verified"
+    },
+    {
+      "slug": "clean-life",
+      "name": "Clean Life",
+      "source": "https://cleanlife1926.wixsite.com/clean-life",
+      "title": "New Page | My Site 1",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 57758
+      },
+      "mobile": null,
+      "detail": null,
+      "video": {
+        "pages": [
+          "https://cleanlife1926.wixsite.com/clean-life"
+        ],
+        "duration": 7.96,
+        "bytes": 935537
+      },
+      "detailError": "Error: Inaccessible or incomplete page: 403 403 Error: Forbidden | Wix.com",
+      "mobileError": "Error: Source has horizontal mobile overflow",
+      "status": "verified"
+    },
+    {
+      "slug": "the-mobile-phlebotomist",
+      "name": "The Mobile Phlebotomist",
+      "source": "https://www.themobilephlebotomist.com/",
+      "title": "The Mobile Phlebotomist | Mobile Phlebotomy New Orleans | New Orleans, LA, USA",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 99144
+      },
+      "mobile": null,
+      "detail": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 108936,
+        "source": "https://www.themobilephlebotomist.com/about-us"
+      },
+      "video": {
+        "pages": [
+          "https://www.themobilephlebotomist.com/",
+          "https://www.themobilephlebotomist.com/about-us"
+        ],
+        "duration": 14.12,
+        "bytes": 3768980
+      },
+      "mobileError": "Error: Source has horizontal mobile overflow",
+      "status": "verified"
+    },
+    {
+      "slug": "annies-sole-paint",
+      "name": "Annie's Sole Paint",
+      "source": "https://www.anniessolepaint.com/",
+      "title": "Annie's Sole Paint | Toughen and Protect Your Horse’s Hooves",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 72144
+      },
+      "mobile": null,
+      "detail": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 121216,
+        "source": "https://www.anniessolepaint.com/about"
+      },
+      "video": {
+        "pages": [
+          "https://www.anniessolepaint.com/",
+          "https://www.anniessolepaint.com/about"
+        ],
+        "duration": 14.48,
+        "bytes": 4835243
+      },
+      "mobileError": "Error: Source has horizontal mobile overflow",
+      "status": "verified"
+    },
+    {
+      "slug": "d-k-books",
+      "name": "D&K Books",
+      "source": "https://www.dkbooks.co/",
+      "title": "Shop | D&KBooks",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 146894
+      },
+      "mobile": null,
+      "detail": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 60540,
+        "source": "https://www.dkbooks.co/contact-8"
+      },
+      "video": {
+        "pages": [
+          "https://dkbooks.co/",
+          "https://www.dkbooks.co/contact-8"
+        ],
+        "duration": 15.96,
+        "bytes": 3778366
+      },
+      "mobileError": "Error: Source has horizontal mobile overflow",
+      "status": "verified"
+    },
+    {
+      "slug": "latricia-buckner",
+      "name": "Latricia Buckner",
+      "source": "https://latriciabuckner.com/",
+      "title": "Dr. Latricia Buckner",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 86098
+      },
+      "mobile": {
+        "width": 430,
+        "height": 932,
+        "bytes": 33540
+      },
+      "detail": null,
+      "video": null,
+      "status": "verified"
+    },
+    {
+      "slug": "shop-ship-express",
+      "name": "Shop & Ship Express",
+      "source": "https://www.shopandshipexpress.com/",
+      "title": "Low Prices On International Shipment | Shop And Ship Express",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 78274
+      },
+      "mobile": null,
+      "detail": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 73370,
+        "source": "https://www.shopandshipexpress.com/service-rates"
+      },
+      "video": {
+        "pages": [
+          "https://www.shopandshipexpress.com/",
+          "https://www.shopandshipexpress.com/service-rates"
+        ],
+        "duration": 15.92,
+        "bytes": 2513772
+      },
+      "mobileError": "Error: Source has horizontal mobile overflow",
+      "status": "verified"
+    },
+    {
+      "slug": "petal-escape",
+      "name": "Petal Escape",
+      "source": "https://www.petalescape.com/",
+      "title": "Petal Escape | Commercial Floral Design Services & Business Space Enhancements",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 258268
+      },
+      "mobile": null,
+      "detail": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 135630,
+        "source": "https://www.petalescape.com/about"
+      },
+      "video": {
+        "pages": [
+          "https://www.petalescape.com/",
+          "https://www.petalescape.com/about"
+        ],
+        "duration": 15.96,
+        "bytes": 7222721
+      },
+      "mobileError": "Error: Source has horizontal mobile overflow",
+      "status": "verified"
+    },
+    {
+      "slug": "unsealed-the-time-of-the-end",
+      "name": "Unsealed the Time of the End",
+      "source": "https://www.nowunsealed.com/",
+      "title": "Home | Unsealed",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 110228
+      },
+      "mobile": null,
+      "detail": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 117956,
+        "source": "https://www.nowunsealed.com/about"
+      },
+      "video": {
+        "pages": [
+          "https://www.unsealedthetimeoftheend.com/",
+          "https://www.nowunsealed.com/about"
+        ],
+        "duration": 16,
+        "bytes": 6590001
+      },
+      "mobileError": "Error: Source has horizontal mobile overflow",
+      "status": "verified"
+    },
+    {
+      "slug": "precision-dental-claims",
+      "name": "Precision Dental Claims",
+      "source": "https://www.precisiondentalclaims.com/",
+      "title": "Precision Dental Claims | Remote Dental Billing",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 91258
+      },
+      "mobile": null,
+      "detail": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 54810,
+        "source": "https://www.precisiondentalclaims.com/about"
+      },
+      "video": {
+        "pages": [
+          "https://www.precisiondentalclaims.com/",
+          "https://www.precisiondentalclaims.com/about"
+        ],
+        "duration": 15.92,
+        "bytes": 1933588
+      },
+      "mobileError": "Error: Source has horizontal mobile overflow",
+      "status": "verified"
+    },
+    {
+      "slug": "real-estate-photography-of-myrtle-beach",
+      "name": "Real Estate Photography of Myrtle Beach",
+      "source": "https://www.realestatephotographyofmyrtlebeach.com/",
+      "title": "HOME | Real Estate Photography of Myrtle Beach",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 196690
+      },
+      "mobile": null,
+      "detail": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 154512,
+        "source": "https://www.realestatephotographyofmyrtlebeach.com/about"
+      },
+      "video": {
+        "pages": [
+          "https://www.realestatephotographyofmyrtlebeach.com/",
+          "https://www.realestatephotographyofmyrtlebeach.com/about"
+        ],
+        "duration": 16,
+        "bytes": 4490112
+      },
+      "mobileError": "Error: Source has horizontal mobile overflow",
+      "status": "verified"
+    },
+    {
+      "slug": "sb-billing-llc",
+      "name": "SB Billing LLC",
+      "source": "https://www.sbbillingllc.com/",
+      "title": "Sb Billing | Dental claims follow-up service",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 91350
+      },
+      "mobile": null,
+      "detail": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 43092,
+        "source": "https://www.sbbillingllc.com/about-1"
+      },
+      "video": {
+        "pages": [
+          "https://www.sbbillingllc.com/",
+          "https://www.sbbillingllc.com/about-1"
+        ],
+        "duration": 15.92,
+        "bytes": 3025411
+      },
+      "mobileError": "Error: Source has horizontal mobile overflow",
+      "status": "verified"
+    },
+    {
+      "slug": "bellori-couture",
+      "name": "Bellori Couture",
+      "source": "https://belloricouture.com/",
+      "title": "Bellori Couture | Skincare, Hair & Beauty for Sensitive Skin",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 109122
+      },
+      "mobile": {
+        "width": 430,
+        "height": 932,
+        "bytes": 47084
+      },
+      "detail": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 115172,
+        "source": "https://belloricouture.com/collections/hair"
+      },
+      "video": null,
+      "status": "verified"
+    },
+    {
+      "slug": "tillman-tough",
+      "name": "Tillman Tough",
+      "source": "https://www.tillmantough.com/",
+      "title": "Professional Power Tools Online | Krella Tillman Sales Group",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 237738
+      },
+      "mobile": null,
+      "detail": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 67952,
+        "source": "https://www.tillmantough.com/buy-now"
+      },
+      "video": {
+        "pages": [
+          "https://www.tillmantough.com/",
+          "https://www.tillmantough.com/buy-now"
+        ],
+        "duration": 16,
+        "bytes": 3905493
+      },
+      "mobileError": "Error: Source has horizontal mobile overflow",
+      "status": "verified"
+    },
+    {
+      "slug": "donor-concierge",
+      "name": "Donor Concierge",
+      "source": "https://www.donorconcierge.com/",
+      "title": "Premium Surrogate, Egg & Sperm Donor Search Service | Donor Concierge",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 118758
+      },
+      "mobile": {
+        "width": 430,
+        "height": 932,
+        "bytes": 29138
+      },
+      "detail": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 182562,
+        "source": "https://www.donorconcierge.com/resources"
+      },
+      "video": null,
+      "status": "verified"
+    },
+    {
+      "slug": "laserglow",
+      "name": "Laserglow",
+      "source": "https://laserglow.com/",
+      "title": "Laserglow Technologies | Safety Projection & Collision Avoidance Systems",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 72688
+      },
+      "mobile": {
+        "width": 430,
+        "height": 932,
+        "bytes": 22862
+      },
+      "detail": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 122668,
+        "source": "https://laserglow.com/post/enhancing-industrial-safety-with-smart-sensor-technology/"
+      },
+      "video": null,
+      "status": "verified"
+    },
+    {
+      "slug": "skyrocket-press",
+      "name": "Skyrocket Press",
+      "source": "https://www.skyrocketpress.com/?rc=test-site",
+      "title": "HOME | Skyrocket Press",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 93172
+      },
+      "mobile": null,
+      "detail": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 145508,
+        "source": "https://www.skyrocketpress.com/copy-of-about"
+      },
+      "video": {
+        "pages": [
+          "https://lwreyes.wixsite.com/skyrocketpress/home-1?rc=test-site",
+          "https://www.skyrocketpress.com/copy-of-about"
+        ],
+        "duration": 16,
+        "bytes": 4539268
+      },
+      "mobileError": "Error: Source has horizontal mobile overflow",
+      "status": "verified"
+    },
+    {
+      "slug": "tuels-equipment-repair",
+      "name": "Tuel's Equipment Repair",
+      "source": "https://www.tuelsequipment.com/?rc=test-site",
+      "title": "Tuel's Equipment Repair | Equipment Repair | 160 Flag Circle, Wasilla, AK, USA",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 127520
+      },
+      "mobile": null,
+      "detail": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 140508,
+        "source": "https://www.tuelsequipment.com/blank-3"
+      },
+      "video": {
+        "pages": [
+          "https://www.tuelsequipment.com/?rc=test-site",
+          "https://www.tuelsequipment.com/blank-3"
+        ],
+        "duration": 15.92,
+        "bytes": 4703888
+      },
+      "mobileError": "Error: Source has horizontal mobile overflow",
+      "status": "verified"
+    },
+    {
+      "slug": "celebrity-oceanfront-estate",
+      "name": "Celebrity Oceanfront Estate",
+      "source": "https://celebrityoceanfrontestate.com/",
+      "title": "Celebrity Oceanfront Estate",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 168152
+      },
+      "mobile": {
+        "width": 430,
+        "height": 932,
+        "bytes": 52660
+      },
+      "detail": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 51892,
+        "source": "https://celebrityoceanfrontestate.com/gallery"
+      },
+      "video": null,
+      "status": "verified"
+    },
+    {
+      "slug": "warm-lounge",
+      "name": "Warm Lounge",
+      "source": "https://warmlounge.com/",
+      "title": "warmlounge.com",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 133118
+      },
+      "mobile": {
+        "width": 430,
+        "height": 932,
+        "bytes": 50286
+      },
+      "detail": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 80922,
+        "source": "https://warmlounge.com/services"
+      },
+      "video": null,
+      "status": "verified"
+    },
+    {
+      "slug": "dance-culture",
+      "name": "Dance Culture",
+      "source": "https://danceculture.co/",
+      "title": "Dance Culture",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 100306
+      },
+      "mobile": {
+        "width": 430,
+        "height": 932,
+        "bytes": 60882
+      },
+      "detail": null,
+      "video": null,
+      "detailError": "Error: Inaccessible or incomplete page: 200 Gallery | Dance Culture",
+      "status": "verified"
+    },
+    {
+      "slug": "it-takes-a-village-amsa-edition",
+      "name": "It Takes a Village AMSA Edition",
+      "source": "https://ittakesavillageamsaedition.com/",
+      "title": "It Takes A Village AMS Edition",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 81856
+      },
+      "mobile": {
+        "width": 430,
+        "height": 932,
+        "bytes": 35632
+      },
+      "detail": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 102786,
+        "source": "https://ittakesavillageamsaedition.com/about-us/"
+      },
+      "video": null,
+      "status": "verified"
+    },
+    {
+      "slug": "molano-advisors",
+      "name": "Molano Advisors",
+      "source": "https://www.molano.com/",
+      "title": "Molano Advisors – Guiding You to a Sustainable Future",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 77546
+      },
+      "mobile": {
+        "width": 430,
+        "height": 932,
+        "bytes": 42990
+      },
+      "detail": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 58814,
+        "source": "https://www.molano.com/services/"
+      },
+      "video": null,
+      "status": "verified"
+    },
+    {
+      "slug": "aunt-elsies-homestays",
+      "name": "Aunt Elsie's Homestays",
+      "source": "https://auntelsiehomestay.com/aehs/",
+      "title": "Aunt Elsie's Homestays – Open Your Home. Change a Life",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 55422
+      },
+      "mobile": {
+        "width": 430,
+        "height": 932,
+        "bytes": 65412
+      },
+      "detail": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 41498,
+        "source": "https://auntelsiehomestay.com/aehs/about/"
+      },
+      "video": null,
+      "status": "verified"
+    },
+    {
+      "slug": "traveling-with-ears",
+      "name": "Traveling with Ears",
+      "source": "https://travelingwithears.com/",
+      "title": "Plan Your Dream Vacation",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 44274
+      },
+      "mobile": {
+        "width": 430,
+        "height": 932,
+        "bytes": 72572
+      },
+      "detail": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 123302,
+        "source": "https://travelingwithears.com/services"
+      },
+      "video": {
+        "pages": [
+          "https://travelingwithears.com/",
+          "https://travelingwithears.com/services"
+        ],
+        "duration": 15.96,
+        "bytes": 6713521
+      },
+      "status": "verified"
+    },
+    {
+      "slug": "chamberlain-coffee",
+      "name": "Chamberlain Coffee",
+      "source": "https://chamberlaincoffee.com/",
+      "title": "Chamberlain Coffee - Cold Brew, Matcha, & More",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 62466
+      },
+      "mobile": {
+        "width": 430,
+        "height": 932,
+        "bytes": 36242
+      },
+      "detail": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 87226,
+        "source": "https://chamberlaincoffee.com/collections/browse-all"
+      },
+      "video": null,
+      "status": "verified"
+    },
+    {
+      "slug": "creative-products-for-reading",
+      "name": "Creative Products for Reading",
+      "source": "https://readcprnow.com/",
+      "title": "Controlled Phonetic Reading | Build Confident Readers",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 77060
+      },
+      "mobile": {
+        "width": 430,
+        "height": 932,
+        "bytes": 45142
+      },
+      "detail": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 70676,
+        "source": "https://readcprnow.com/about/"
+      },
+      "video": null,
+      "status": "verified"
+    },
+    {
+      "slug": "kravebeauty",
+      "name": "KraveBeauty",
+      "source": "https://kravebeauty.com/",
+      "status": "not-published",
+      "reason": "Error: Blank or nearly uniform capture"
+    },
+    {
+      "slug": "budd-pools",
+      "name": "Budd Pools",
+      "source": "https://www.buddpools.com/",
+      "status": "not-published",
+      "reason": "Error: Inaccessible or incomplete page: 403 Just a moment..."
+    },
+    {
+      "slug": "mass-precision-coating",
+      "name": "Mass Precision Coating",
+      "source": "https://www.massprecisioncoating.com/",
+      "status": "not-published",
+      "reason": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.massprecisioncoating.com/\nCall log:\n  - navigating to \"https://www.massprecisioncoating.com/\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "slug": "beach-cities-cinema",
+      "name": "Beach Cities Cinema",
+      "source": "https://www.beachcitiescinema.com/",
+      "status": "not-published",
+      "reason": "Error: Inaccessible or incomplete page: 404 Reconnect Your Domain | Wix.com"
+    },
+    {
+      "slug": "asl-kids-club",
+      "name": "ASL Kids Club",
+      "source": "https://www.aslkidsclub.org/",
+      "status": "not-published",
+      "reason": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.aslkidsclub.org/\nCall log:\n  - navigating to \"https://www.aslkidsclub.org/\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "slug": "ewi-bd",
+      "name": "EWI BD",
+      "source": "https://www.ewi-bd.com/",
+      "status": "not-published",
+      "reason": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.ewi-bd.com/\nCall log:\n  - navigating to \"https://www.ewi-bd.com/\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "slug": "b-better-now",
+      "name": "B Better Now",
+      "source": "https://www.bbetternow.com/",
+      "status": "not-published",
+      "reason": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.bbetternow.com/\nCall log:\n  - navigating to \"https://www.bbetternow.com/\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "slug": "blaccroc-insurance",
+      "name": "Blaccroc Insurance",
+      "source": "https://www.blaccrocinsurance.group/",
+      "status": "not-published",
+      "reason": "Error: Inaccessible or incomplete page: 404 Reconnect Your Domain | Wix.com"
+    },
+    {
+      "slug": "fleur-du-mal",
+      "name": "Fleur du Mal",
+      "source": "https://fleurdumal.com/",
+      "title": "Fleur du Mal | Luxury Lingerie & Clothing",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 105758
+      },
+      "mobile": {
+        "width": 430,
+        "height": 932,
+        "bytes": 49524
+      },
+      "detail": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 119424,
+        "source": "https://fleurdumal.com/collections/sale-access"
+      },
+      "video": null,
+      "status": "verified"
+    },
+    {
+      "slug": "the-bookshop",
+      "name": "The Bookshop",
+      "source": "https://www.thebookshop.biz/",
+      "status": "not-published",
+      "reason": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://www.thebookshop.biz/\nCall log:\n  - navigating to \"https://www.thebookshop.biz/\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "slug": "4ocean",
+      "name": "4ocean",
+      "source": "https://www.4ocean.com/",
+      "title": "4ocean | The Global Movement to Reduce Plastic + Trash in Our Oceans",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 101830
+      },
+      "mobile": {
+        "width": 430,
+        "height": 932,
+        "bytes": 97098
+      },
+      "detail": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 220986,
+        "source": "https://www.4ocean.com/collections/all-products?sort_by=manual&filter.p.t.category=aa-6-3"
+      },
+      "video": null,
+      "status": "verified"
+    },
+    {
+      "slug": "pound-ridge-car-show",
+      "name": "Pound Ridge Car Show",
+      "source": "https://poundridgecarshow.com/",
+      "status": "not-published",
+      "reason": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://poundridgecarshow.com/\nCall log:\n  - navigating to \"https://poundridgecarshow.com/\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "slug": "moss-ball-pets",
+      "name": "Moss Ball Pets",
+      "source": "https://mossballpets.com/",
+      "title": "Moss Ball Pets ™ | The #1 Trusted Source for Real Marimo Moss Ball",
+      "desktop": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 151348
+      },
+      "mobile": {
+        "width": 430,
+        "height": 932,
+        "bytes": 63444
+      },
+      "detail": {
+        "width": 1440,
+        "height": 900,
+        "bytes": 120998,
+        "source": "https://mossballpets.com/pages/moss-ball-gift-guide"
+      },
+      "video": null,
+      "status": "verified"
+    },
+    {
+      "slug": "fix-my-alopecia",
+      "name": "Fix My Alopecia",
+      "source": "https://fixmyalopecia.com/",
+      "status": "not-published",
+      "reason": "Error: page.goto: net::ERR_NAME_NOT_RESOLVED at https://fixmyalopecia.com/\nCall log:\n  - navigating to \"https://fixmyalopecia.com/\", waiting until \"domcontentloaded\"\n"
+    },
+    {
+      "slug": "mro-city",
+      "name": "MRO City",
+      "source": "https://www.mrocity.info/",
+      "status": "not-published",
+      "reason": "Error: Inaccessible or incomplete page: 404 Reconnect Your Domain | Wix.com"
+    },
+    {
+      "slug": "wix-studio-ebook-store",
+      "name": "Wix Studio Ebook Store",
+      "source": "https://mt2976.wixstudio.com/ebook-store",
+      "status": "not-published",
+      "reason": "Error: Inaccessible or incomplete page: 404 404 Error: Page Not Found | Wix Studio"
+    },
+    {
+      "slug": "gbg-consulting-llc",
+      "name": "GBG Consulting LLC",
+      "source": "https://gbgconsultingllc.com/",
+      "status": "not-published",
+      "reason": "Error: Inaccessible or incomplete page: 404 Squarespace - Website Expired"
+    }
+  ],
+  "improved": [
+    {
+      "slug": "forma-health",
+      "pages": [
+        "https://formahealth.ca/"
+      ],
+      "duration": 7.96,
+      "bytes": 2469682
+    },
+    {
+      "slug": "nkari-real-estate",
+      "pages": [
+        "https://nkari.com/",
+        "https://nkari.com/projects"
+      ],
+      "duration": 15.96,
+      "bytes": 2896029
+    }
+  ]
+}

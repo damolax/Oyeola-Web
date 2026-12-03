@@ -18,9 +18,10 @@ export default async function handler(req,res){
   if(req.method==='POST'){
     const b=req.body||{}; if(!TYPES.has(b.content_type)||!b.slug||!b.title) return res.status(400).json({error:'Type, slug and title are required'});
     const data={...(b.data&&typeof b.data==='object'?b.data:{}),excerpt:String(b.excerpt||'').trim()};
-    const status=b.published?'published':'draft';
+    const status=b.content_type==='lead'?'draft':b.published?'published':'draft';
+    const featured=b.content_type==='lead'?false:!!b.featured_home;
     try{
-      const rows=await sql`insert into cms_items(item_type,slug,title,status,featured_home,sort_order,data) values(${b.content_type},${String(b.slug).trim()},${String(b.title).trim()},${status},${!!b.featured_home},${Number(b.sort_order)||0},${JSON.stringify(data)}::jsonb) returning *`;
+      const rows=await sql`insert into cms_items(item_type,slug,title,status,featured_home,sort_order,data) values(${b.content_type},${String(b.slug).trim()},${String(b.title).trim()},${status},${featured},${Number(b.sort_order)||0},${JSON.stringify(data)}::jsonb) returning *`;
       return res.status(200).json({item:mapItem(rows[0])});
     }catch(e){return res.status(409).json({error:e.message})}
   }
@@ -29,7 +30,7 @@ export default async function handler(req,res){
     const b=req.body||{}; if(!b.id) return res.status(400).json({error:'id required'});
     const data={...(b.data&&typeof b.data==='object'?b.data:{}),excerpt:String(b.excerpt||'').trim()};
     const status=b.published?'published':'draft';
-    const rows=await sql`update cms_items set title=${String(b.title||'').trim()},slug=${String(b.slug||'').trim()},status=${status},featured_home=${!!b.featured_home},sort_order=${Number(b.sort_order)||0},data=${JSON.stringify(data)}::jsonb,updated_at=now() where id=${b.id}::uuid returning *`;
+    const rows=await sql`update cms_items set title=${String(b.title||'').trim()},slug=${String(b.slug||'').trim()},status=case when item_type='lead' then 'draft' else ${status} end,featured_home=case when item_type='lead' then false else ${!!b.featured_home} end,sort_order=${Number(b.sort_order)||0},data=${JSON.stringify(data)}::jsonb,updated_at=now() where id=${b.id}::uuid returning *`;
     if(!rows[0]) return res.status(404).json({error:'Item not found'});
     return res.status(200).json({item:mapItem(rows[0])});
   }
