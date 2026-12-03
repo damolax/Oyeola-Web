@@ -51,9 +51,9 @@ const pages=[
     page.on('pageerror',onError);page.on('requestfailed',onFail);
     try{
      const resp=await page.goto(base+file,{waitUntil:'domcontentloaded',timeout:20000});
-     await page.evaluate(async()=>{await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,3500))]);for(const i of document.querySelectorAll('main img'))i.loading='eager';await Promise.race([Promise.all([...document.querySelectorAll('main img')].map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,4000))])});
+     await page.evaluate(async()=>{await Promise.race([document.fonts.ready,new Promise(r=>setTimeout(r,3500))]);for(const i of document.querySelectorAll('main img[src]'))i.loading='eager';await Promise.race([Promise.all([...document.querySelectorAll('main img[src]')].map(i=>i.decode().catch(()=>{}))),new Promise(r=>setTimeout(r,4000))])});
      await page.waitForTimeout(450);
-     const detail=await page.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,theme:document.documentElement.dataset.theme||null,fonts:[...document.fonts].filter(f=>f.status==='loaded').map(f=>f.family),broken:[...document.querySelectorAll('main img')].filter(i=>i.complete&&!i.naturalWidth).map(i=>({alt:i.alt,host:(new URL(i.src,location.href)).host})),h1:document.querySelector('h1')?.textContent?.trim()}));
+     const detail=await page.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,theme:document.documentElement.dataset.theme||null,fonts:[...document.fonts].filter(f=>f.status==='loaded').map(f=>f.family),broken:[...document.querySelectorAll('main img[src]')].filter(i=>i.complete&&!i.naturalWidth).map(i=>({alt:i.alt,host:(new URL(i.src,location.href)).host})),h1:document.querySelector('h1')?.textContent?.trim()}));
      const prefix=output+'/'+name+'-'+width+'-'+theme;
      await page.screenshot({path:prefix+'.jpg',type:'jpeg',quality:80,animations:'disabled',timeout:12000});
      if((name==='home'||name==='work'||name==='showroom'||name==='additional')&&((width===1440&&theme==='light')||(width===390&&theme==='dark'))){
