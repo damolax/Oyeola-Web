@@ -37,11 +37,11 @@ export default async function handler(req,res){
   const type=clean(body.type,50),email=clean(body.email,320).toLowerCase();
   if(!allowedTypes.has(type)||!email||!/^\S+@\S+\.\S+$/.test(email)) return res.status(400).json({error:'Please provide a valid email and enquiry type.'});
   const payload={type,name:clean(body.name,160),email,service_type:clean(body.service_type,120),business_url:clean(body.business_url,1000),problem:clean(body.problem,4000),desired_result:clean(body.desired_result,4000),timeline:clean(body.timeline,200),source_page:clean(body.source_page,500),score:Number.isFinite(Number(body.score))?Number(body.score):null,result_label:clean(body.result_label,120),details:{...(body.details&&typeof body.details==='object'&&!Array.isArray(body.details)?body.details:{}),...Object.fromEntries(['demo','result','source','service','project','request','utm_source','utm_medium','utm_campaign','budget'].filter(key=>typeof body[key]==='string'&&body[key].trim()).map(key=>[key,clean(body[key],500)]))},created_at:new Date().toISOString()};
-  let capture='';
+  let capture='', savedSlug='', savedSql=null;
   try{
     const sql=getSql(),slug='lead-'+Date.now()+'-'+crypto.randomBytes(5).toString('hex');
-    await sql`insert into cms_items(item_type,slug,title,status,featured_home,sort_order,data) values('lead',${slug},${'Lead: '+(payload.name||payload.email)},'draft',false,0,${JSON.stringify({...payload,excerpt:payload.problem||payload.desired_result||payload.email})}::jsonb)`;
-    capture='neon';
+    await sql`insert into cms_items(item_type,slug,title,status,featured_home,sort_order,data) values('lead',${slug},${'Lead: '+(payload.name||payload.email)},'draft',false,0,${JSON.stringify({...payload,owner_notification:'pending',excerpt:payload.problem||payload.desired_result||payload.email})}::jsonb)`;
+    capture='neon'; savedSlug=slug; savedSql=sql;
   }catch(error){logDatabaseError('Neon lead insert failed',error)}
   if(!capture){
     try{await deliverByEmail(payload);capture='email'}catch(error){return res.status(502).json({error:'Your enquiry could not be delivered automatically. Please email Oyeola directly.'})}
@@ -59,6 +59,11 @@ export default async function handler(req,res){
     fallback:()=>deliverByEmail(payload)
   });
   if(notification==='unconfirmed')console.warn('Lead saved but owner email notification unconfirmed');
+  // Keep notification status in the private lead record; never confuse provider acceptance with inbox receipt.
+  if(savedSql&&savedSlug){
+    try{await savedSql`update cms_items set data=data || ${JSON.stringify({owner_notification:notification,owner_notification_checked_at:new Date().toISOString()})}::jsonb, updated_at=now() where item_type='lead' and slug=${savedSlug}`}
+    catch(error){logDatabaseError('Lead notification status update failed',error)}
+  }
   if(resendConfigured){
     try{await sendResendMail(email,'Oyeola received your enquiry','<div style="font-family:Arial,sans-serif;line-height:1.6"><h2>Thanks'+(payload.name?', '+safeHtml(payload.name):'')+'.</h2><p>'+safeHtml(receipt)+'</p></div>')}
     catch{console.warn('Lead receipt notification unconfirmed')}
