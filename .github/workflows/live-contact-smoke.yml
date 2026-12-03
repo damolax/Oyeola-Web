@@ -1,0 +1,25 @@
+name: One-time production contact smoke test
+on:
+  push:
+    branches: [ops/live-contact-smoke-20261203]
+    paths: ['.github/workflows/live-contact-smoke.yml']
+permissions:
+  contents: read
+jobs:
+  single-test:
+    if: github.run_attempt == 1
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Submit one clearly marked owner-authorized test
+        run: |
+          node --input-type=module <<'NODE'
+          const marker='OYEOLA-LIVE-QA-20261203-01';
+          const r=await fetch('https://www.oyeolaonline.com/api/lead',{method:'POST',redirect:'manual',signal:AbortSignal.timeout(45000),headers:{'Content-Type':'application/json','Origin':'https://www.oyeolaonline.com'},body:JSON.stringify({type:'contact',name:'Internal production QA '+marker,email:'hello@oyeolaonline.com',service_type:'Website design',problem:'Owner-authorized internal smoke test '+marker+'. Not a customer enquiry. Please disregard.',source_page:'/contact',details:{qa_marker:marker}})});
+          const j=await r.json().catch(()=>({}));
+          console.log(JSON.stringify({marker,http:r.status,ok:j.ok===true,capture:j.capture??null,notification:j.notification??null}));
+          if(!r.ok||j.ok!==true)process.exitCode=1;
+          NODE
