@@ -26,7 +26,7 @@ const results=[]; const failures=[];const record=(name,ok,details)=>{results.pus
  const deployConfig=JSON.parse(fs.readFileSync('vercel.json','utf8'));
  const klaviyoPaths=['/additional-portfolios/klaviyo','/additional-portfolios/klaviyo.html','/case-studies/aster-bloom-klaviyo-welcome-flow','/case-studies/aster-bloom-klaviyo-welcome-flow.html'];
  record('Klaviyo routes are not redirected to private Drive',!deployConfig.redirects.some(r=>klaviyoPaths.includes(r.source)),{});
- record('Klaviyo directory link is local',fs.readFileSync('additional-services.html','utf8').includes('href="/additional-portfolios/klaviyo"'),{});
+ record('Klaviyo featured case study remains local',fs.readFileSync('additional-services.html','utf8').includes('href="/case-studies/aster-bloom-klaviyo-welcome-flow"'),{});
  for(const width of [1440,768,390,320]){
  for(const theme of ['light','dark']){
   const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce',colorScheme:theme});
@@ -69,6 +69,24 @@ const results=[]; const failures=[];const record=(name,ok,details)=>{results.pus
  let mockPayload=null;
  await page.route('**/api/lead',async route=>{mockPayload=route.request().postDataJSON();await route.fulfill({json:{ok:true,capture:'test'}})});
  await check('Mock enquiry context and success',async()=>{await page.locator('#contact-name').fill('QA Test');await page.locator('#contact-email').fill('qa@example.invalid');await page.locator('#contact-problem').fill('Mock-only regression test.');await page.locator('form[data-lead-form] button[type=submit]').click();await page.locator('[data-form-status].success').waitFor();return mockPayload?.service==='klaviyo'&&mockPayload?.request==='portfolio'});
+ await page.goto(base+'additional-services.html');
+ await check('Seven visual service cards with one preview each',async()=>await page.locator('.as-project-card').count()===7&&await page.locator('.as-project-media img').count()===7);
+ for(const card of await page.locator('.as-project-card').all()){
+  const service=await card.getAttribute('data-service');
+  await check('Additional service preview '+service,async()=>{
+    const trigger=card.locator('.as-project-media');
+    const title=await card.locator('h4').textContent();
+    await trigger.click();
+    const dialog=page.locator('#as-project-dialog');
+    await dialog.waitFor({state:'visible'});
+    const image=dialog.locator('#as-dialog-image');
+    const loaded=await image.evaluate(async img=>{try{await img.decode();return img.naturalWidth>0}catch{return false}});
+    const ok=loaded&&(await dialog.locator('#as-dialog-title').textContent())===title&&await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth+3);
+    await page.keyboard.press('Escape');await dialog.waitFor({state:'hidden'});
+    return ok&&await trigger.evaluate(el=>document.activeElement===el);
+  });
+ }
+ await check('Portfolio request links have matching service context',async()=>await page.locator('.as-project-card').evaluateAll(cards=>cards.every(c=>{const a=c.querySelector('[data-more-portfolios]');const u=new URL(a.href,location.href);return u.origin===location.origin?u.searchParams.get('service')===c.dataset.service&&u.searchParams.get('request')==='portfolio':u.hostname==='drive.google.com'})));
  for(const e of inv.entries.filter(x=>x.walkthrough)){
   try{await page.goto(base+e.page,{waitUntil:'domcontentloaded'});
    const v=page.locator('video[src$="walkthrough.mp4"],video:has(source[src$="walkthrough.mp4"])').first();
