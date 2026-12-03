@@ -4,6 +4,6 @@ Disallow: /admin
 Disallow: /admin/
 Disallow: /api/
 
-Sitemap: https://oyeolaonline.com/sitemap.xml
+Sitemap: https://www.oyeolaonline.com/sitemap.xml
 
-Sitemap: https://oyeolaonline.com/blog-sitemap.xml
+Sitemap: https://www.oyeolaonline.com/blog-sitemap.xml
