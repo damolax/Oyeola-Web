@@ -366,3 +366,39 @@ html[data-theme="light"] .asp-hero .lead,html[data-theme="light"] .asp-section-h
  .asp-scope-actions{gap:18px}
 }
 @media(prefers-reduced-motion:reduce){.as-service-card,.as-service-actions a{transition:none!important;transform:none!important}}
+
+/* Project-led additional services: image-first cards with native, accessible previews. */
+.as-project-grid .as-project-card{padding:0;min-height:0;justify-content:flex-start;gap:0;border-radius:16px}
+.as-project-grid .as-project-card:before{display:none}
+.as-project-grid .as-project-card:hover,.as-project-grid .as-project-card:focus-within{transform:none}
+.as-project-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:20px 20px 16px}
+.as-project-heading>div{min-width:0}
+.as-project-heading h3{font-size:clamp(18px,1.65vw,23px);line-height:1.26;letter-spacing:-.035em;color:var(--oy-text);margin:0}
+.as-project-heading .as-service-number{flex-shrink:0;margin-top:3px}
+.as-project-media{position:relative;display:block;width:100%;aspect-ratio:16/10;padding:0;border:0;border-block:1px solid var(--oy-line);background:#edf1eb;cursor:pointer;overflow:hidden}
+.as-project-media img{width:100%;height:100%;display:block;object-fit:contain;object-position:center;transition:transform .25s ease}
+.as-project-media:hover img{transform:scale(1.02)}
+.as-preview-mark{position:absolute;right:11px;bottom:11px;background:#fff;color:#153a26;border:1px solid #d8e4d9;border-radius:50%;display:grid;place-items:center;width:34px;height:34px;font-size:17px}
+.as-project-description{flex:1;padding:19px 20px 14px;min-width:0}
+.as-project-kind{font-size:10px!important;line-height:1.5!important;text-transform:uppercase;letter-spacing:.08em;color:var(--oy-muted)!important;font-weight:700;margin:0 0 9px!important}
+.as-project-description h4{color:var(--oy-text);font-size:19px;line-height:1.3;letter-spacing:-.03em;margin:0 0 9px}
+.as-project-description>p:last-child,#as-dialog-description{color:var(--oy-muted);font-size:13px;line-height:1.7;margin:0;overflow-wrap:anywhere}
+.as-project-grid .as-service-actions{padding:0 20px 20px;gap:8px;align-items:stretch}
+.as-project-grid .as-service-actions a,.as-project-grid .as-service-actions button,.as-project-dialog .as-service-actions a{font:inherit;font-size:11px;font-weight:700;min-height:44px;white-space:normal;text-align:center;display:inline-flex;align-items:center;justify-content:center;gap:5px;text-decoration:none;line-height:1.35;padding:9px 12px;border-radius:9px;cursor:pointer;max-width:100%}
+.as-project-preview-btn{color:var(--oy-text);border:1px solid var(--oy-line-strong);background:transparent}
+.as-project-grid .as-project-contact,.as-project-grid .as-project-detail,.as-project-dialog .as-project-detail{color:var(--oy-text)!important;border:1px solid var(--oy-line-strong);background:transparent}
+.as-project-grid .as-project-contact{flex:1 0 100%;justify-content:flex-start;border:none;padding-left:0}
+.as-project-grid .as-project-detail{flex:1 0 100%;justify-content:flex-start}
+.as-project-grid :is(button,a):focus-visible,.as-project-dialog :is(button,a):focus-visible{outline:3px solid var(--oy-green);outline-offset:3px}
+.as-project-dialog{border:1px solid var(--oy-line-strong);border-radius:18px;padding:0;max-width:min(760px,calc(100vw - 28px));width:100%;max-height:calc(100dvh - 32px);background:var(--oy-panel);color:var(--oy-text);overflow:auto;overscroll-behavior:contain;margin:auto}
+.as-project-dialog::backdrop{background:rgba(0,12,5,.72)}
+.as-dialog-shell{min-width:0}
+.as-dialog-header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:19px 23px;border-bottom:1px solid var(--oy-line);position:sticky;top:0;background:var(--oy-panel);z-index:1}
+.as-dialog-header h2{font-size:clamp(22px,4vw,32px);line-height:1.2;margin:0;color:var(--oy-text)}
+.as-dialog-close{flex:0 0 44px;height:44px;border-radius:50%;border:1px solid var(--oy-line);color:var(--oy-text);background:var(--oy-bg-soft);font-size:27px;cursor:pointer}
+.as-dialog-content{padding:20px 23px 23px}
+.as-dialog-content img{display:block;width:100%;height:auto;max-height:55vh;object-fit:contain;background:#edf1eb;border:1px solid var(--oy-line);border-radius:12px;margin-bottom:17px}
+.as-project-dialog .as-service-actions{margin-top:20px}
+.as-project-dialog [hidden]{display:none!important}
+@media(max-width:660px){.as-project-heading{padding:17px 16px 14px}.as-project-description{padding:16px}.as-project-grid .as-service-actions{padding:0 16px 16px}.as-project-grid .as-service-actions a,.as-project-grid .as-service-actions button{flex:1 1 120px}.as-project-grid .as-project-detail,.as-project-grid .as-project-contact{flex-basis:100%}.as-dialog-header,.as-dialog-content{padding:16px}.as-dialog-content img{max-height:47vh}}
+@media(prefers-reduced-motion:reduce){.as-project-media img{transition:none}.as-project-media:hover img{transform:none}}
