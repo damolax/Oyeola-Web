@@ -35,7 +35,7 @@
     </section>
 
     <section id="app-view" hidden>
-      <header class="admin-topbar"><div><p class="eyebrow">Oyeola CMS</p><h1 id="section-title">Dashboard</h1></div><div class="top-actions"><span id="admin-user"></span><button id="new-item-btn" hidden>+ Add new</button></div></header>
+      <header class="admin-topbar"><div><p class="eyebrow">Oyeola CMS</p><h1 id="section-title">Dashboard</h1></div><div class="top-actions"><span id="admin-user"></span><button id="refresh-leads-btn" hidden>Refresh leads</button><button id="new-item-btn" hidden>+ Add new</button></div></header>
 
       <section id="dashboard-view" class="panel-grid">
         <article class="metric"><span>Projects</span><strong id="count-project">0</strong></article>
@@ -43,13 +43,13 @@
         <article class="metric"><span>Services</span><strong id="count-service">0</strong></article>
         <article class="metric"><span>Tools</span><strong id="count-tool">0</strong></article>
         <article class="metric"><span>Published</span><strong id="count-published">0</strong></article>
-        <article class="metric"><span>Featured home</span><strong id="count-featured">0</strong></article><article class="metric"><span>Leads</span><strong id="count-lead">0</strong></article>
+        <article class="metric"><span>Featured home</span><strong id="count-featured">0</strong></article><article class="metric"><span>Leads</span><strong id="count-lead">0</strong></article><article class="metric"><span>Lead alerts unconfirmed</span><strong id="count-lead-alert">0</strong></article>
         <article class="wide-card"><div><p class="eyebrow">Quick actions</p><h2>Update the site without touching code.</h2></div><div class="quick-actions"><button data-quick="project">Add project</button><button data-quick="review">Add review</button><button data-quick="stat">Edit homepage stats</button><button data-quick="credential">Add credential</button></div></article>
       </section>
 
       <section id="content-view" hidden>
         <div class="content-toolbar"><input id="content-search" type="search" placeholder="Search"><select id="content-status-filter"><option value="all">All</option><option value="published">Published</option><option value="draft">Draft</option><option value="featured">Featured home</option></select></div>
-        <div id="content-list" class="content-list"></div>
+        <p id="lead-alert-note" role="status" hidden>Enquiries are stored privately here. Email provider acceptance is not proof of inbox delivery.</p><div id="content-list" class="content-list"></div>
       </section>
     </section>
   </main>
@@ -75,4 +75,4 @@
     </form>
   </div>
 </div>
-<script src="admin.js"></script></body></html>
+<script src="admin.js?v=20261203-leads"></script></body></html>

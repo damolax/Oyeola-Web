@@ -7,3 +7,9 @@ export async function notifyOwner({capture,resendConfigured,resend,fallback}){
   }
   try{await fallback();return 'provider-accepted'}catch{return 'unconfirmed'}
 }
+
+// Record only allowlisted notification states; no message contents or credentials.
+export async function persistOwnerNotification(sql,slug,status,checkedAt=new Date().toISOString()){
+  if(!['pending','provider-accepted','unconfirmed'].includes(status)) throw new Error('Invalid notification state');
+  return sql`update cms_items set data=data || ${JSON.stringify({owner_notification:status,owner_notification_checked_at:checkedAt})}::jsonb, updated_at=now() where item_type='lead' and slug=${slug}`;
+}

@@ -80,16 +80,16 @@
   function renderDashboard(){
     const count=t=>items.filter(i=>i.content_type===t).length;
     $('#count-project').textContent=count('project'); $('#count-review').textContent=count('review'); $('#count-service').textContent=count('service'); $('#count-tool').textContent=count('tool');
-    $('#count-published').textContent=items.filter(i=>i.published).length; $('#count-featured').textContent=items.filter(i=>i.featured_home).length; if($('#count-lead')) $('#count-lead').textContent=count('lead');
+    $('#count-published').textContent=items.filter(i=>i.published).length; $('#count-featured').textContent=items.filter(i=>i.featured_home).length; if($('#count-lead')) $('#count-lead').textContent=count('lead'); if($('#count-lead-alert')) $('#count-lead-alert').textContent=items.filter(i=>i.content_type==='lead'&&i.data?.owner_notification!=='provider-accepted').length;
   }
 
   function showDashboard(){
-    currentType=null; $('#section-title').textContent='Dashboard'; $('#dashboard-view').hidden=false; $('#content-view').hidden=true; $('#new-item-btn').hidden=true;
+    currentType=null; $('#refresh-leads-btn').hidden=true; $('#lead-alert-note').hidden=true; $('#section-title').textContent='Dashboard'; $('#dashboard-view').hidden=false; $('#content-view').hidden=true; $('#new-item-btn').hidden=true;
     $$('#admin-nav button').forEach(b=>b.classList.toggle('active',b.dataset.section==='dashboard'));
   }
 
   function showType(type){
-    currentType=type; $('#section-title').textContent=TYPES[type]||type; $('#dashboard-view').hidden=true; $('#content-view').hidden=false; $('#new-item-btn').hidden=type==='lead';
+    currentType=type; $('#refresh-leads-btn').hidden=type!=='lead'; $('#lead-alert-note').hidden=type!=='lead'; $('#section-title').textContent=TYPES[type]||type; $('#dashboard-view').hidden=true; $('#content-view').hidden=false; $('#new-item-btn').hidden=type==='lead';
     $$('#admin-nav button').forEach(b=>b.classList.toggle('active',b.dataset.section===type)); renderList();
   }
 
@@ -98,7 +98,7 @@
     let rows=items.filter(i=>i.content_type===currentType);
     if(q) rows=rows.filter(i=>(i.title+' '+i.slug+' '+(i.excerpt||'')).toLowerCase().includes(q));
     if(filter==='published') rows=rows.filter(i=>i.published); if(filter==='draft') rows=rows.filter(i=>!i.published); if(filter==='featured') rows=rows.filter(i=>i.featured_home);
-    $('#content-list').innerHTML=rows.length?rows.map(i=>`<article class="content-card"><div><h3>${escapeHtml(i.title)}</h3><p>/${escapeHtml(i.slug)} · updated ${new Date(i.updated_at).toLocaleDateString()}</p><div class="status-row"><span class="badge ${i.published?'':'draft'}">${i.published?'Published':'Draft'}</span>${i.featured_home?'<span class="badge">Homepage</span>':''}</div></div><button data-edit="${i.id}">Edit</button></article>`).join(''):'<div class="empty">No items yet.</div>';
+    $('#content-list').innerHTML=rows.length?rows.map(i=>`<article class="content-card"><div><h3>${escapeHtml(i.title)}</h3><p>/${escapeHtml(i.slug)} · updated ${new Date(i.updated_at).toLocaleDateString()}</p><div class="status-row"><span class="badge ${i.published?'':'draft'}">${i.content_type==='lead'?'Private enquiry':i.published?'Published':'Draft'}</span>${i.content_type==='lead'?'<span class="badge draft">'+escapeHtml(({pending:'Email check pending','provider-accepted':'Email provider accepted',unconfirmed:'Email unconfirmed'})[i.data?.owner_notification]||'Email status not recorded')+'</span>':''}${i.featured_home?'<span class="badge">Homepage</span>':''}</div></div><button data-edit="${i.id}">Edit</button></article>`).join(''):'<div class="empty">No items yet.</div>';
     $$('[data-edit]').forEach(b=>b.onclick=()=>openEditor(items.find(i=>i.id===b.dataset.edit)));
   }
 
@@ -117,7 +117,7 @@
 
   function openEditor(item=null,type=currentType){
     const t=item?.content_type||type; $('#editor-modal').hidden=false; $('#edit-id').value=item?.id||''; $('#edit-type').value=t; $('#editor-eyebrow').textContent=TYPES[t]||t; $('#editor-title').textContent=item?'Edit '+item.title:'Add '+(TYPES[t]||t);
-    $('#edit-title').value=item?.title||''; $('#edit-slug').value=item?.slug||''; $('#edit-excerpt').value=item?.excerpt||''; $('#edit-order').value=item?.sort_order||0; $('#edit-published').checked=!!item?.published; $('#edit-featured').checked=!!item?.featured_home;
+    $('#edit-title').value=item?.title||''; $('#edit-slug').value=item?.slug||''; $('#edit-excerpt').value=item?.excerpt||''; $('#edit-order').value=item?.sort_order||0; $('#edit-published').checked=!!item?.published; $('#edit-featured').checked=!!item?.featured_home; $('#edit-published').disabled=t==='lead'; $('#edit-featured').disabled=t==='lead';
     buildDynamic(t,item?.data||{}); $('#edit-json').value=JSON.stringify(item?.data||{},null,2); $('#media-upload-box').style.display=t==='project'?'block':'none'; $('#delete-item-btn').hidden=!item; $('#editor-status').textContent='';
   }
 
@@ -189,6 +189,7 @@
   $$('#admin-nav button').forEach(b=>b.onclick=()=>b.dataset.section==='dashboard'?showDashboard():showType(b.dataset.section));
   $$('[data-quick]').forEach(b=>b.onclick=()=>{showType(b.dataset.quick);openEditor(null,b.dataset.quick)});
   $('#new-item-btn').onclick=()=>openEditor();
+  $('#refresh-leads-btn').onclick=async()=>{const button=$('#refresh-leads-btn');button.disabled=true;try{await refreshAll();$('#lead-alert-note').textContent='Lead list refreshed. Provider acceptance is not proof of inbox delivery.'}catch{ $('#lead-alert-note').textContent='Unable to refresh leads. Try again.' }finally{button.disabled=false}};
   $('#editor-close').onclick=$('#cancel-item-btn').onclick=()=>$('#editor-modal').hidden=true;
   $('#editor-form').addEventListener('submit',e=>saveEditor(e).catch(err=>$('#editor-status').textContent=err.message));
   $('#delete-item-btn').onclick=()=>deleteItem().catch(err=>$('#editor-status').textContent=err.message);

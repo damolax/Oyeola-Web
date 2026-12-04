@@ -27,6 +27,17 @@ const results=[]; const failures=[];const record=(name,ok,details)=>{results.pus
  const klaviyoPaths=['/additional-portfolios/klaviyo','/additional-portfolios/klaviyo.html','/case-studies/aster-bloom-klaviyo-welcome-flow','/case-studies/aster-bloom-klaviyo-welcome-flow.html'];
  record('Klaviyo routes are not redirected to private Drive',!deployConfig.redirects.some(r=>klaviyoPaths.includes(r.source)),{});
  record('Klaviyo featured case study remains local',fs.readFileSync('additional-services.html','utf8').includes('href="/case-studies/aster-bloom-klaviyo-welcome-flow"'),{});
+ const sitemap=fs.readFileSync('sitemap.xml','utf8');
+ const urls=[...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m=>m[1]);
+ record('Sitemap uses www and unique URLs',urls.length===84&&new Set(urls).size===84&&urls.every(u=>new URL(u).origin==='https://www.oyeolaonline.com'),{count:urls.length});
+ for(const url of urls){
+  const pathname=new URL(url).pathname;
+  const file=pathname==='/'?'index.html':fs.existsSync(pathname.slice(1)+'.html')?pathname.slice(1)+'.html':pathname.slice(1)+'/index.html';
+  const html=fs.existsSync(file)?fs.readFileSync(file,'utf8'):'';
+  const canonical=html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)?.[1];
+  record('Canonical '+pathname,canonical===url,{file,canonical:canonical||null,expected:url});
+ }
+ record('Robots sitemap URLs use www',!fs.readFileSync('robots.txt','utf8').includes('https://oyeolaonline.com/')&&fs.readFileSync('robots.txt','utf8').includes('https://www.oyeolaonline.com/sitemap.xml'),{});
  for(const width of [1440,768,390,320]){
  for(const theme of ['light','dark']){
   const context=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce',colorScheme:theme});
@@ -87,6 +98,21 @@ const results=[]; const failures=[];const record=(name,ok,details)=>{results.pus
   });
  }
  await check('Portfolio request links have matching service context',async()=>await page.locator('.as-project-card').evaluateAll(cards=>cards.every(c=>{const a=c.querySelector('[data-more-portfolios]');const u=new URL(a.href,location.href);return u.origin===location.origin?u.searchParams.get('service')===c.dataset.service&&u.searchParams.get('request')==='portfolio':u.hostname==='drive.google.com'})));
+ // Private admin UI: fake session and mocked data, no real admin credentials or production writes.
+ const mockLeads=[
+  {id:'qa-lead-1',content_type:'lead',slug:'qa-lead-1',title:'QA accepted lead',published:false,featured_home:false,updated_at:'2026-12-03T00:00:00Z',data:{name:'QA',email:'qa@example.invalid',owner_notification:'provider-accepted'}},
+  {id:'qa-lead-2',content_type:'lead',slug:'qa-lead-2',title:'QA unconfirmed lead',published:false,featured_home:false,updated_at:'2026-12-03T00:00:00Z',data:{name:'QA',email:'qa@example.invalid',owner_notification:'unconfirmed'}}
+ ];
+ let adminLoads=0;
+ await page.addInitScript(()=>localStorage.setItem('oyeola_admin_session',JSON.stringify({access_token:'mock-only'})));
+ await page.route('**/api/config',r=>r.fulfill({json:{}}));
+ await page.route('**/api/admin-auth?*',r=>r.fulfill({json:{setupRequired:false,email:'qa@example.invalid'}}));
+ await page.route('**/api/admin-content',r=>{adminLoads++;return r.fulfill({json:{items:mockLeads}})});
+ await page.goto(base+'admin/lead-inbox.html');
+ await check('Private dashboard counts saved and unconfirmed leads',async()=>{await page.waitForFunction(()=>document.querySelector('#count-lead')?.textContent==='2');return await page.locator('#count-lead-alert').textContent()==='1'});
+ await check('Private lead list shows truthful provider statuses',async()=>{await page.locator('[data-section="lead"]').click();const t=await page.locator('#content-list').textContent();return t.includes('Private enquiry')&&t.includes('Email provider accepted')&&t.includes('Email unconfirmed')&&!t.includes('Email delivered')});
+ await check('Private lead refresh fetches current records',async()=>{const before=adminLoads;await page.locator('#refresh-leads-btn').click();await page.waitForFunction(()=>document.querySelector('#lead-alert-note')?.textContent.includes('Lead list refreshed'));return adminLoads===before+1});
+ await check('Lead editor prevents public and featured status',async()=>{await page.locator('[data-edit="qa-lead-2"]').click();const ok=await page.locator('#edit-published').isDisabled()&&await page.locator('#edit-featured').isDisabled();await page.locator('#editor-close').click();return ok});
  for(const e of inv.entries.filter(x=>x.walkthrough)){
   try{await page.goto(base+e.page,{waitUntil:'domcontentloaded'});
    const v=page.locator('video[src$="walkthrough.mp4"],video:has(source[src$="walkthrough.mp4"])').first();
