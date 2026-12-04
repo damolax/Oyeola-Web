@@ -4,7 +4,9 @@
  const textFromHTML=s=>String(s||'').replace(/<[^>]+>/g,' ').replace(/&[a-z0-9#]+;/gi,' ');
  const timeToRead=blocks=>Math.max(1,Math.ceil((blocks||[]).map(b=>[b.text,b.caption,...(b.items||[]),...(b.rows||[]).flat()].filter(x=>typeof x==='string').map(textFromHTML).join(' ')).join(' ').trim().split(/\s+/).filter(Boolean).length/220));
  const fmtDate=raw=>{if(!raw)return'';const d=new Date(raw);return isNaN(+d)?'':d.toLocaleString(undefined,{day:'numeric',month:'short',year:'numeric',hour:'numeric',minute:'2-digit'})};
- const card=p=>{const d=p.data||{},url='/blog/'+encodeURIComponent(p.slug),cover=d.cover_url&&(/^(?:https?:\/\/|\/(?:api\/portal-media|assets\/blog)\b)/i.test(d.cover_url))?d.cover_url:'',desc=(d.excerpt||p.excerpt||'').slice(0,150);return `<article class="blog-card"><a href="${url}" class="blog-card-image" aria-label="Read ${esc(p.title)}">${cover?`<img src="${esc(cover)}" alt="${esc(d.cover_alt||p.title)}" loading="lazy" decoding="async">`:'<span class="blog-card-placeholder">Oyeola<br>Journal</span>'}</a><div class="blog-card-body"><p class="blog-card-meta"><time datetime="${esc(p.created_at||'')}">${esc(fmtDate(p.created_at))}</time><span aria-hidden="true">·</span><span>${timeToRead(d.blocks)} min read</span></p><h3><a href="${url}">${esc(p.title)}</a></h3>${desc?`<p class="blog-card-excerpt">${esc(desc)}</p>`:''}<a class="text-link" href="${url}">Read article ↗</a></div></article>`};
+ const knownCovers=Object.freeze({'how-to-launch-your-first-website-online':'/assets/blog/how-to-launch-your-first-website-online.svg','new-website-not-showing-on-google':'/assets/blog/new-website-not-on-google.svg','website-launch-checklist-hidden-failures':'/assets/blog/website-launch-checklist.svg'});
+ const coverFor=slug=>Object.hasOwn(knownCovers,slug)?knownCovers[slug]:'';
+ const card=p=>{const d=p.data||{},url='/blog/'+encodeURIComponent(p.slug),cover=d.cover_url&&(/^(?:https?:\/\/|\/(?:api\/portal-media|assets\/blog)\b)/i.test(d.cover_url))?d.cover_url:coverFor(p.slug),desc=(d.excerpt||p.excerpt||'').slice(0,150);return `<article class="blog-card"><a href="${url}" class="blog-card-image" data-cover-fallback="${esc(coverFor(p.slug))}" aria-label="Read ${esc(p.title)}">${cover?`<img src="${esc(cover)}" alt="${esc(d.cover_alt||p.title)}" loading="lazy" decoding="async">`:'<span class="blog-card-placeholder">Oyeola<br>Journal</span>'}</a><div class="blog-card-body"><p class="blog-card-meta"><time datetime="${esc(p.created_at||'')}">${esc(fmtDate(p.created_at))}</time><span aria-hidden="true">·</span><span>${timeToRead(d.blocks)} min read</span></p><h3><a href="${url}">${esc(p.title)}</a></h3>${desc?`<p class="blog-card-excerpt">${esc(desc)}</p>`:''}<a class="text-link" href="${url}">Read article ↗</a></div></article>`};
  async function fetchPosts(){
   try{
    const r=await fetch('/api/content?type=blog',{cache:'no-store'});
@@ -15,7 +17,9 @@
  }
  document.addEventListener('error',event=>{
   const img=event.target;if(img?.tagName!=='IMG'||!img.closest('.blog-card-image'))return;
-  const place=img.parentElement;img.remove();place.innerHTML='<span class="blog-card-placeholder">Oyeola<br>Journal</span>';
+  const place=img.parentElement;const fallback=place.dataset.coverFallback;
+  if(fallback&&img.getAttribute('src')!==fallback){img.src=fallback;return;}
+  img.remove();place.innerHTML='<span class="blog-card-placeholder">Oyeola<br>Journal</span>';
  },true);
  async function init(){
   document.querySelectorAll('.blog-local-time').forEach(el=>{if(el.dateTime)el.textContent=fmtDate(el.dateTime)});

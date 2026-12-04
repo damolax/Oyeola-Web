@@ -98,6 +98,30 @@ const results=[]; const failures=[];const record=(name,ok,details)=>{results.pus
   });
  }
  await check('Portfolio request links have matching service context',async()=>await page.locator('.as-project-card').evaluateAll(cards=>cards.every(c=>{const a=c.querySelector('[data-more-portfolios]');const u=new URL(a.href,location.href);return u.origin===location.origin?u.searchParams.get('service')===c.dataset.service&&u.searchParams.get('request')==='portfolio':u.hostname==='drive.google.com'})));
+ // Real local cover assets and CMS-image fallback at desktop and mobile widths.
+ const blogSlugs=['how-to-launch-your-first-website-online','new-website-not-showing-on-google','website-launch-checklist-hidden-failures'];
+ const blogCovers=['how-to-launch-your-first-website-online.svg','new-website-not-on-google.svg','website-launch-checklist.svg'];
+ const mockPosts=blogSlugs.map((slug,i)=>({slug,title:'QA blog '+i,created_at:new Date(2026,9,19-i).toISOString(),data:{cover_url:i===0?'/assets/blog/'+blogCovers[i]:i===1?'/assets/blog/not-found-qa.svg':'',excerpt:'QA excerpt',blocks:[]}}));
+ await page.route('**/api/content?type=blog',r=>r.fulfill({json:{items:mockPosts}}));
+ for(const width of [1440,768,390,320]){
+  await page.setViewportSize({width,height:844});
+  for(const file of ['blog.html','index.html']){
+   await page.goto(base+file,{waitUntil:'domcontentloaded'});
+   await check('Blog covers '+file+' '+width,async()=>{
+    const cards=page.locator(file==='blog.html'?'[data-blog-list] .blog-card':'[data-blog-track] .blog-card');
+    await page.waitForFunction(()=>[...document.querySelectorAll('.blog-card h3')].some(e=>e.textContent.includes('QA blog 0')));
+    const actual=await cards.evaluateAll(async els=>Promise.all(els.map(async el=>{const img=el.querySelector('img');if(!img)return null;img.loading='eager';for(let i=0;i<20&&!img.naturalWidth;i++)await new Promise(r=>setTimeout(r,100));return {src:new URL(img.src).pathname.split('/').pop(),loaded:img.naturalWidth>0,fit:getComputedStyle(img).objectFit,transform:getComputedStyle(img).transform}})));
+    return actual.length===3&&actual.every((x,i)=>x?.loaded&&x.src===blogCovers[i]&&x.fit==='contain'&&x.transform==='none');
+   });
+  }
+  await page.setViewportSize({width,height:844});
+  await page.goto(base+'blog.html');
+  await check('Article cover preserves intrinsic ratio '+width,async()=>{
+   return page.evaluate(async src=>{const section=document.createElement('figure');section.className='blog-cover';const img=document.createElement('img');img.src=src;section.append(img);document.querySelector('main').append(section);await img.decode();const r=img.getBoundingClientRect();return Math.abs(r.width/r.height-img.naturalWidth/img.naturalHeight)<.02&&getComputedStyle(img).objectFit==='contain'},'/assets/blog/'+blogCovers[0]);
+  });
+ }
+ await page.setViewportSize({width:390,height:844});
+ await page.unroute('**/api/content?type=blog');
  // Private admin UI: fake session and mocked data, no real admin credentials or production writes.
  const mockLeads=[
   {id:'qa-lead-1',content_type:'lead',slug:'qa-lead-1',title:'QA accepted lead',published:false,featured_home:false,updated_at:'2026-12-03T00:00:00Z',data:{name:'QA',email:'qa@example.invalid',owner_notification:'provider-accepted'}},
