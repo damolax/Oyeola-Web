@@ -15,7 +15,11 @@
       context.textContent = (pageParams.get('request') === 'portfolio' ? 'Portfolio request: ' : 'Selected service: ') + service + '.';
       context.hidden = false;
       const select = form.querySelector('[name="service_type"]');
-      if (select && !select.value) select.value = 'Additional partner-led service';
+      if (select && !select.value) {
+        const options = [...select.options];
+        if (options.some(option => option.value === service)) select.value = service;
+        else if (options.some(option => option.value === 'Additional partner-led service')) select.value = 'Additional partner-led service';
+      }
     } else if (context && project && pageParams.get('source') === 'case-study') {
       context.textContent = 'Project inspiration: ' + project.slice(0,120) + '.';
       context.hidden = false;
