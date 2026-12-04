@@ -94,7 +94,8 @@ const results=[]; const failures=[];const record=(name,ok,details)=>{results.pus
     await dialog.waitFor({state:'visible'});
     const image=dialog.locator('#as-dialog-image');
     const loaded=await image.evaluate(async img=>{try{await img.decode();return img.naturalWidth>0}catch{return false}});
-    const ok=loaded&&(await dialog.locator('#as-dialog-title').textContent())===title&&await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth+3);
+    const enquiry=await dialog.locator('#as-dialog-contact').getAttribute('href');
+    const ok=loaded&&enquiry==='/contact?source=additional-service&service='+encodeURIComponent(service)&&(await dialog.locator('#as-dialog-title').textContent())===title&&await dialog.evaluate(el=>el.scrollWidth<=el.clientWidth+3);
     await page.keyboard.press('Escape');await dialog.waitFor({state:'hidden'});
     return ok&&await trigger.evaluate(el=>document.activeElement===el);
   });

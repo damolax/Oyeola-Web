@@ -20,6 +20,7 @@
     if(detail){link.href=detail.href;link.textContent=detail.textContent}else link.removeAttribute('href');
     const moreLink=get('as-dialog-more');moreLink.href=more.href;moreLink.textContent=more.textContent;
     if(more.target==='_blank'){moreLink.target='_blank';moreLink.rel='noopener noreferrer'}else{moreLink.removeAttribute('target');moreLink.removeAttribute('rel')}
+    get('as-dialog-contact').href='/contact?source=additional-service&service='+encodeURIComponent(card.dataset.service);
     dialog.showModal();dialog.querySelector('.as-dialog-close').focus();
   }));
   dialog.querySelector('.as-dialog-close').addEventListener('click',close);
