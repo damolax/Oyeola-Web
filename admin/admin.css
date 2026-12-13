@@ -38,3 +38,12 @@
 .login-card input,.content-toolbar input,.content-toolbar select{font-size:16px;min-width:0}
 .content-toolbar select{max-width:none}
 }
+
+.login-card button.subtle{color:#a9f5bb;background:transparent;border:1px solid #294633}
+.login-card button:disabled{opacity:.6;cursor:wait}
+.login-card button,.login-card input{min-height:44px}
+.login-card form,.login-card label{min-width:0;grid-template-columns:minmax(0,1fr)}
+.login-card a{color:#a9f5bb}
+.login-card #login-status:empty{display:none}
+.login-card #login-status{margin:0}
+

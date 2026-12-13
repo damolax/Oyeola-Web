@@ -32,7 +32,7 @@ export function sha256(value){
 }
 export function hashPassword(password){
   const salt=crypto.randomBytes(16).toString('hex');
-  const iterations=180000;
+  const iterations=600000;
   const hash=crypto.pbkdf2Sync(String(password),salt,iterations,32,'sha256').toString('hex');
   return `pbkdf2$${iterations}$${salt}$${hash}`;
 }
@@ -71,3 +71,4 @@ export function mapItem(row){
     updated_at:row.updated_at||null
   };
 }
+
