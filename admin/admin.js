@@ -61,13 +61,15 @@
   }
 
   function renderSetupForm(){
+    $('.login-card h1').textContent='Set up private access';
+    $('.login-card h1 + p').textContent='Use your one-time setup key and choose a password of at least 10 characters. This login is separate from the main CMS.';
     const form=$('#login-form');
-    form.innerHTML=`<label>One-time setup key<input id="setup-key" type="password" required autocomplete="off"></label><label>Admin email<input id="login-email" type="email" required autocomplete="email" value="${config.adminEmail||''}"></label><label>Create password<input id="login-password" type="password" required minlength="10" autocomplete="new-password"></label><button type="submit">Create admin login</button><p id="login-status"></p>`;
+    form.innerHTML=`<label>One-time setup key<input id="setup-key" type="password" required autocomplete="off"></label><label>Admin email<input id="login-email" type="email" required autocomplete="email" value="${escapeHtml(config.adminEmail)}"></label><label>Create password<input id="login-password" type="password" required minlength="10" autocomplete="new-password"></label><button type="submit">Create admin login</button><p role="status" id="login-status"></p>`;
   }
 
   function showApp(ok){
     $('#login-view').hidden=ok; $('#app-view').hidden=!ok; $('#logout-btn').hidden=!ok;
-    if(ok) showDashboard();
+    if(ok){ if(document.body.classList.contains('lead-entry')) showType('lead');else showDashboard(); }
   }
 
   async function refreshAll(){
@@ -77,10 +79,67 @@
     if(currentType) renderList();
   }
 
+
+  const stages={new:'New',contacted:'Contacted','follow-up':'Follow up',won:'Won',closed:'Closed',test:'Test'};
+  const stageOf=i=>Object.hasOwn(stages,i.data?.lead_stage)?i.data.lead_stage:
+    /^OYEOLA-[A-Z-]*QA-\d{8}-\d+$/i.test(i.data?.name||'')?'test':'new';
+  const option=([k,v])=>`<option value="${k}">${v}</option>`;
+  const stageOptions=Object.entries(stages).map(option).join('');
+  const filters=$('#content-status-filter'),originalOptions=filters.innerHTML;
+  function renderLeads(rows,q,filter){
+    const esc=escapeHtml;
+    rows=rows.filter(i=>{
+      const stage=stageOf(i);
+      const matches=filter==='all'||stage===filter||
+        (filter==='active'&&['new','contacted','follow-up'].includes(stage))||
+        (filter==='alerts'&&stage!=='test'&&i.data?.owner_notification!=='provider-accepted');
+      return matches&&(!q||[i.title,i.excerpt,JSON.stringify(i.data)].join(' ').toLowerCase().includes(q));
+    }).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+    $('#content-list').innerHTML=rows.map(i=>{
+      const d=i.data||{},name=esc(d.name||i.title),stage=stageOf(i);
+      const date=new Date(i.created_at).toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'});
+      const alert=d.owner_notification==='provider-accepted';
+      const fields=[['Website',d.business_url],['Timeline',d.timeline],['Budget',d.details?.budget],['Goal',d.desired_result],['Source',d.source_page],['Score',d.score],['Result',d.result_label],...Object.entries(d.details||{}).filter(([k])=>k!=='budget')];
+      const details=fields.filter(([,v])=>v!=null&&v!=='').map(([k,v])=>`<dt>${esc(k.replaceAll('_',' '))}</dt><dd>${esc(typeof v==='object'?JSON.stringify(v):v)}</dd>`).join('');
+      const reply=/^[^\s@,;<>]+@[a-z0-9.-]+$/i.test(d.email||'')?`<a href="mailto:${esc(encodeURIComponent(d.email).replace('%40','@'))}?subject=Re%3A%20Your%20Oyeola%20enquiry">Reply by email</a>`:'';
+      return `<article class="content-card enquiry"><div><p>${esc(date)} · ${esc(d.service_type||d.type||'Enquiry')}</p>
+        <h3>${name}</h3><p>${esc(d.email)}</p>
+        <div class="brief">${esc(d.problem||i.excerpt)}</div>
+        <details><summary>Enquiry details</summary><dl>${details}</dl>
+        <span class="badge ${alert?'':'draft'}">${alert?'Provider accepted':'Email not confirmed'}</span>
+        <button data-edit="${esc(i.id)}">Edit record</button></details></div>
+        <div class="lead-actions"><select aria-label="Stage for ${name}" data-stage="${esc(i.id)}">${stageOptions.replace(`value="${stage}"`,`value="${stage}" selected`)}</select>${reply}</div></article>`;
+    }).join('')||'<div class="empty">No matching enquiries. Try All leads or clear your search.</div>';
+    $$('[data-edit]').forEach(b=>b.onclick=()=>openEditor(items.find(i=>i.id===b.dataset.edit)));
+    $$('[data-stage]').forEach(el=>el.onchange=async()=>{
+      const id=el.dataset.stage, stage=el.value, note=$('#lead-alert-note');
+      el.disabled=true; note.textContent='Saving stage…';
+      try{
+        const {item}=await api('/api/admin-content',{method:'PATCH',body:JSON.stringify({id,stage})});
+        if(item?.data?.lead_stage!==stage) throw new Error();
+        items=items.map(i=>i.id===id?item:i);
+        renderDashboard(); if(currentType==='lead')renderList();
+        note.textContent='Stage saved: '+stages[stage]+'.';
+      }catch{
+        el.value=stageOf(items.find(i=>i.id===id));el.disabled=false;
+        note.textContent='Stage not saved. Refresh leads and try again.';
+      }
+    });
+  }
   function renderDashboard(){
+    const leads=items.filter(i=>i.content_type==='lead'&&stageOf(i)!=='test');
+    const pending=leads.filter(i=>['new','contacted','follow-up'].includes(stageOf(i)));
+    for(const [id,label,list,filter] of [['lead','Active leads',pending,'active'],['lead-alert','Unconfirmed alerts',leads.filter(i=>i.data?.owner_notification!=='provider-accepted'),'alerts']]){
+      const count=$('#count-'+id), card=count.parentElement;
+      count.textContent=list.length;
+      card.querySelector('span').textContent=label+' ↗';
+      card.tabIndex=0;card.setAttribute('role','button');
+      card.onclick=()=>{showType('lead');filters.value=filter;renderList()};
+      card.onkeydown=e=>{if(['Enter',' '].includes(e.key)){e.preventDefault();card.click()}};
+    }
     const count=t=>items.filter(i=>i.content_type===t).length;
     $('#count-project').textContent=count('project'); $('#count-review').textContent=count('review'); $('#count-service').textContent=count('service'); $('#count-tool').textContent=count('tool');
-    $('#count-published').textContent=items.filter(i=>i.published).length; $('#count-featured').textContent=items.filter(i=>i.featured_home).length; if($('#count-lead')) $('#count-lead').textContent=count('lead'); if($('#count-lead-alert')) $('#count-lead-alert').textContent=items.filter(i=>i.content_type==='lead'&&i.data?.owner_notification!=='provider-accepted').length;
+    $('#count-published').textContent=items.filter(i=>i.published).length; $('#count-featured').textContent=items.filter(i=>i.featured_home).length;
   }
 
   function showDashboard(){
@@ -89,6 +148,11 @@
   }
 
   function showType(type){
+    const leads=type==='lead';
+    filters.innerHTML=leads?'<option value="active">Active leads</option><option value="all">All leads</option>'+stageOptions+'<option value="alerts">Unconfirmed alerts</option>':originalOptions;
+    filters.setAttribute('aria-label',leads?'Filter leads':'Filter content');
+    $('#content-search').value='';
+    $('#content-search').placeholder=leads?'Search name, email, service or message':'Search';
     currentType=type; $('#refresh-leads-btn').hidden=type!=='lead'; $('#lead-alert-note').hidden=type!=='lead'; $('#section-title').textContent=TYPES[type]||type; $('#dashboard-view').hidden=true; $('#content-view').hidden=false; $('#new-item-btn').hidden=type==='lead';
     $$('#admin-nav button').forEach(b=>b.classList.toggle('active',b.dataset.section===type)); renderList();
   }
@@ -96,6 +160,7 @@
   function renderList(){
     const q=$('#content-search').value.toLowerCase(), filter=$('#content-status-filter').value;
     let rows=items.filter(i=>i.content_type===currentType);
+    if(currentType==='lead')return renderLeads(rows,q.trim(),filter);
     if(q) rows=rows.filter(i=>(i.title+' '+i.slug+' '+(i.excerpt||'')).toLowerCase().includes(q));
     if(filter==='published') rows=rows.filter(i=>i.published); if(filter==='draft') rows=rows.filter(i=>!i.published); if(filter==='featured') rows=rows.filter(i=>i.featured_home);
     $('#content-list').innerHTML=rows.length?rows.map(i=>`<article class="content-card"><div><h3>${escapeHtml(i.title)}</h3><p>/${escapeHtml(i.slug)} · updated ${new Date(i.updated_at).toLocaleDateString()}</p><div class="status-row"><span class="badge ${i.published?'':'draft'}">${i.content_type==='lead'?'Private enquiry':i.published?'Published':'Draft'}</span>${i.content_type==='lead'?'<span class="badge draft">'+escapeHtml(({pending:'Email check pending','provider-accepted':'Email provider accepted',unconfirmed:'Email unconfirmed'})[i.data?.owner_notification]||'Email status not recorded')+'</span>':''}${i.featured_home?'<span class="badge">Homepage</span>':''}</div></div><button data-edit="${i.id}">Edit</button></article>`).join(''):'<div class="empty">No items yet.</div>';
@@ -182,7 +247,7 @@
       }
       await login($('#login-email').value,$('#login-password').value);
       const ok=await verify(); if(!ok) throw new Error('Could not verify admin session');
-      showApp(true); await refreshAll();
+      await refreshAll(); showApp(true); $("#login-form").reset();
     }catch(err){clearSession();status.textContent=err.message}
   });
   $('#logout-btn').onclick=async()=>{try{await api('/api/admin-auth?action=logout',{method:'POST'})}catch{} clearSession();location.reload()};
@@ -201,6 +266,6 @@
   (async()=>{try{
     await loadConfig(); restoreSession();
     if(config.setupRequired) renderSetupForm();
-    const ok=await verify(); showApp(ok); if(ok) await refreshAll();
+    const ok=await verify(); if(ok) await refreshAll(); showApp(ok);
   }catch(err){$('#login-status').textContent=err.message}})();
 })();

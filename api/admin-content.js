@@ -6,6 +6,20 @@ export default async function handler(req,res){
   try{sql=getSql()}catch(e){return res.status(503).json({error:e.message})}
   const session=await authorizeAdmin(req); if(!session) return res.status(401).json({error:'Unauthorized'});
 
+  res.setHeader('Cache-Control','private, no-store');
+  if(req.method==='PATCH'){
+    const {id,stage}=req.body||{};
+    if(typeof id!=='string'||!/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(id)||
+      !['new','contacted','follow-up','won','closed','test'].includes(stage))
+      return res.status(400).json({error:'Invalid enquiry or stage'});
+    const changes={lead_stage:stage,stage_updated_at:new Date().toISOString()};
+    const rows=await sql`update cms_items set data=coalesce(data,'{}'::jsonb) || ${JSON.stringify(changes)}::jsonb,
+      status='draft', featured_home=false, updated_at=now()
+      where id=${id}::uuid and item_type='lead' returning *`;
+    if(!rows.length) return res.status(404).json({error:'Enquiry not found'});
+    return res.status(200).json({item:mapItem(rows[0])});
+  }
+
   if(req.method==='GET'){
     const type=String(req.query.type||'').trim();
     if(type && !TYPES.has(type)) return res.status(400).json({error:'Invalid type'});
@@ -42,3 +56,4 @@ export default async function handler(req,res){
   }
   return res.status(405).json({error:'Method not allowed'});
 }
+
