@@ -15,8 +15,35 @@ function isRateLimited(req){
   return prev.count>8;
 }
 const safeHtml=s=>String(s??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
-async function sendResendMail(to,subject,html){
-  const response=await fetch('https://api.resend.com/emails',{method:'POST',signal:AbortSignal.timeout(10000),headers:{'Content-Type':'application/json',Authorization:'Bearer '+process.env.RESEND_API_KEY},body:JSON.stringify({from:process.env.OYEOLA_FROM_EMAIL,to:[to],subject,html})});
+// Keep the verified sender fixed. Route replies without exposing the private owner inbox.
+const singleLine = s => s.replace(/[\x00-\x1f\x7f]+/g,' ').trim();
+function isMailbox(email){
+  const [local,domain,...extra]=email.split('@');
+  return !extra.length && email.length<=254 && local.length<=64 &&
+    /^[a-z0-9!#$%&'*+/=?^_`{|}~-]+(?:\.[a-z0-9!#$%&'*+/=?^_`{|}~-]+)*$/i.test(local) &&
+    Boolean(domain && domain.includes('.') && domain.split('.').every(label=>
+      /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/i.test(label)));
+}
+function ownerSummary(p,capture){
+  const fields=[
+    ['Type',p.type],['From',p.name ? p.name+' ('+p.email+')' : p.email],
+    ['Service',p.service_type],['Website or reference',p.business_url],
+    ['Timeline',p.timeline],['Budget',p.details.budget],['What they need',p.problem],
+    ['Desired outcome',p.desired_result],['Score',p.score],['Result',p.result_label],
+    ['Source',p.source_page]
+  ];
+  for(const [key,value] of Object.entries(p.details)){
+    if(key!=='budget') fields.push([key.replaceAll('_',' '),value]);
+  }
+  const rows=fields.filter(([,v])=>v!=null && v!=='').map(([label,value])=>{
+    const display=typeof value==='object'?JSON.stringify(value):String(value);
+    return '<p><strong>'+safeHtml(label)+':</strong> '+safeHtml(display).replace(/\r?\n/g,'<br>')+'</p>';
+  });
+  return '<div style="font-family:Arial,sans-serif;line-height:1.6"><h2>New Oyeola enquiry</h2>'+
+    rows.join('')+'<p>Saved through: '+safeHtml(capture)+'</p></div>';
+}
+async function sendResendMail(to,subject,html,replyTo){
+  const response=await fetch('https://api.resend.com/emails',{method:'POST',signal:AbortSignal.timeout(10000),headers:{'Content-Type':'application/json',Authorization:'Bearer '+process.env.RESEND_API_KEY},body:JSON.stringify({from:process.env.OYEOLA_FROM_EMAIL,to:[to],subject,html,reply_to:replyTo})});
   if(!response.ok)throw new Error('Email provider returned '+response.status);
 }
 
@@ -34,9 +61,9 @@ export default async function handler(req,res){
   const body=req.body||{}; if(clean(body.company_fax,100)) return res.status(200).json({ok:true});
   if(JSON.stringify(body).length>18000)return res.status(413).json({error:'Please shorten your enquiry.'});
   if(isRateLimited(req))return res.status(429).json({error:'Too many requests. Please try again later.'});
-  const type=clean(body.type,50),email=clean(body.email,320).toLowerCase();
-  if(!allowedTypes.has(type)||!email||!/^\S+@\S+\.\S+$/.test(email)) return res.status(400).json({error:'Please provide a valid email and enquiry type.'});
-  const payload={type,name:clean(body.name,160),email,service_type:clean(body.service_type,120),business_url:clean(body.business_url,1000),problem:clean(body.problem,4000),desired_result:clean(body.desired_result,4000),timeline:clean(body.timeline,200),source_page:clean(body.source_page,500),score:Number.isFinite(Number(body.score))?Number(body.score):null,result_label:clean(body.result_label,120),details:{...(body.details&&typeof body.details==='object'&&!Array.isArray(body.details)?body.details:{}),...Object.fromEntries(['demo','result','source','service','project','request','utm_source','utm_medium','utm_campaign','budget'].filter(key=>typeof body[key]==='string'&&body[key].trim()).map(key=>[key,clean(body[key],500)]))},created_at:new Date().toISOString()};
+  const type=clean(body.type,50),email=String(body.email??'').trim().toLowerCase();
+  if(!allowedTypes.has(type)||!isMailbox(email)) return res.status(400).json({error:'Please provide a valid email and enquiry type.'});
+  const payload={type,name:singleLine(clean(body.name,160)),email,service_type:clean(body.service_type,120),business_url:clean(body.business_url,1000),problem:clean(body.problem,4000),desired_result:clean(body.desired_result,4000),timeline:clean(body.timeline,200),source_page:clean(body.source_page,500),score:body.score!=null && body.score!=="" && Number.isFinite(Number(body.score))?Number(body.score):null,result_label:clean(body.result_label,120),details:{...(body.details&&typeof body.details==='object'&&!Array.isArray(body.details)?body.details:{}),...Object.fromEntries(['demo','result','source','service','project','request','utm_source','utm_medium','utm_campaign','budget'].filter(key=>typeof body[key]==='string'&&body[key].trim()).map(key=>[key,clean(body[key],500)]))},created_at:new Date().toISOString()};
   let capture='', savedSlug='', savedSql=null;
   try{
     const sql=getSql(),slug='lead-'+Date.now()+'-'+crypto.randomBytes(5).toString('hex');
@@ -50,12 +77,12 @@ export default async function handler(req,res){
   const receipt=type==='planner-download'
     ? 'Your requested planner sample is unlocked on the page.'
     : 'Your enquiry has been received.';
-  const note='<div style="font-family:Arial,sans-serif;line-height:1.6"><h2>New Oyeola enquiry</h2><p><strong>Type:</strong> '+safeHtml(type)+'</p><p><strong>From:</strong> '+safeHtml(payload.name)+' ('+safeHtml(payload.email)+')</p><p><strong>Service:</strong> '+safeHtml(payload.service_type)+'</p><p><strong>Source:</strong> '+safeHtml(payload.source_page)+'</p><p><strong>Enquiry context:</strong> '+safeHtml(JSON.stringify(payload.details))+'</p><p><strong>What they need:</strong> '+safeHtml(payload.problem)+'</p><p><strong>Desired outcome:</strong> '+safeHtml(payload.desired_result)+'</p><p>Saved through: '+safeHtml(capture)+'</p></div>';
+  const note=ownerSummary(payload,capture);
   const resendConfigured=Boolean(process.env.RESEND_API_KEY&&process.env.OYEOLA_FROM_EMAIL);
   const notification=await notifyOwner({
     capture,
     resendConfigured,
-    resend:()=>sendResendMail(process.env.OYEOLA_NOTIFY_EMAIL||fallbackEmail,'New Oyeola '+type+' enquiry from '+(payload.name||payload.email),note),
+    resend:()=>sendResendMail(process.env.OYEOLA_NOTIFY_EMAIL||fallbackEmail,'New Oyeola '+type+' enquiry from '+(payload.name||payload.email),note,payload.email),
     fallback:()=>deliverByEmail(payload)
   });
   if(notification==='unconfirmed')console.warn('Lead saved but owner email notification unconfirmed');
@@ -65,7 +92,7 @@ export default async function handler(req,res){
     catch(error){logDatabaseError('Lead notification status update failed',error)}
   }
   if(resendConfigured){
-    try{await sendResendMail(email,'Oyeola received your enquiry','<div style="font-family:Arial,sans-serif;line-height:1.6"><h2>Thanks'+(payload.name?', '+safeHtml(payload.name):'')+'.</h2><p>'+safeHtml(receipt)+'</p></div>')}
+    try{await sendResendMail(email,'Oyeola received your enquiry','<div style="font-family:Arial,sans-serif;line-height:1.6"><h2>Thanks'+(payload.name?', '+safeHtml(payload.name):'')+'.</h2><p>'+safeHtml(receipt)+'</p><p>If you need to add anything, reply to this email.</p></div>',fallbackEmail)}
     catch{console.warn('Lead receipt notification unconfirmed')}
   }
 
