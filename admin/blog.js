@@ -7,7 +7,7 @@
  let session,items=[],current=null,blocks=[],lastSaved='',dirty=false,autoTimer=0;
  try{session=JSON.parse(localStorage.getItem('oyeola_admin_session')||'null')}catch{}
  if(!session?.access_token){$('#auth-warning').hidden=false;$('#create-post').disabled=true;return}
- const api=async(url,options={})=>{const r=await fetch(url,{...options,headers:{Authorization:'Bearer '+session.access_token,'Content-Type':'application/json',...options.headers}});const out=await r.json().catch(()=>({}));if(!r.ok)throw Error(out.error||'Something went wrong');return out};
+ const api=async(url,options={})=>{const r=await fetch(url,{...options,headers:{Authorization:'Bearer '+session.access_token,'Content-Type':'application/json',...options.headers}});const out=await r.json().catch(()=>({}));if(r.status===401){$('#auth-warning').hidden=false;throw Object.assign(Error('Sign in again to continue.'),{status:401})}if(!r.ok)throw Error(out.error||'Something went wrong');return out};
  const note=(msg,err=false)=>{const el=$('#blog-edit-status');el.textContent=msg;el.style.color=err?'#ff9292':''};
  const readTime=()=>{const words=blocks.map(b=>[b.text,b.caption,...(b.items||[]),...(b.rows||[]).flat()].filter(x=>typeof x==='string').join(' ')).join(' ').replace(/<[^>]*>/g,' ').trim().split(/\s+/).filter(Boolean).length;$('#editor-wordcount').textContent=words+' words · '+Math.max(1,Math.ceil(words/220))+' min read'};
  function markDirty(){dirty=true;$('#save-indicator').textContent='Unsaved changes';clearTimeout(autoTimer);autoTimer=setTimeout(()=>{const state={currentId:current?.id||'',title:$('#blog-title').value,slug:$('#blog-slug').value,excerpt:$('#blog-excerpt').value,seo:$('#blog-seo-description').value,cover:$('#blog-cover-url').value,coverAlt:$('#blog-cover-alt').value,featured:$('#blog-featured').checked,blocks};localStorage.setItem('oyeola_blog_autosave',JSON.stringify(state))},650);readTime()}
@@ -77,5 +77,10 @@
  $('#preview-post').onclick=preview;$('#close-blog-preview').onclick=()=>{$('#blog-preview').hidden=true};
  $('#delete-post').onclick=async()=>{if(!current||!confirm('Permanently delete this article?'))return;try{await api('/api/admin-content?id='+encodeURIComponent(current.id),{method:'DELETE'});localStorage.removeItem('oyeola_blog_autosave');await fetchList()}catch(e){note(e.message,true)}};
  window.addEventListener('beforeunload',event=>{if(dirty){event.preventDefault();event.returnValue=''}});
- fetchList().catch(e=>{$('#auth-warning').hidden=false;$('#auth-warning').textContent='Could not load journal: '+e.message});
+ fetchList().catch(e=>{
+  const alert=$('#auth-warning');
+  alert.hidden=false;
+  if(e.status===401){$('#create-post').disabled=true;return}
+  alert.prepend(document.createTextNode('Could not load journal: '+e.message+' '));
+ });
 })();
