@@ -56,7 +56,7 @@
   if(!title||!slug)throw Error('Article title and slug are required');
   if(publish&&!blocks.some(b=>['paragraph','heading','image','list','quote','gallery'].includes(b.type)&&(b.text?.trim()||b.url||b.items?.length)))throw Error('Add article content before publishing');
   $('#save-indicator').textContent='Saving…';
-  const d={blocks,cover_url:$('#blog-cover-url').value.trim(),cover_alt:$('#blog-cover-alt').value.trim(),seo_description:$('#blog-seo-description').value.trim()};
+  const d={...(current?.data||{}),blocks,cover_url:$('#blog-cover-url').value.trim(),cover_alt:$('#blog-cover-alt').value.trim(),seo_description:$('#blog-seo-description').value.trim()};
   const payload={id:current?.id||undefined,content_type:'blog',title,slug,excerpt:$('#blog-excerpt').value.trim(),published:publish,featured_home:$('#blog-featured').checked,sort_order:0,data:d};
   const result=await api('/api/admin-content',{method:current?'PUT':'POST',body:JSON.stringify(payload)});
   current=result.item;dirty=false;localStorage.removeItem('oyeola_blog_autosave');$('#save-indicator').textContent=publish?'Published':'Draft saved';note('Saved successfully.');$('#publish-post').textContent=publish?'Update published ↗':'Publish ↗';$('#delete-post').hidden=false;$('#blog-created').textContent='Created '+new Date(current.created_at).toLocaleString();items=(await api('/api/admin-content?type=blog')).items;return result;

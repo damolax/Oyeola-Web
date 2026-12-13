@@ -7,12 +7,18 @@
  const knownCovers=Object.freeze({'how-to-launch-your-first-website-online':'/assets/blog/how-to-launch-your-first-website-online.svg','new-website-not-showing-on-google':'/assets/blog/new-website-not-on-google.svg','website-launch-checklist-hidden-failures':'/assets/blog/website-launch-checklist.svg'});
  const coverFor=slug=>Object.hasOwn(knownCovers,slug)?knownCovers[slug]:'';
  // Only the bundled editorial images have a smaller card rendition.
+ function seriesLabel(data){
+ const value=data?.series_date;
+ if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return '';
+ const day=new Date(value+'T00:00:00Z');
+ if(isNaN(+day))return '';
+ return day.toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})+' issue';
+}
  const cardCover=(slug,cover)=>{
-  const fallback=coverFor(slug);
-  return fallback&&cover===fallback.replace(/\.svg$/, '-editorial.webp')
-   ? cover.replace(/\.webp$/, '-sm.webp') : cover;
+  if(/^\/assets\/blog\/[a-z0-9-]+-editorial\.webp$/.test(cover))return cover.replace(/\.webp$/, '-sm.webp');
+  return cover;
  };
- const card=p=>{const d=p.data||{},url='/blog/'+encodeURIComponent(p.slug),cover=d.cover_url&&(/^(?:https?:\/\/|\/(?:api\/portal-media|assets\/blog)\b)/i.test(d.cover_url))?d.cover_url:coverFor(p.slug),desc=(d.excerpt||p.excerpt||'').slice(0,150);return `<article class="blog-card"><a href="${url}" class="blog-card-image" data-cover-fallback="${esc(coverFor(p.slug))}" aria-label="Read ${esc(p.title)}">${cover?`<img src="${esc(cardCover(p.slug,cover))}" alt="${esc(d.cover_alt||p.title)}" loading="lazy" decoding="async">`:'<span class="blog-card-placeholder">Oyeola<br>Journal</span>'}</a><div class="blog-card-body"><p class="blog-card-meta"><time datetime="${esc(p.created_at||'')}">${esc(fmtDate(p.created_at))}</time><span aria-hidden="true">·</span><span>${timeToRead(d.blocks)} min read</span></p><h3><a href="${url}">${esc(p.title)}</a></h3>${desc?`<p class="blog-card-excerpt">${esc(desc)}</p>`:''}<a class="text-link" href="${url}">Read article ↗</a></div></article>`};
+ const card=p=>{const d=p.data||{},url='/blog/'+encodeURIComponent(p.slug),cover=d.cover_url&&(/^(?:https?:\/\/|\/(?:api\/portal-media|assets\/blog)\b)/i.test(d.cover_url))?d.cover_url:coverFor(p.slug),desc=(d.excerpt||p.excerpt||'').slice(0,150);return `<article class="blog-card"><a href="${url}" class="blog-card-image" data-cover-fallback="${esc(cardCover(p.slug,cover)!==cover?cover:coverFor(p.slug))}" aria-label="Read ${esc(p.title)}">${cover?`<img src="${esc(cardCover(p.slug,cover))}" alt="${esc(d.cover_alt||p.title)}" loading="lazy" decoding="async">`:'<span class="blog-card-placeholder">Oyeola<br>Journal</span>'}</a><div class="blog-card-body"><p class="blog-card-meta">${seriesLabel(d)?`<span>${esc(seriesLabel(d))}</span>`:`<time datetime="${esc(p.created_at||'')}">${esc(fmtDate(p.created_at))}</time>`}<span aria-hidden="true">·</span><span>${timeToRead(d.blocks)} min read</span></p><h3><a href="${url}">${esc(p.title)}</a></h3>${desc?`<p class="blog-card-excerpt">${esc(desc)}</p>`:''}<a class="text-link" href="${url}">Read article ↗</a></div></article>`};
  async function fetchPosts(){
   try{
    const r=await fetch('/api/content?type=blog',{cache:'no-store'});
@@ -32,8 +38,8 @@
   const home=$('[data-blog-home]'),list=$('[data-blog-list]');
   if(!home&&!list)return;
   const loaded=await fetchPosts();
-  const posts=loaded.posts.sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
-  if(home){if(!posts.length){home.hidden=true}else{home.hidden=false;const track=$('[data-blog-track]',home);track.innerHTML=posts.slice(0,9).map(card).join('');const move=(dir)=>track.scrollBy({left:dir*Math.max(track.clientWidth*.75,280),behavior:'smooth'});$('[data-blog-prev]',home)?.addEventListener('click',()=>move(-1));$('[data-blog-next]',home)?.addEventListener('click',()=>move(1));}}
+  const posts=loaded.posts.sort((a,b)=>new Date(b.data?.series_date||b.created_at)-new Date(a.data?.series_date||a.created_at));
+  if(home){if(!posts.length){home.hidden=true}else{home.hidden=false;const track=$('[data-blog-track]',home);track.innerHTML=posts.slice(0,10).map(card).join('');const move=(dir)=>track.scrollBy({left:dir*Math.max(track.clientWidth*.75,280),behavior:'smooth'});$('[data-blog-prev]',home)?.addEventListener('click',()=>move(-1));$('[data-blog-next]',home)?.addEventListener('click',()=>move(1));}}
   // Keep server-rendered article cards visible when the dynamic content API is unavailable.
   if(list && (!posts.length || loaded.error) && list.querySelector('.blog-card')){
    const search=$('#blog-search'), staticCards=[...list.querySelectorAll('.blog-card')];
