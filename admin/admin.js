@@ -1,7 +1,7 @@
 (() => {
   const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
   const TYPES={project:'Portfolio',review:'Reviews',service:'Services',tool:'Tools',skill:'Skills',credential:'Credentials',demo:'Demos',stat:'Homepage Stats',setting:'Settings',lead:'Leads'};
-  let config=null,session=null,currentType=null,items=[];
+  let session=null,currentType=null,items=[];
   const stateKey='oyeola_admin_session';
 
   const fields={
@@ -33,12 +33,6 @@
     return data;
   }
 
-  async function loadConfig(){
-    config=await api('/api/config');
-    const status=await api('/api/admin-auth?action=status');
-    config.setupRequired=!!status.setupRequired;
-    config.adminEmail=status.adminEmail||'';
-  }
   function saveSession(s){session=s;localStorage.setItem(stateKey,JSON.stringify(s));}
   function restoreSession(){try{session=JSON.parse(localStorage.getItem(stateKey)||'null')}catch{session=null}}
   function clearSession(){session=null;localStorage.removeItem(stateKey)}
@@ -54,17 +48,6 @@
       const user=await api('/api/admin-auth?action=verify');
       $('#admin-user').textContent=user.email||'Admin'; return true;
     }catch{return false}
-  }
-
-  async function setupAdmin(setup_key,email,password){
-    return api('/api/admin-auth?action=setup',{method:'POST',body:JSON.stringify({setup_key,email,password})});
-  }
-
-  function renderSetupForm(){
-    $('.login-card h1').textContent='Set up private access';
-    $('.login-card h1 + p').textContent='Use your one-time setup key and choose a password of at least 10 characters. This login is separate from the main CMS.';
-    const form=$('#login-form');
-    form.innerHTML=`<label>One-time setup key<input id="setup-key" type="password" required autocomplete="off"></label><label>Admin email<input id="login-email" type="email" required autocomplete="email" value="${escapeHtml(config.adminEmail)}"></label><label>Create password<input id="login-password" type="password" required minlength="10" autocomplete="new-password"></label><button type="submit">Create admin login</button><p role="status" id="login-status"></p>`;
   }
 
   function showApp(ok){
@@ -238,17 +221,57 @@
     await api('/api/admin-content?id='+encodeURIComponent(id),{method:'DELETE'}); $('#editor-modal').hidden=true; await refreshAll();
   }
 
-  $('#login-form').addEventListener('submit',async e=>{
-    e.preventDefault(); const status=$('#login-status'); status.textContent=config.setupRequired?'Creating admin login…':'Signing in…';
+  const form=$('#login-form'), status=$('#login-status');
+  let activation=new URLSearchParams(location.hash.slice(1)).get('activate');
+  if(activation){
+    history.replaceState(null,'',location.pathname);
+    $('.login-card h1').textContent='Save your password';
+    $('.login-card h1 + p').textContent='Use this generated password or enter your own. Save it in your password manager before signing in.';
+    const pw=$('#login-password');
+    $('#login-email').closest('label').hidden=true;
+    $('#login-email').disabled=true;
+    pw.autocomplete='new-password';pw.minLength=16;pw.maxLength=256;
+    const bytes=crypto.getRandomValues(new Uint8Array(18));
+    pw.value='Oy7!'+btoa(String.fromCharCode(...bytes)).replaceAll('/','_').replaceAll('+','-');
+    form.querySelector('button[type=submit]').textContent='Activate and sign in';
+    const toggle=$('#invite');
+    toggle.textContent='Show password';
+    toggle.onclick=()=>{
+      pw.type=pw.type==='password'?'text':'password';
+      toggle.textContent=pw.type==='password'?'Show password':'Hide password';
+    };
+    const back=document.createElement('a');back.href='/portal';back.textContent='Back to sign in';form.append(back);
+  }else{
+    $('#invite').onclick=async e=>{
+      const field=$('#login-email');
+      if(!field.reportValidity())return;
+      const button=e.currentTarget;button.disabled=true;
+      status.textContent='Requesting link…';
+      try{
+        await api('/api/admin-auth?action=invite',{method:'POST',body:JSON.stringify({email:field.value})});
+        status.textContent='If your account is awaiting activation, check your inbox and spam for the first sign-in email. Links last 24 hours. Already activated? Sign in with your password.';
+      }catch(err){status.textContent=err.message}
+      finally{button.disabled=false}
+    };
+  }
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();
+    const button=form.querySelector('button[type=submit]');
+    if(button.disabled)return;
+    button.disabled=true;
+    status.textContent='Signing in…';
+    let email=$('#login-email').value.trim();
+    const password=$('#login-password').value;
     try{
-      if(config.setupRequired){
-        await setupAdmin($('#setup-key').value,$('#login-email').value,$('#login-password').value);
-        config.setupRequired=false; status.textContent='Admin login created. Signing in…';
+      if(activation){
+        const result=await api('/api/admin-auth?action=activate',{method:'POST',body:JSON.stringify({token:activation,password})});
+        email=result.email;activation=null;$('#login-email').value=email;
       }
-      await login($('#login-email').value,$('#login-password').value);
+      await login(email,password);
       const ok=await verify(); if(!ok) throw new Error('Could not verify admin session');
-      await refreshAll(); showApp(true); $("#login-form").reset();
+      await refreshAll(); showApp(true); form.reset();$('#login-password').value='';
     }catch(err){clearSession();status.textContent=err.message}
+    finally{button.disabled=false}
   });
   $('#logout-btn').onclick=async()=>{try{await api('/api/admin-auth?action=logout',{method:'POST'})}catch{} clearSession();location.reload()};
   $$('#admin-nav button').forEach(b=>b.onclick=()=>b.dataset.section==='dashboard'?showDashboard():showType(b.dataset.section));
@@ -264,8 +287,9 @@
   $('#content-search').addEventListener('input',renderList); $('#content-status-filter').addEventListener('change',renderList);
 
   (async()=>{try{
-    await loadConfig(); restoreSession();
-    if(config.setupRequired) renderSetupForm();
+    if(activation)return;
+    restoreSession();
     const ok=await verify(); if(ok) await refreshAll(); showApp(ok);
   }catch(err){$('#login-status').textContent=err.message}})();
 })();
+
