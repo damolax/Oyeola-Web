@@ -342,3 +342,11 @@ html[data-theme=light] #journal-topics button[aria-pressed=true]{background:#126
 .journal-results{justify-content:space-between;margin-top:10px;min-height:32px;font-size:13px;color:var(--oy-muted)}
 #journal-reset{border:none;text-decoration:underline;text-underline-offset:4px;padding:4px 0;min-height:32px}
 @media(max-width:680px){#journal-topics{gap:6px}#journal-topics button{padding:9px 12px;font-size:12px;min-height:44px}.blog-search-wrap input{font-size:16px!important}}
+
+.journal-options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.journal-options label{display:grid;min-width:0;gap:5px;font-size:13px;font-weight:600;color:var(--oy-muted)}
+.journal-options select{width:100%;min-width:0;min-height:44px;border-radius:10px;border:1px solid var(--oy-line-strong);background:var(--oy-panel);color:var(--oy-text);font:inherit;font-size:15px;padding:0 10px;cursor:pointer;color-scheme:dark}
+html[data-theme=light] .journal-options select{color-scheme:light}
+.journal-options select:focus-visible{outline:2px solid var(--oy-green);outline-offset:2px}
+@media(max-width:620px){.journal-options{grid-template-columns:1.2fr 1fr;gap:10px}.journal-options label:last-child{grid-column:1/-1}.journal-options select{font-size:16px;padding:0 5px}}
+@media(max-width:370px){.journal-options{grid-template-columns:1fr}}
