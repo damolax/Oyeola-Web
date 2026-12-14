@@ -33,27 +33,69 @@
   if(fallback&&img.getAttribute('src')!==fallback){img.src=fallback;return;}
   img.remove();place.innerHTML='<span class="blog-card-placeholder">Oyeola<br>Journal</span>';
  },true);
+ function setupFilters(list){
+  const bar=$('#journal-filters'),search=$('#blog-search'),topics=$('#journal-topics');
+  if(!bar||!search)return posts=>{if(posts.length)list.innerHTML=posts.map(card).join('')};
+  const reset=$('#journal-reset'),count=$('#journal-count');
+  const groups=new Map([['Search','SEO & search'],['SEO Diagnostics','SEO & search'],
+   ['Website operations','Website care'],['Website Quality Assurance','Website care'],['Website Launch Guides','Launch guides']]);
+  const params=new URLSearchParams(location.search);
+  let selected=params.get('topic')||'',entries=[];
+  search.value=params.get('q')||'';
+  const empty=document.createElement('p');empty.className='blog-empty';
+  empty.textContent='No articles match these filters. Try another topic or keyword.';
+  function render(sync=true){
+   const q=search.value.trim().toLowerCase();
+   let n=0;
+   for(const {node,label,keywords} of entries){
+    node.hidden=!!((selected&&selected!==label)||(q&&!keywords.includes(q)));
+    if(!node.hidden)n++;
+   }
+   for(const button of topics.children)button.setAttribute('aria-pressed',String(button.value===selected));
+   count.textContent=n+' '+(n===1?'article':'articles');
+   reset.hidden=!selected&&!q;
+   empty.hidden=n>0;
+   if(sync){
+    const u=new URL(location.href);
+    for(const [key,value] of [['topic',selected],['q',search.value.trim()]])
+     value?u.searchParams.set(key,value):u.searchParams.delete(key);
+    history.replaceState(history.state,'',u);
+   }
+  }
+  topics.onclick=e=>{if(e.target.tagName==='BUTTON'){selected=e.target.value;render()}};
+  search.addEventListener('input',()=>render());
+  reset.onclick=()=>{selected='';search.value='';render();search.focus()};
+  return posts=>{
+   if(posts.length)list.innerHTML=posts.map(card).join('');
+   entries=[...list.querySelectorAll('.blog-card')].map((node,i)=>{
+    const d=posts[i]?.data||{},category=String(d.category||node.dataset.category||'Other').trim();
+    const label=groups.get(category)||category||'Other';
+    const keywords=[node.querySelector('h3')?.textContent,d.excerpt||node.querySelector('.blog-card-excerpt')?.textContent,category,label,Array.isArray(d.tags)?d.tags.join(' '):''].join(' ').toLowerCase();
+    return {node,label,keywords};
+   });
+   const labels=[...new Set(entries.map(x=>x.label))].sort((a,b)=>a.localeCompare(b));
+   if(posts.length&& !labels.includes(selected))selected='';
+   const focus=topics.contains(document.activeElement)?document.activeElement.value:null;
+   topics.replaceChildren(...['',...labels].map(label=>{
+    const b=document.createElement('button');b.type='button';b.value=label;b.textContent=label||'All topics';return b;
+   }));
+   list.append(empty);bar.hidden=false;render(false);
+   if(focus!==null)[...topics.children].find(b=>b.value===focus)?.focus({preventScroll:true});
+  };
+ }
  async function init(){
   document.querySelectorAll('.blog-local-time').forEach(el=>{if(el.dateTime)el.textContent=fmtDate(el.dateTime)});
   const home=$('[data-blog-home]'),list=$('[data-blog-list]');
   if(!home&&!list)return;
+  const populate=list?setupFilters(list):null;
+  const fallback=list?.querySelector('.blog-card');
+  if(fallback)populate([]);
   const loaded=await fetchPosts();
   const posts=loaded.posts.sort((a,b)=>new Date(b.data?.series_date||b.created_at)-new Date(a.data?.series_date||a.created_at));
   if(home){if(!posts.length){home.hidden=true}else{home.hidden=false;const track=$('[data-blog-track]',home);track.innerHTML=posts.slice(0,10).map(card).join('');const move=(dir)=>track.scrollBy({left:dir*Math.max(track.clientWidth*.75,280),behavior:'smooth'});$('[data-blog-prev]',home)?.addEventListener('click',()=>move(-1));$('[data-blog-next]',home)?.addEventListener('click',()=>move(1));}}
-  // Keep server-rendered article cards visible when the dynamic content API is unavailable.
-  if(list && (!posts.length || loaded.error) && list.querySelector('.blog-card')){
-   const search=$('#blog-search'), staticCards=[...list.querySelectorAll('.blog-card')];
-   const renderStatic=()=>{
-    const q=(search?.value||'').trim().toLowerCase();
-    let visible=0;
-    staticCards.forEach(node=>{const show=!q||node.textContent.toLowerCase().includes(q);node.style.display=show?'':'none';if(show)visible++});
-    let empty=list.querySelector('.blog-empty');
-    if(visible){empty?.remove()}else if(!empty){empty=document.createElement('p');empty.className='blog-empty';empty.textContent='No articles match your search.';list.appendChild(empty)}
-   };
-   search?.addEventListener('input',renderStatic);renderStatic();return;
-  }
-  if(list&&loaded.error){list.innerHTML='<div class="blog-load-error" role="alert"><h3>Articles are temporarily unavailable</h3><p>'+esc(loaded.error)+'</p><button type="button" id="blog-retry">Try again</button></div>';$('#blog-retry')?.addEventListener('click',init);return}
-  if(list){const search=$('#blog-search');const render=()=>{const q=(search?.value||'').trim().toLowerCase();const shown=posts.filter(p=>!q||(p.title+' '+(p.data?.excerpt||'')).toLowerCase().includes(q));list.innerHTML=shown.length?shown.map(card).join(''):'<p class="blog-empty">No articles match your search.</p>'};search?.addEventListener('input',render);render();}
+  if(!list||(!posts.length&&fallback))return;
+  if(loaded.error){list.innerHTML='<div class="blog-load-error" role="alert"><h3>Articles are temporarily unavailable</h3><button type="button" id="blog-retry">Try again</button></div>';$('#blog-retry')?.addEventListener('click',()=>location.reload());return}
+  populate(posts);
  }
  init();
 })();
