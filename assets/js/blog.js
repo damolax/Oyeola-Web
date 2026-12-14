@@ -37,49 +37,76 @@
   const bar=$('#journal-filters'),search=$('#blog-search'),topics=$('#journal-topics');
   if(!bar||!search)return posts=>{if(posts.length)list.innerHTML=posts.map(card).join('')};
   const reset=$('#journal-reset'),count=$('#journal-count');
+  const month=$('#journal-month'),length=$('#journal-length'),sort=$('#journal-sort');
+  const controls={month,length,sort};
+  const newest=(a,b)=>b.date-a.date;
+  const orders=new Map([['oldest',(a,b)=>a.date-b.date],
+   ['shortest',(a,b)=>a.minutes-b.minutes],['longest',(a,b)=>b.minutes-a.minutes],
+   ['az',(a,b)=>a.title.localeCompare(b.title)],['za',(a,b)=>b.title.localeCompare(a.title)]]);
   const groups=new Map([['Search','SEO & search'],['SEO Diagnostics','SEO & search'],
    ['Website operations','Website care'],['Website Quality Assurance','Website care'],['Website Launch Guides','Launch guides']]);
   const params=new URLSearchParams(location.search);
+  let desiredMonth=params.get('month')||'',lastSort=null;
+  for(const [key,control] of Object.entries(controls))if([...control.options].some(o=>o.value===params.get(key)))control.value=params.get(key);
   let selected=params.get('topic')||'',entries=[];
   search.value=params.get('q')||'';
   const empty=document.createElement('p');empty.className='blog-empty';
-  empty.textContent='No articles match these filters. Try another topic or keyword.';
+  empty.textContent='No articles match these filters. Try changing or clearing the filters.';
   function render(sync=true){
    const q=search.value.trim().toLowerCase();
+   if(lastSort!==sort.value){
+    lastSort=sort.value;
+    const compare=orders.get(lastSort)||newest;
+    const ordered=entries.slice().sort((a,b)=>compare(a,b)||newest(a,b));
+    list.append(...ordered.map(x=>x.node),empty);
+   }
    let n=0;
-   for(const {node,label,keywords} of entries){
-    node.hidden=!!((selected&&selected!==label)||(q&&!keywords.includes(q)));
+   for(const {node,label,keywords,period,range} of entries){
+    node.hidden=!!((month.value&&month.value!==period)||(length.value&&length.value!==range)||(selected&&selected!==label)||(q&&!keywords.includes(q)));
     if(!node.hidden)n++;
    }
    for(const button of topics.children)button.setAttribute('aria-pressed',String(button.value===selected));
    count.textContent=n+' '+(n===1?'article':'articles');
-   reset.hidden=!selected&&!q;
+   reset.hidden=!selected&&!q&&!month.value&&!length.value&&!sort.value;
    empty.hidden=n>0;
    if(sync){
     const u=new URL(location.href);
-    for(const [key,value] of [['topic',selected],['q',search.value.trim()]])
+    for(const [key,value] of [['topic',selected],['q',search.value.trim()],...Object.entries(controls).map(([key,el])=>[key,el.value])])
      value?u.searchParams.set(key,value):u.searchParams.delete(key);
     history.replaceState(history.state,'',u);
    }
   }
   topics.onclick=e=>{if(e.target.tagName==='BUTTON'){selected=e.target.value;render()}};
   search.addEventListener('input',()=>render());
-  reset.onclick=()=>{selected='';search.value='';render();search.focus()};
+  for(const control of Object.values(controls))control.onchange=()=>{desiredMonth=month.value;render()};
+  reset.onclick=()=>{desiredMonth='';for(const control of Object.values(controls))control.value='';selected='';search.value='';render();search.focus()};
   return posts=>{
    if(posts.length)list.innerHTML=posts.map(card).join('');
    entries=[...list.querySelectorAll('.blog-card')].map((node,i)=>{
     const d=posts[i]?.data||{},category=String(d.category||node.dataset.category||'Other').trim();
     const label=groups.get(category)||category||'Other';
     const keywords=[node.querySelector('h3')?.textContent,d.excerpt||node.querySelector('.blog-card-excerpt')?.textContent,category,label,Array.isArray(d.tags)?d.tags.join(' '):''].join(' ').toLowerCase();
-    return {node,label,keywords};
+    const issue=seriesLabel(d)?d.series_date:node.dataset.date;
+    const date=Date.parse(issue||node.querySelector('time')?.dateTime)||0;
+    const local=new Date(date);
+    const period=issue?issue.slice(0,7):date?local.getFullYear()+'-'+String(local.getMonth()+1).padStart(2,'0'):'';
+    const minutes=parseInt(node.querySelector('.blog-card-meta span:last-child')?.textContent,10)||1;
+    const range=minutes<=5?'short':minutes<=8?'medium':'long';
+    return {node,label,keywords,period,minutes,range,date,title:node.querySelector('h3').textContent.trim()};
+
    });
+   lastSort=null;
+   const periods=[...new Set(entries.map(x=>x.period).filter(Boolean))].sort().reverse();
+   month.replaceChildren(new Option('All dates',''),...periods.map(value=>new Option(
+    new Date(value+'-01T00:00:00Z').toLocaleDateString('en-GB',{month:'long',year:'numeric',timeZone:'UTC'}),value)));
+   month.value=periods.includes(desiredMonth)?desiredMonth:'';
    const labels=[...new Set(entries.map(x=>x.label))].sort((a,b)=>a.localeCompare(b));
    if(posts.length&& !labels.includes(selected))selected='';
    const focus=topics.contains(document.activeElement)?document.activeElement.value:null;
    topics.replaceChildren(...['',...labels].map(label=>{
     const b=document.createElement('button');b.type='button';b.value=label;b.textContent=label||'All topics';return b;
    }));
-   list.append(empty);bar.hidden=false;render(false);
+   bar.hidden=false;render(false);
    if(focus!==null)[...topics.children].find(b=>b.value===focus)?.focus({preventScroll:true});
   };
  }
