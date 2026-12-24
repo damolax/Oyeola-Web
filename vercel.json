@@ -7,6 +7,16 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/case-studies/three-nails-one-cross.html",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/case-studies/three-nails-one-cross",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
       "source": "/additional-portfolios/automation.html",
       "destination": "/additional-services",
       "permanent": false

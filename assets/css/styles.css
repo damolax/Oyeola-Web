@@ -1110,6 +1110,7 @@ html[data-theme="light"] .portfolio-filter:hover{background:var(--oy-green)!impo
 html[data-theme="light"] .service-icon,
 html[data-theme="light"] .demo-icon{background:#e8f8e9!important;border-color:#c7ebca!important;color:#123b18!important}
 html[data-theme="light"] .compare>div{background:#fff!important;color:#0a140c!important}
+html[data-theme="light"] .compare h3{color:#0a140c!important}
 html[data-theme="light"] .compare li,
 html[data-theme="light"] .copy p,
 html[data-theme="light"] .project-copy p{color:#607064!important}

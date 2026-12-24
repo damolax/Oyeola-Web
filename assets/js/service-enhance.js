@@ -29,8 +29,8 @@
 
   const configs = {
     'wix-website-design': {name:'Wix Website Design', count:'150+', countLabel:'website design projects completed', process:generic.website, tools:['wix','figma','googleanalytics','googlesearchconsole'], demo:'../demo-beauty.html', projects:[
-      ['One Love Beauty','../assets/portfolio/thumbs/one-love-beauty.jpg','../case-studies/one-love-beauty.html','Beauty · Booking'],
-      ['3 Nails 1 Cross','../assets/portfolio/thumbs/three-nails-one-cross.jpg','../case-studies/three-nails-one-cross.html','Ecommerce · Wix'],
+      ['Arbequina Apartment','../assets/portfolio/live-captures/arbequina-apartment/home.webp','../case-studies/arbequina-apartment.html','Hospitality · Direct booking'],
+      ['Somatra Healing','../assets/portfolio/thumbs/somatra-healing.jpg','../case-studies/somatra-healing.html','Wellness · Booking'],
       ['ZenTravels','../assets/portfolio/thumbs/zentravels.jpg','../case-studies/zentravels.html','Travel']
     ]},
     'wix-studio-websites': {name:'Wix Studio', count:'150+', countLabel:'website design projects completed', process:generic.website, tools:['wixstudio','figma','googleanalytics','googlesearchconsole'], demo:'../demo-professional-services.html', projects:[
@@ -39,7 +39,7 @@
     ]},
     'wordpress-website-design': {name:'WordPress', count:'150+', countLabel:'website design projects completed', process:generic.website, tools:['wordpress','figma','woocommerce','googleanalytics','googlesearchconsole'], demo:'../demo-professional-services.html', projects:[
       ['Guestwork Property Management','../assets/portfolio/thumbs/guestwork-property-management.jpg','../case-studies/guestwork-property-management.html','Property'],
-      ['Somatra Healing','../assets/portfolio/thumbs/somatra-healing.jpg','../case-studies/somatra-healing.html','Wellness'],
+      ['One Love Beauty','../assets/portfolio/thumbs/one-love-beauty.jpg','../case-studies/one-love-beauty.html','Beauty · Booking'],
       ['DaVinci Resolve Craftsman','../assets/portfolio/thumbs/davinci-resolve-craftsman.jpg','../case-studies/davinci-resolve-craftsman.html','Creator']
     ]},
     'godaddy-website-design': {name:'GoDaddy Website Design', count:'150+', countLabel:'website design projects completed', process:generic.website, tools:['godaddy','figma','googleanalytics','googlesearchconsole'], demo:'../demo-home-services.html', projects:[
@@ -65,7 +65,7 @@
       ['Build','Connect the store, cart, checkout and any useful recommendation or bundle logic.'],
       ['Optimize','Test mobile shopping, product discovery, tracking and the purchase journey.']
     ], tools:['shopify','woocommerce','wix','figma','googleanalytics'], demo:'../demo-ecommerce.html', projects:[
-      ['3 Nails 1 Cross','../assets/portfolio/thumbs/three-nails-one-cross.jpg','../case-studies/three-nails-one-cross.html','Ecommerce'],
+      ['K Pet Supplies & More','../assets/portfolio/live-captures/k-pet-supplies-and-more/home.webp','../case-studies/k-pet-supplies-and-more.html','Ecommerce · Shopify'],
       ['VapourVend','../assets/portfolio/thumbs/vapourvend.jpg','../case-studies/vapourvend.html','Ecommerce']
     ]},
     'analytics-tracking': {name:'Analytics & Tracking', count:'10+', countLabel:'analytics and reporting tools used', process:generic.analytics, tools:['googleanalytics','googletagmanager','googlesearchconsole','looker','microsoftclarity'], demo:'../demo-saas.html', projects:[

@@ -13,19 +13,6 @@
     "case_study_url": "/case-studies/ah-dental-services"
   },
   {
-    "slug": "local-legends-training",
-    "title": "Local Legends Training",
-    "platform": "WordPress",
-    "category": "Youth Sports Website",
-    "service": "wordpress-website-design",
-    "service_label": "WordPress Website Design",
-    "image": "https://images.pexels.com/photos/1752757/pexels-photo-1752757.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    "website": "",
-    "needed": "Help young athletes and their families understand the philosophy, training options and commitment expected before applying.",
-    "matters": "A focused WordPress website that leads with consistency, structure and implementation, introduces the founder, then presents training routes and a clear application CTA.",
-    "case_study_url": "/case-studies/local-legends-training"
-  },
-  {
     "slug": "k-pet-supplies-and-more",
     "title": "K Pet Supplies & More",
     "platform": "Shopify",
@@ -54,7 +41,7 @@
   {
     "slug": "one-love-beauty",
     "title": "One Love Beauty",
-    "platform": "Wix",
+    "platform": "WordPress",
     "category": "Booking Website",
     "service": "booking-website",
     "service_label": "Booking Website Setup",
@@ -184,18 +171,6 @@
     "matters": "The site makes the offer feel bigger, clearer, and easier for venues to enquire about."
   },
   {
-    "slug": "three-nails-one-cross",
-    "title": "3 Nails 1 Cross",
-    "platform": "Wix",
-    "category": "Ecommerce Website",
-    "service": "ecommerce-website",
-    "service_label": "Ecommerce Website Setup",
-    "image": "/mnt/data/3 Nails 1 Cross(1).png",
-    "website": "https://www.3nails1cross.com/",
-    "needed": "An ecommerce website for faith-focused products with categories, product sections, story, testimonials, and contact.",
-    "matters": "The store is easier to browse and gives shoppers more reasons to trust and buy."
-  },
-  {
     "slug": "shop-ship-express-analytics",
     "title": "Shop & Ship Express Analytics",
     "platform": "Wix Analytics",
@@ -206,5 +181,18 @@
     "website": "https://www.shopandshipexpress.com/",
     "needed": "A clearer view of how the website is performing after launch, including visitors, clicks, pages, and traffic sources.",
     "matters": "The business can stop guessing and use website activity to decide what should be improved first."
+  },
+  {
+    "slug": "local-legends-training",
+    "title": "Local Legends Training",
+    "platform": "WordPress",
+    "category": "Youth Sports Website",
+    "service": "wordpress-website-design",
+    "service_label": "WordPress Website Design",
+    "image": "https://images.pexels.com/photos/1752757/pexels-photo-1752757.jpeg?auto=compress&cs=tinysrgb&w=1200",
+    "website": "",
+    "needed": "Help young athletes and their families understand the philosophy, training options and commitment expected before applying.",
+    "matters": "A focused WordPress website that leads with consistency, structure and implementation, introduces the founder, then presents training routes and a clear application CTA.",
+    "case_study_url": "/case-studies/local-legends-training"
   }
 ]
