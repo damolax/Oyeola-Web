@@ -91,11 +91,10 @@ These are **full multi-page websites**, not isolated feature demos. Every new br
 3. Tillman Tough — https://tillman-tough.vercel.app/ ; https://github.com/damolax/krella-tillman . Commercial e-commerce review build with catalogue, product search and trade ordering.
 
 ## Confirmed platform labels for Oyeola Online project cards
-- One Love Beauty: Wix.
+- One Love Beauty: WordPress (moved from Wix).
 - Guestwork Property Management: WordPress.
 - Bare Canvas Media: Wix Studio.
 - ZenTravels: Wix (updated from an incorrect GoDaddy value).
-- 3 Nails 1 Cross: Wix.
 
 ## Next build
 Continue **one full website at a time**. Arc & Acre, Stillform, Kindred Pet and Modu Atelier are built. **Common Ground specialty coffee is the fifth planned build.** Research relevant real competitors again before building. Do not invent live timetable, payments or class prices.
