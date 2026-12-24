@@ -136,6 +136,7 @@ html[data-theme="light"] .pp-filter[aria-pressed="true"]{color:#fff}
 .oy-view-card figcaption strong{font-size:14px}
 .oy-view-card figcaption span{font-size:12px;color:var(--oy-muted)}
 .oy-visit-project{margin-top:26px}
+.oy-handover-note{margin:12px 0 0;max-width:62ch;font-size:14px;line-height:1.6;color:var(--muted)}
 .oy-mini-mockup{aspect-ratio:1.52;border-radius:12px}
 @media(max-width:680px){.oy-case-device-hero{border-radius:12px}.oy-industry-device-section .oy-device-mockup{aspect-ratio:1.52}.oy-industry-device-section .oy-device-desktop{left:6%;width:78%}.oy-industry-device-section .oy-device-phone{right:5%;width:23%}.oy-industry-device-section .oy-device-base{left:4%;width:82%}.oy-view-phone img{max-height:280px}.oy-selected-views{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:reduce){.oy-mockup-link *{transition:none!important}}
