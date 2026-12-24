@@ -24,6 +24,12 @@
       context.textContent = 'Project inspiration: ' + project.slice(0,120) + '.';
       context.hidden = false;
     }
+    if (context && project && pageParams.get('source') === 'booking-package') {
+      context.textContent = 'Interested in: ' + project.slice(0,120) + '.';
+      context.hidden = false;
+      const select = form.querySelector('[name="service_type"]');
+      if (select && !select.value && [...select.options].some(option => option.value === 'Leads, bookings or conversion')) select.value = 'Leads, bookings or conversion';
+    }
     const demo = pageParams.get('demo');
     if (demo) {
       const note = document.createElement('div');

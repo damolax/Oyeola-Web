@@ -53,11 +53,7 @@
       ['Design flow','Reduce unnecessary steps between understanding the service and choosing a time.'],
       ['Integrate','Connect the appropriate booking, form, payment or calendar system.'],
       ['Test','Check confirmation, mobile behavior, edge cases and the full booking journey.']
-    ], tools:['wix','wordpress','calendly','googlecalendar','figma'], demo:'../demo-beauty.html', projects:[
-      ['One Love Beauty','../assets/portfolio/thumbs/one-love-beauty.jpg','../case-studies/one-love-beauty.html','Beauty · Booking'],
-      ['Dr. Akira','../assets/portfolio/thumbs/dr-akira.jpg','../case-studies/dr-akira.html','Therapy · Booking'],
-      ['Concierge Wellness','../assets/portfolio/thumbs/concierge-wellness.jpg','../case-studies/concierge-wellness.html','Wellness']
-    ]},
+    ], tools:['wix','wordpress','calendly','googlecalendar','figma'], demo:'../demo-beauty.html', projects:[]},
     'ecommerce-website': {name:'Ecommerce Websites', count:'150+', countLabel:'website design projects completed', process:[
       ['Understand','Clarify products, buyers, purchase objections and what makes choosing difficult.'],
       ['Catalog','Organize collections, variants and product information so shoppers can browse logically.'],
