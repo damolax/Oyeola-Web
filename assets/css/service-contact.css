@@ -480,3 +480,9 @@ html[data-theme="light"] .how-work-section .eyebrow{color:#176b36!important}
   .service-proof-strip .service-proof-inner strong{font-size:41px!important;margin:0!important}
   .service-proof-strip .service-proof-label{margin:0!important;line-height:1.5!important}
 }
+
+/* Common questions on service pages */
+.service-faq{max-width:820px}
+.service-faq>div{padding:20px 0;border-bottom:1px solid var(--oy-line-strong,#2c382f)}
+.service-faq h3{margin:0 0 8px;font-size:18px;color:var(--oy-text)}
+.service-faq p{margin:0;line-height:1.65;color:var(--oy-muted)}

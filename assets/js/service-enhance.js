@@ -95,10 +95,13 @@
   if (!document.querySelector('[data-service-layout-css]')) {
     const style = document.createElement('link');
     style.rel = 'stylesheet';
-    style.href = '../assets/css/service-contact.css?v=20261121b';
+    style.href = '../assets/css/service-contact.css?v=20261225';
     style.dataset.serviceLayoutCss = 'true';
     document.head.appendChild(style);
   }
+
+  // These sections are now written into each page, so readers without JavaScript see them too.
+  if (document.querySelector('.service-proof-strip')) return;
 
   const wrap = document.createElement('div');
 
