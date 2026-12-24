@@ -55,8 +55,11 @@
 
   async function hydrateTestimonials(){
     const host=$('[data-cms-testimonials]'); if(!host)return;
-    const items=await get('review'); if(!items.length)return;
-    host.innerHTML=items.map(i=>{const d=i.data||{},stars='★'.repeat(Math.max(1,Math.min(5,Number(d.rating)||5)));return `<article class="review-card"><div class="testimonial-stars">${stars}</div><span class="proof-tag">${d.service||'Client project'}</span><blockquote>“${d.full_review||i.excerpt||''}”</blockquote><div class="review-meta"><strong>${d.source||'Client feedback'}</strong><span>${d.project_slug||d.reviewer_label||''}</span></div></article>`}).join('');
+    const strip=t=>String(t||'').trim().replace(/^[“"]+|[”"]+$/g,'');
+    const text=i=>{const d=i.data||{};return strip(d.full_review)||[strip(d.quote),strip(d.body)].filter(Boolean).join(' ')||strip(i.excerpt)};
+    // Keep the built-in reviews if any saved review has no text to show.
+    const items=await get('review'); if(!items.length||items.some(i=>!text(i)))return;
+    host.innerHTML=items.map(i=>{const d=i.data||{},stars='★'.repeat(Math.max(1,Math.min(5,Number(d.rating)||5)));return `<article class="review-card"><div class="testimonial-stars">${stars}</div><span class="proof-tag">${d.service||d.client_label||'Client project'}</span><blockquote>“${text(i)}”</blockquote><div class="review-meta"><strong>${d.source==='Fiverr'?'Verified Fiverr review':d.source||'Client feedback'}</strong><span>${d.project_slug||d.reviewer_label||''}</span></div></article>`}).join('');
   }
   hydrateStats(); hydrateProjects(); hydratePlannerProjects(); hydrateTestimonials();
 })();
