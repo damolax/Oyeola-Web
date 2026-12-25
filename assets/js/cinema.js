@@ -57,6 +57,14 @@
     dialog.addEventListener('close', () => { player.pause(); player.removeAttribute('src'); player.load(); refresh(); opener?.focus(); });
   }
 
+  // Line the sliders up with the page column.
+  const column = document.querySelector('.home-top');
+  if (column) {
+    const align = () => document.documentElement.style.setProperty('--slide-edge', column.getBoundingClientRect().left + parseFloat(getComputedStyle(column).paddingLeft) + 'px');
+    align();
+    addEventListener('resize', align);
+  }
+
   // Arrow buttons for the sideways sliders.
   document.querySelectorAll('[data-slide]').forEach(button => {
     const track = document.getElementById(button.dataset.for), direction = Number(button.dataset.slide);
