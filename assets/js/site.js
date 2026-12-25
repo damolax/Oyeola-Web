@@ -141,7 +141,7 @@
             <a class="${active==='contact'?'active':''}" href="${root}contact.html"><span>06</span>Contact</a>
           </nav>
           <div class="studio-menu-meta">
-            <div><small>Services</small><a href="${root}websites.html">Website design</a><a href="${root}services/ecommerce-website.html">Ecommerce websites</a><a href="${root}additional-services.html">Additional services</a></div>
+            <div><small>Services</small><a href="${root}websites.html">Website design</a><a href="${root}services/ecommerce-website.html">Ecommerce websites</a><a href="${root}services/ai-automation.html">AI automation</a><a href="${root}services/product-films.html">Product films</a><a href="${root}additional-services.html">Additional services</a></div>
             <div><small>Connect</small><a href="mailto:hello@oyeolaonline.com">Email</a><a href="https://www.instagram.com/oyeola3168/" target="_blank" rel="me noopener noreferrer">Instagram ↗</a><a href="https://www.linkedin.com/in/olalekan-oyekunle/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="${root}privacy.html">Privacy policy</a></div>
             <div class="studio-menu-cta"><small>Have a project?</small><a href="${root}contact.html">Let's build it <span aria-hidden="true">↗</span></a></div>
           </div>
