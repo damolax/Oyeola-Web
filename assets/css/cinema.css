@@ -215,7 +215,7 @@ html body main .cine-scene .container h1{color:var(--cine-text)!important}
 .slide-nav button{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--cine-line);background:none;color:var(--cine-text);font-size:21px;line-height:1;cursor:pointer;transition:background .2s,color .2s,opacity .2s}
 .slide-nav button:hover:not(:disabled){background:var(--cine-btn);color:var(--cine-btn-text)}
 .slide-nav button:disabled{opacity:.35;cursor:default}
-.auto-slides{--edge:max(20px,calc((100vw - 1220px)/2));list-style:none;margin:0 0 34px;padding:0 var(--edge);display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--edge);scrollbar-width:none}
+.auto-slides{--edge:var(--slide-edge,max(20px,calc((100vw - 1200px)/2)));list-style:none;margin:0 0 34px;padding:0 var(--edge);display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--edge);scrollbar-width:none}
 .auto-slides::-webkit-scrollbar,.home-films .film-strip::-webkit-scrollbar{display:none}
 .home-films .film-strip{scrollbar-width:none;padding-top:0}
 .auto-slide{flex:0 0 min(84vw,1000px);scroll-snap-align:start;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);border-radius:18px;overflow:hidden;background:#07150c;color:#f4f8f3;border:1px solid rgba(190,235,196,.14)}
@@ -283,3 +283,11 @@ html body main .cine-scene .auto-slide p{margin:0;color:#c5d2c7!important;font-s
 @media (min-width:761px){.auto-slide-screen video{aspect-ratio:auto;height:min(460px,56svh);min-height:340px}}
 .home-reviews .testimonial-card blockquote{display:block!important;-webkit-line-clamp:none!important;max-height:none!important;height:auto!important;overflow:visible!important}
 .home-reviews .testimonial-card{height:auto!important;max-height:none!important}
+
+.home-films .film-strip{padding-inline:var(--slide-edge,max(20px,calc((100vw - 1200px)/2)));scroll-padding-left:var(--slide-edge,20px)}
+.home-films .film{scroll-snap-align:start}
+/* Short laptop windows: start the promise near the top so the button is in view */
+@media (min-width:761px) and (max-height:800px){
+  .cine-hero .container{align-items:start}
+  .cine-hero-copy{padding-top:clamp(34px,11svh,100px)}
+}
