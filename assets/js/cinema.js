@@ -1,7 +1,7 @@
 /* Plays film loops only while they are on screen, opens full films, and runs the automation flows. */
 (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
-  const loops = [...document.querySelectorAll('.film video')];
+  const loops = [...document.querySelectorAll('.film video, .auto-slide video')];
   const toggle = document.querySelector('[data-film-toggle]');
   let paused = Boolean(calm);
   const visible = new Set();
@@ -11,7 +11,7 @@
   };
   const refresh = () => {
     loops.forEach(video => (!paused && visible.has(video)) ? start(video) : video.pause());
-    if (toggle) toggle.textContent = paused ? 'Play film loops' : 'Pause film loops';
+    if (toggle) toggle.textContent = paused ? 'Play moving previews' : 'Pause moving previews';
   };
   const watch = new IntersectionObserver(entries => {
     entries.forEach(({ target, isIntersecting }) => {
@@ -31,7 +31,7 @@
   toggle?.addEventListener('click', () => { paused = !paused; refresh(); });
   refresh();
 
-  const films = [...document.querySelectorAll('.film')];
+  const films = [...document.querySelectorAll('.film, [data-play]')];
   if (films.length) {
     const dialog = document.createElement('dialog');
     dialog.className = 'cine-dialog';
@@ -41,10 +41,13 @@
     let opener;
     films.forEach(film => film.addEventListener('click', () => {
       opener = film;
-      dialog.setAttribute('aria-label', film.dataset.title + ' film');
+      dialog.setAttribute('aria-label', film.dataset.title + ' video');
       dialog.querySelector('p').textContent = film.dataset.title + '. ' + film.dataset.line;
-      player.poster = film.querySelector('video').poster;
-      player.src = '/assets/video/' + film.dataset.film + '.mp4';
+      const wide = 'wide' in film.dataset;
+      player.classList.toggle('is-wide', wide);
+      if (wide) player.removeAttribute('poster');
+      else player.poster = film.querySelector('video').poster;
+      player.src = film.dataset.play || '/assets/video/' + film.dataset.film + '.mp4';
       dialog.showModal();
       player.play().catch(() => {});
       loops.forEach(video => video.pause());
@@ -53,6 +56,22 @@
     dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
     dialog.addEventListener('close', () => { player.pause(); player.removeAttribute('src'); player.load(); refresh(); opener?.focus(); });
   }
+
+  // Arrow buttons for the sideways sliders.
+  document.querySelectorAll('[data-slide]').forEach(button => {
+    const track = document.getElementById(button.dataset.for), direction = Number(button.dataset.slide);
+    if (!track) return;
+    const update = () => {
+      button.disabled = direction < 0 ? track.scrollLeft < 8 : track.scrollLeft + track.clientWidth > track.scrollWidth - 8;
+    };
+    button.addEventListener('click', () => {
+      const step = track.children[1].offsetLeft - track.children[0].offsetLeft;
+      track.scrollBy({ left: direction * step, behavior: calm ? 'auto' : 'smooth' });
+    });
+    track.addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    update();
+  });
 
   // Project pages pan slowly inside their frame as they cross the screen.
   const screens = [...document.querySelectorAll('.big-work-screen img')];
