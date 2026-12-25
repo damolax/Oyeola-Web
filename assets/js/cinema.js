@@ -25,6 +25,9 @@
     [...flow.children].forEach((step, index) => step.style.setProperty('--n', index));
     watch.observe(flow);
   });
+  // Only one automation video plays at a time.
+  const demos = [...document.querySelectorAll('.auto-media video')];
+  demos.forEach(video => video.addEventListener('play', () => demos.forEach(other => { if (other !== video) other.pause(); })));
   toggle?.addEventListener('click', () => { paused = !paused; refresh(); });
   refresh();
 
