@@ -164,3 +164,11 @@ html body main .cine-hero .container p.cine-assure{color:var(--cine-soft)!import
 .auto-map a{display:block}.auto-map img{display:block;width:100%;height:auto;border-radius:12px}
 @media (max-width:980px){.auto-row:has(.auto-media),.auto-detail{grid-template-columns:minmax(0,1fr)}}
 html body main .cine-scene .container h1{color:var(--cine-text)!important}
+
+/* Keep the promise, button and price inside the first view on short laptop screens */
+@media (min-width:761px){
+  .cine-hero h1{font-size:clamp(38px,min(5.3vw,10.4svh),84px);margin-bottom:clamp(16px,3svh,26px)}
+  .cine-hero-copy{padding:clamp(24px,5svh,72px) 0 clamp(28px,6svh,88px)}
+  .cine-hero .cine-lead{font-size:clamp(16px,min(1.5vw,2.9svh),21px)}
+  .cine-hero .cine-actions{margin-top:clamp(18px,3.4svh,30px)}
+}
