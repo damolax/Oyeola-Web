@@ -51,6 +51,23 @@
     dialog.addEventListener('close', () => { player.pause(); player.removeAttribute('src'); player.load(); refresh(); opener?.focus(); });
   }
 
+  // Project pages pan slowly inside their frame as they cross the screen.
+  const screens = [...document.querySelectorAll('.big-work-screen img')];
+  if (screens.length && !calm) {
+    let waiting = false;
+    const pan = () => {
+      waiting = false;
+      screens.forEach(image => {
+        const frame = image.parentElement, box = frame.getBoundingClientRect();
+        if (box.bottom < 0 || box.top > innerHeight || !image.offsetHeight) return;
+        const progress = Math.min(1, Math.max(0, (innerHeight * .55 - box.top) / (innerHeight * .9)));
+        const travel = Math.min(image.offsetHeight - box.height, box.height * 1.3) / image.offsetHeight * 100;
+        image.style.setProperty('--pan', Math.max(0, travel * progress));
+      });
+    };
+    addEventListener('scroll', () => { if (!waiting) { waiting = true; requestAnimationFrame(pan); } }, { passive: true });
+  }
+
   const hero = document.querySelector('.cine-hero');
   if (hero && !calm) {
     let queued = false;
