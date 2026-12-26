@@ -7,6 +7,26 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/industry-portfolios/nkari-real-estate",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/nkari-real-estate.html",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/forma-health",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/forma-health.html",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
       "source": "/industry-portfolios/4ocean",
       "destination": "/work",
       "permanent": false
