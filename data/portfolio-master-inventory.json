@@ -518,38 +518,10 @@
       "note": "Use existing verified-file walkthrough if visual QA passes; retain original captures."
     },
     {
-      "slug": "birth-control-care-center",
-      "name": "Birth Control Care Center",
-      "type": "Website",
-      "origin": "reference",
-      "meta": "Healthcare",
-      "page": "industry-portfolios/birth-control-care-center.html",
-      "pageExists": true,
-      "publication": "production",
-      "sourceUrl": "https://birthcontrolcarecenter.com/",
-      "mediaMode": "desktop-mobile",
-      "coverAssets": [
-        {
-          "path": "assets/industry-captures/birth-control-care-center/home.webp",
-          "exists": true,
-          "bytes": 45060
-        },
-        {
-          "path": "assets/industry-captures/birth-control-care-center/mobile.webp",
-          "exists": true,
-          "bytes": 27266
-        }
-      ],
-      "walkthrough": null,
-      "knownCaptureIssue": null,
-      "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
-    },
-    {
       "slug": "xigera-safari-lodge",
       "name": "Xigera Safari Lodge",
       "type": "Website",
-      "origin": "reference",
+      "origin": "unconfirmed",
       "meta": "Hotel & Resort",
       "page": "industry-portfolios/xigera-safari-lodge.html",
       "pageExists": true,
@@ -571,13 +543,14 @@
       "walkthrough": null,
       "knownCaptureIssue": null,
       "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio.",
+      "ownership": "Off the portfolio until the owner confirms"
     },
     {
       "slug": "miraval-resorts",
       "name": "Miraval Resorts & Spas",
       "type": "Website",
-      "origin": "reference",
+      "origin": "unconfirmed",
       "meta": "Hotel & Resort",
       "page": "industry-portfolios/miraval-resorts.html",
       "pageExists": true,
@@ -599,13 +572,14 @@
       "walkthrough": null,
       "knownCaptureIssue": null,
       "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio.",
+      "ownership": "Off the portfolio until the owner confirms"
     },
     {
       "slug": "populus-seattle",
       "name": "Populus Seattle",
       "type": "Website",
-      "origin": "reference",
+      "origin": "unconfirmed",
       "meta": "Hospitality",
       "page": "industry-portfolios/populus-seattle.html",
       "pageExists": true,
@@ -627,13 +601,14 @@
       "walkthrough": null,
       "knownCaptureIssue": null,
       "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio.",
+      "ownership": "Off the portfolio until the owner confirms"
     },
     {
       "slug": "roostiq-bar",
       "name": "Roostiq Bar",
       "type": "Website",
-      "origin": "reference",
+      "origin": "unconfirmed",
       "meta": "Restaurant",
       "page": "industry-portfolios/roostiq-bar.html",
       "pageExists": true,
@@ -655,35 +630,8 @@
       "walkthrough": null,
       "knownCaptureIssue": null,
       "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
-    },
-    {
-      "slug": "rural-habitat",
-      "name": "Rural Habitat",
-      "type": "Website",
-      "origin": "reference",
-      "meta": "Real Estate",
-      "page": "industry-portfolios/rural-habitat.html",
-      "pageExists": true,
-      "publication": "production",
-      "sourceUrl": "https://www.ruralhabitat.com/",
-      "mediaMode": "desktop-mobile",
-      "coverAssets": [
-        {
-          "path": "assets/industry-captures/rural-habitat/home.webp",
-          "exists": true,
-          "bytes": 61458
-        },
-        {
-          "path": "assets/industry-captures/rural-habitat/mobile.webp",
-          "exists": true,
-          "bytes": 35320
-        }
-      ],
-      "walkthrough": null,
-      "knownCaptureIssue": null,
-      "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio.",
+      "ownership": "Off the portfolio until the owner confirms"
     },
     {
       "slug": "forma-health",
@@ -1586,7 +1534,7 @@
       "slug": "fleur-du-mal",
       "name": "Fleur du Mal",
       "type": "Website",
-      "origin": "reference",
+      "origin": "unconfirmed",
       "meta": "Shopify",
       "page": "industry-portfolios/fleur-du-mal.html",
       "pageExists": true,
@@ -1608,13 +1556,14 @@
       "walkthrough": null,
       "knownCaptureIssue": null,
       "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio.",
+      "ownership": "Off the portfolio until the owner confirms"
     },
     {
       "slug": "4ocean",
       "name": "4ocean",
       "type": "Website",
-      "origin": "reference",
+      "origin": "project",
       "meta": "Shopify",
       "page": "industry-portfolios/4ocean.html",
       "pageExists": true,
@@ -1636,13 +1585,14 @@
       "walkthrough": null,
       "knownCaptureIssue": null,
       "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio.",
+      "ownership": "Built by Olalekan (confirmed by owner 2026-12-26)"
     },
     {
       "slug": "moss-ball-pets",
       "name": "Moss Ball Pets",
       "type": "Website",
-      "origin": "project",
+      "origin": "unconfirmed",
       "meta": "Terrarium",
       "page": "industry-portfolios/moss-ball-pets.html",
       "pageExists": true,
@@ -1665,7 +1615,7 @@
       "knownCaptureIssue": null,
       "visualQA": "pending",
       "note": "Check desktop and mobile capture fidelity, readability and aspect ratio.",
-      "ownership": "Built by Olalekan (confirmed by owner 2026-12-26)"
+      "ownership": "Off the portfolio until the owner confirms"
     }
   ],
   "additionalServices": [
