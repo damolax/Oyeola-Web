@@ -21,6 +21,11 @@
     refresh();
   }, { threshold: .25 });
   loops.forEach(video => watch.observe(video));
+  // Still pictures for videos further down load just before they are needed.
+  const near = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+    if (isIntersecting) { target.poster = target.dataset.poster; near.unobserve(target); }
+  }), { rootMargin: '500px' });
+  document.querySelectorAll('video[data-poster]').forEach(video => near.observe(video));
   document.querySelectorAll('.auto-flow').forEach(flow => {
     [...flow.children].forEach((step, index) => step.style.setProperty('--n', index));
     watch.observe(flow);
@@ -86,7 +91,7 @@
   const track = document.getElementById('mock-track');
   if (track) {
     const mocks = [...track.children], arrows = [...document.querySelectorAll('[data-mock]')];
-    const images = mocks.map(mock => mock.querySelector('img')), pan = images.map(() => 0);
+    const images = mocks.flatMap(mock => [...mock.querySelectorAll('.mock-screen img, .mock-psc img')]), pan = images.map(() => 0);
     let current = -1, ticking = 0;
     const pick = () => {
       const middle = track.scrollLeft + track.clientWidth / 2;
@@ -104,12 +109,12 @@
     // Each screen eases towards the position set by the page, so a new website starts at its top and glides down.
     const move = () => {
       ticking = 0;
-      const box = images[Math.max(0, current)].parentElement.getBoundingClientRect();
+      const box = mocks[Math.max(0, current)].querySelector('.mock-screen').getBoundingClientRect();
       const progress = Math.min(1, Math.max(0, (innerHeight * .42 - box.top) / (innerHeight * .42 + box.height * .55)));
       let busy = false;
       images.forEach((image, index) => {
         const frame = image.parentElement.clientHeight, room = Math.max(0, image.offsetHeight - frame);
-        const goal = index === current ? Math.min(room, frame * 2.6) * progress : 0;
+        const goal = mocks[current].contains(image) ? Math.min(room, frame * 2.6) * progress : 0;
         pan[index] += (goal - pan[index]) * .09;
         if (Math.abs(goal - pan[index]) > .4) busy = true; else pan[index] = goal;
         image.style.setProperty('--pan', pan[index].toFixed(1));

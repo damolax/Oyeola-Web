@@ -409,21 +409,37 @@ html body main .cine-scene.from-photo .pairs p{display:flex;flex-wrap:wrap;justi
 .pairs a{color:inherit;text-underline-offset:4px}
 @media (max-width:760px){.pairs{grid-template-columns:1fr}}
 
-/* Websites in a laptop: swipe sideways, page scrolls inside as you scroll */
+/* Websites on a real-looking laptop and phone (rendered in 3D; the screens are live page areas on top) */
 .home-mocks{overflow:hidden}
-.mock-track{--w:min(80vw,900px,max(300px,calc((100vh - 250px)*1.6)));list-style:none;margin:0;padding:18px calc(50% - var(--w)/2) 26px;display:flex;gap:clamp(8px,2.4vw,34px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.mock-track{--w:min(94vw,1120px,max(320px,calc((100vh - 150px)*1.36)));list-style:none;margin:0;padding:0 calc(50% - var(--w)/2) 18px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .mock-track::-webkit-scrollbar{display:none}
 .mock-track:focus-visible{outline:3px solid var(--cine-green);outline-offset:-3px}
-.mock{flex:0 0 var(--w);scroll-snap-align:center;scale:.86;opacity:.5;transition:scale .6s var(--cine-ease),opacity .6s var(--cine-ease)}
+.mock{flex:0 0 var(--w);scroll-snap-align:center;scale:.84;opacity:.42;transition:scale .7s var(--cine-ease),opacity .7s var(--cine-ease)}
 .mock.is-current{scale:1;opacity:1}
 .mock a{display:block;text-align:center;color:var(--cine-text);text-decoration:none}
-.mock-lid{display:block;padding:clamp(7px,1.1vw,14px);padding-bottom:clamp(9px,1.4vw,18px);border-radius:clamp(12px,1.6vw,22px) clamp(12px,1.6vw,22px) 0 0;background:#15191a;box-shadow:inset 0 0 0 1px #3b4445}
-.mock-screen{display:block;aspect-ratio:16/10;overflow:hidden;border-radius:5px;background:#dfe6df}
-.mock-screen img{display:block;width:100%;height:auto;max-width:none;transform:translate3d(0,calc(var(--pan,0)*-1px),0);will-change:transform}
-.mock-base{display:block;height:clamp(9px,1.3vw,17px);margin:0 -4.5%;border-radius:2px 2px 16px 16px;background:linear-gradient(#d9dedd,#9aa3a2 55%,#70797a);box-shadow:0 26px 44px -14px rgba(0,0,0,.45)}
-.mock strong{display:block;margin-top:30px;font-size:clamp(20px,2vw,26px);letter-spacing:-.02em}
-.mock-kind{display:block;margin-top:4px;font-size:15px;color:var(--cine-muted)}
+.mock-scene{position:relative;display:block}
+.mock-scene img{max-width:none}
+.mock-frame{display:block;width:100%;height:auto}
+.mock-screen,.mock-psc{position:absolute;overflow:hidden;background:#111}
+.mock-screen{left:14.531%;top:8.792%;width:70.938%;height:58.724%;border-radius:.95%/1.5%}
+.mock-screen::after,.mock-psc::after{content:"";position:absolute;inset:0;pointer-events:none}
+.mock-screen::after{background:linear-gradient(112deg,rgba(255,255,255,.13) 0,rgba(255,255,255,.045) 27%,transparent 27.4%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.5),inset 0 0 26px rgba(0,0,0,.14)}
+.mock-phone{position:absolute;right:2.5%;bottom:6.2%;width:24.5%}
+.mock-phone::before{content:"";position:absolute;left:14%;right:10%;bottom:5.5%;height:7%;border-radius:50%;background:rgba(0,0,0,.6);filter:blur(12px)}
+.mock-phone .mock-frame{position:relative}
+.mock-psc{left:16.908%;top:5.209%;width:66.183%;height:83.974%;border-radius:12%/5.6%}
+.mock-psc::after{background:radial-gradient(circle at 50% 2.4%,#000 0 2.9%,transparent 3.1%) top/100% 46% no-repeat,linear-gradient(118deg,rgba(255,255,255,.16) 0,rgba(255,255,255,.04) 30%,transparent 30.5%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.6)}
+:is(.mock-screen,.mock-psc) img{display:block;width:100%;height:auto;transform:translate3d(0,calc(var(--pan,0)*-1px),0);will-change:transform}
+.mock strong{display:block;margin-top:0;font-size:clamp(20px,2vw,26px);letter-spacing:-.02em}
+.mock-kind{display:block;margin-top:4px;font-size:16px;color:var(--cine-muted)}
 .mock-more{margin-top:14px;text-align:center}
+@media (max-width:760px){
+  .mock-track{--w:100vw;padding:0 0 14px}
+  .mock{scale:1}
+  .mock-scene{padding-bottom:8%}
+  .mock-phone{width:37%;right:3%;bottom:4%}
+  .mock:not(:has(.mock-phone)) .mock-scene{padding-bottom:0}
+}
 .home-steps ol{list-style:none;margin:34px 0 38px;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,4vw,56px);counter-reset:step}
 .home-steps li{counter-increment:step;padding-top:18px;border-top:2px solid currentColor}
 .home-steps li::before{content:counter(step);display:block;font-size:34px;font-weight:700;line-height:1;margin-bottom:14px}
@@ -431,7 +447,7 @@ html body main .cine-scene.from-photo .pairs p{display:flex;flex-wrap:wrap;justi
 .home-steps li span{display:block;margin-top:6px;font-size:16px}
 .home-steps .actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
 .steps-free{color:inherit;text-decoration:underline;text-underline-offset:5px}
-@media (max-width:760px){.home-steps ol{grid-template-columns:1fr}.mock-track{--w:84vw}}
+@media (max-width:760px){.home-steps ol{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.mock{transition:none}}
 .slide-arrows{display:flex;gap:10px}
 html body .slide-arrows button{width:50px;height:50px;padding:0;border:1.5px solid var(--cine-text);border-radius:50%;background:transparent;color:var(--cine-text);font-size:20px;line-height:1;cursor:pointer;transition:background .25s,color .25s,opacity .25s}
