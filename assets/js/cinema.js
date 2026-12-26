@@ -1,7 +1,7 @@
 /* Plays film loops only while they are on screen, opens full films, and runs the automation flows. */
 (() => {
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
-  const loops = [...document.querySelectorAll('.film video, .auto-slide video, .also-card video, .auto-card video')];
+  const loops = [...document.querySelectorAll('.film video, .from-still video, .auto-slide video, .also-card video, .auto-card video')];
   const toggle = document.querySelector('[data-film-toggle]');
   let paused = Boolean(calm);
   const visible = new Set();
@@ -46,7 +46,8 @@
       const wide = 'wide' in film.dataset;
       player.classList.toggle('is-wide', wide);
       if (wide) player.removeAttribute('poster');
-      else player.poster = film.querySelector('video').poster;
+      else if (film.querySelector('video')) player.poster = film.querySelector('video').poster;
+      else player.removeAttribute('poster');
       player.src = film.dataset.play || '/assets/video/' + film.dataset.film + '.mp4';
       dialog.showModal();
       player.play().catch(() => {});
