@@ -1560,35 +1560,6 @@
       "ownership": "Off the portfolio until the owner confirms"
     },
     {
-      "slug": "4ocean",
-      "name": "4ocean",
-      "type": "Website",
-      "origin": "project",
-      "meta": "Shopify",
-      "page": "industry-portfolios/4ocean.html",
-      "pageExists": true,
-      "publication": "preview-only",
-      "sourceUrl": "https://www.4ocean.com/",
-      "mediaMode": "desktop-mobile",
-      "coverAssets": [
-        {
-          "path": "assets/industry-captures/4ocean/home.webp",
-          "exists": true,
-          "bytes": 101830
-        },
-        {
-          "path": "assets/industry-captures/4ocean/mobile.webp",
-          "exists": true,
-          "bytes": 97098
-        }
-      ],
-      "walkthrough": null,
-      "knownCaptureIssue": null,
-      "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio.",
-      "ownership": "Built by Olalekan (confirmed by owner 2026-12-26)"
-    },
-    {
       "slug": "moss-ball-pets",
       "name": "Moss Ball Pets",
       "type": "Website",

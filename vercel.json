@@ -7,6 +7,16 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/industry-portfolios/4ocean",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/4ocean.html",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
       "source": "/industry-portfolios/moss-ball-pets",
       "destination": "/work",
       "permanent": false
