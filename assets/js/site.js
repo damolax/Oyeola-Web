@@ -647,6 +647,7 @@
   if (document.querySelector('[data-demo-lab]')) load('assets/js/demo-lab.js');
   load('assets/js/refinement.js');
   load('assets/js/cursor.js');
+  load('assets/js/season.js');
   load('assets/js/portfolio-hydration.js');
   if(path.includes('/case-studies/') || /\/project(?:\.html)?$/.test(path) || path.includes('/blog/')) load('assets/js/portfolio-lightbox.js');
 })();
