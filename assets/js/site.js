@@ -532,7 +532,7 @@
   }));
 
   // Milestone 3 — only use existing, published media sources.
-  if (path.includes('/industry-portfolios/')) {
+  if (path.includes('/industry-portfolios/') && !('built' in document.body.dataset)) {
     const hero = $('.pp-hero .pp-lead');
     if (hero && !$('.pp-reference-disclosure')) {
       const note = document.createElement('p');
