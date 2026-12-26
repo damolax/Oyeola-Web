@@ -2,9 +2,9 @@
    Both are public IDs: Account settings > API keys > "Public API key / Site ID", and the list's ID from its settings.
    Never put a private Klaviyo key (starts with pk_) in this file. */
 (() => {
-  const klaviyo = { company: '', list: '' };
+  const klaviyo = { company: 'WWMzTW', list: 'VWZfHM' };
   const preview = document.documentElement.hasAttribute('data-popup-preview');
-  const connected = Boolean(klaviyo.company && klaviyo.list);
+  const connected = Boolean(klaviyo.company && klaviyo.list) && !preview;
   if (!connected && !preview) return;
   // Never interrupt someone who is already writing to Oyeola or using the website check.
   if (/\/(contact|website-check|start-here|privacy|booking-checklist|admin|project|configure|smart-match)/.test(location.pathname)) return;
