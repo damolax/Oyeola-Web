@@ -7,6 +7,176 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/industry-portfolios/nkari-real-estate",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/nkari-real-estate.html",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/forma-health",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/forma-health.html",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/4ocean",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/4ocean.html",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/moss-ball-pets",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/moss-ball-pets.html",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/fleur-du-mal",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/fleur-du-mal.html",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/roostiq-bar",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/roostiq-bar.html",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/xigera-safari-lodge",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/xigera-safari-lodge.html",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/populus-seattle",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/populus-seattle.html",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/miraval-resorts",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/miraval-resorts.html",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/rural-habitat",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/rural-habitat.html",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/birth-control-care-center",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/birth-control-care-center.html",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios.html",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/d-k-books",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/d-k-books.html",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/bellori-couture",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/bellori-couture.html",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/respire-usa",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/respire-usa.html",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/chamberlain-coffee",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/chamberlain-coffee.html",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/wwex",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/industry-portfolios/wwex.html",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
       "source": "/case-studies/three-nails-one-cross.html",
       "destination": "/work",
       "permanent": false

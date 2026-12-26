@@ -518,38 +518,10 @@
       "note": "Use existing verified-file walkthrough if visual QA passes; retain original captures."
     },
     {
-      "slug": "birth-control-care-center",
-      "name": "Birth Control Care Center",
-      "type": "Website",
-      "origin": "reference",
-      "meta": "Healthcare",
-      "page": "industry-portfolios/birth-control-care-center.html",
-      "pageExists": true,
-      "publication": "production",
-      "sourceUrl": "https://birthcontrolcarecenter.com/",
-      "mediaMode": "desktop-mobile",
-      "coverAssets": [
-        {
-          "path": "assets/industry-captures/birth-control-care-center/home.webp",
-          "exists": true,
-          "bytes": 45060
-        },
-        {
-          "path": "assets/industry-captures/birth-control-care-center/mobile.webp",
-          "exists": true,
-          "bytes": 27266
-        }
-      ],
-      "walkthrough": null,
-      "knownCaptureIssue": null,
-      "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
-    },
-    {
       "slug": "xigera-safari-lodge",
       "name": "Xigera Safari Lodge",
       "type": "Website",
-      "origin": "reference",
+      "origin": "unconfirmed",
       "meta": "Hotel & Resort",
       "page": "industry-portfolios/xigera-safari-lodge.html",
       "pageExists": true,
@@ -571,13 +543,14 @@
       "walkthrough": null,
       "knownCaptureIssue": null,
       "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio.",
+      "ownership": "Off the portfolio until the owner confirms"
     },
     {
       "slug": "miraval-resorts",
       "name": "Miraval Resorts & Spas",
       "type": "Website",
-      "origin": "reference",
+      "origin": "unconfirmed",
       "meta": "Hotel & Resort",
       "page": "industry-portfolios/miraval-resorts.html",
       "pageExists": true,
@@ -599,13 +572,14 @@
       "walkthrough": null,
       "knownCaptureIssue": null,
       "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio.",
+      "ownership": "Off the portfolio until the owner confirms"
     },
     {
       "slug": "populus-seattle",
       "name": "Populus Seattle",
       "type": "Website",
-      "origin": "reference",
+      "origin": "unconfirmed",
       "meta": "Hospitality",
       "page": "industry-portfolios/populus-seattle.html",
       "pageExists": true,
@@ -627,13 +601,14 @@
       "walkthrough": null,
       "knownCaptureIssue": null,
       "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio.",
+      "ownership": "Off the portfolio until the owner confirms"
     },
     {
       "slug": "roostiq-bar",
       "name": "Roostiq Bar",
       "type": "Website",
-      "origin": "reference",
+      "origin": "unconfirmed",
       "meta": "Restaurant",
       "page": "industry-portfolios/roostiq-bar.html",
       "pageExists": true,
@@ -655,103 +630,14 @@
       "walkthrough": null,
       "knownCaptureIssue": null,
       "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
-    },
-    {
-      "slug": "rural-habitat",
-      "name": "Rural Habitat",
-      "type": "Website",
-      "origin": "reference",
-      "meta": "Real Estate",
-      "page": "industry-portfolios/rural-habitat.html",
-      "pageExists": true,
-      "publication": "production",
-      "sourceUrl": "https://www.ruralhabitat.com/",
-      "mediaMode": "desktop-mobile",
-      "coverAssets": [
-        {
-          "path": "assets/industry-captures/rural-habitat/home.webp",
-          "exists": true,
-          "bytes": 61458
-        },
-        {
-          "path": "assets/industry-captures/rural-habitat/mobile.webp",
-          "exists": true,
-          "bytes": 35320
-        }
-      ],
-      "walkthrough": null,
-      "knownCaptureIssue": null,
-      "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
-    },
-    {
-      "slug": "forma-health",
-      "name": "Forma Health",
-      "type": "Website",
-      "origin": "reference",
-      "meta": "Healthcare",
-      "page": "industry-portfolios/forma-health.html",
-      "pageExists": true,
-      "publication": "production",
-      "sourceUrl": "https://formahealth.ca/",
-      "mediaMode": "video-led",
-      "coverAssets": [
-        {
-          "path": "assets/industry-captures/forma-health/mockup.webp",
-          "exists": true,
-          "bytes": 100908
-        }
-      ],
-      "walkthrough": {
-        "path": "assets/industry-captures/forma-health/walkthrough.mp4",
-        "exists": true,
-        "bytes": 2469682,
-        "reportedDurationSeconds": 7.96,
-        "controls": true,
-        "autoplay": false,
-        "playbackVisualQA": "pending"
-      },
-      "knownCaptureIssue": null,
-      "visualQA": "pending",
-      "note": "Use existing verified-file walkthrough if visual QA passes; retain original captures."
-    },
-    {
-      "slug": "nkari-real-estate",
-      "name": "Nkari Real Estate",
-      "type": "Website",
-      "origin": "reference",
-      "meta": "Real Estate",
-      "page": "industry-portfolios/nkari-real-estate.html",
-      "pageExists": true,
-      "publication": "production",
-      "sourceUrl": "https://nkari.com/",
-      "mediaMode": "video-led",
-      "coverAssets": [
-        {
-          "path": "assets/industry-captures/nkari-real-estate/mockup.webp",
-          "exists": true,
-          "bytes": 56754
-        }
-      ],
-      "walkthrough": {
-        "path": "assets/industry-captures/nkari-real-estate/walkthrough.mp4",
-        "exists": true,
-        "bytes": 2896029,
-        "reportedDurationSeconds": 15.96,
-        "controls": true,
-        "autoplay": false,
-        "playbackVisualQA": "pending"
-      },
-      "knownCaptureIssue": null,
-      "visualQA": "pending",
-      "note": "Use existing verified-file walkthrough if visual QA passes; retain original captures."
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio.",
+      "ownership": "Off the portfolio until the owner confirms"
     },
     {
       "slug": "the-mobile-phlebotomist",
       "name": "The Mobile Phlebotomist",
       "type": "Website",
-      "origin": "reference",
+      "origin": "project",
       "meta": "Wix",
       "page": "industry-portfolios/the-mobile-phlebotomist.html",
       "pageExists": true,
@@ -776,13 +662,14 @@
       },
       "knownCaptureIssue": "Error: Source has horizontal mobile overflow",
       "visualQA": "pending",
-      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest."
+      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest.",
+      "ownership": "Built by Olalekan (confirmed by owner 2026-12-26)"
     },
     {
       "slug": "respire-usa",
       "name": "Respire USA",
       "type": "Website",
-      "origin": "reference",
+      "origin": "project",
       "meta": "Wix",
       "page": "industry-portfolios/respire-usa.html",
       "pageExists": true,
@@ -804,13 +691,14 @@
       "walkthrough": null,
       "knownCaptureIssue": null,
       "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio.",
+      "ownership": "Built by Olalekan (confirmed by owner 2026-12-26)"
     },
     {
       "slug": "meagan-starr",
       "name": "Meagan Starr",
       "type": "Website",
-      "origin": "reference",
+      "origin": "project",
       "meta": "Wix",
       "page": "industry-portfolios/meagan-starr.html",
       "pageExists": true,
@@ -835,41 +723,14 @@
       },
       "knownCaptureIssue": "Error: Source has horizontal mobile overflow",
       "visualQA": "pending",
-      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest."
-    },
-    {
-      "slug": "wwex",
-      "name": "WWEX",
-      "type": "Website",
-      "origin": "reference",
-      "meta": "Wix",
-      "page": "industry-portfolios/wwex.html",
-      "pageExists": true,
-      "publication": "preview-only",
-      "sourceUrl": "https://www.wwex.com/",
-      "mediaMode": "desktop-mobile",
-      "coverAssets": [
-        {
-          "path": "assets/industry-captures/wwex/home.webp",
-          "exists": true,
-          "bytes": 138514
-        },
-        {
-          "path": "assets/industry-captures/wwex/mobile.webp",
-          "exists": true,
-          "bytes": 68588
-        }
-      ],
-      "walkthrough": null,
-      "knownCaptureIssue": null,
-      "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest.",
+      "ownership": "Built by Olalekan (confirmed by owner 2026-12-26)"
     },
     {
       "slug": "clean-life",
       "name": "Clean Life",
       "type": "Website",
-      "origin": "reference",
+      "origin": "project",
       "meta": "Wix",
       "page": "industry-portfolios/clean-life.html",
       "pageExists": true,
@@ -894,13 +755,14 @@
       },
       "knownCaptureIssue": "Error: Source has horizontal mobile overflow",
       "visualQA": "pending",
-      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest."
+      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest.",
+      "ownership": "Built by Olalekan (confirmed by owner 2026-12-26)"
     },
     {
       "slug": "annies-sole-paint",
       "name": "Annie's Sole Paint",
       "type": "Website",
-      "origin": "reference",
+      "origin": "project",
       "meta": "Wix",
       "page": "industry-portfolios/annies-sole-paint.html",
       "pageExists": true,
@@ -925,13 +787,14 @@
       },
       "knownCaptureIssue": "Error: Source has horizontal mobile overflow",
       "visualQA": "pending",
-      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest."
+      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest.",
+      "ownership": "Built by Olalekan (confirmed by owner 2026-12-26)"
     },
     {
       "slug": "d-k-books",
       "name": "D&K Books",
       "type": "Website",
-      "origin": "reference",
+      "origin": "project",
       "meta": "Wix",
       "page": "industry-portfolios/d-k-books.html",
       "pageExists": true,
@@ -956,13 +819,14 @@
       },
       "knownCaptureIssue": "Error: Source has horizontal mobile overflow",
       "visualQA": "pending",
-      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest."
+      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest.",
+      "ownership": "Built by Olalekan (confirmed by owner 2026-12-26)"
     },
     {
       "slug": "shop-ship-express",
       "name": "Shop & Ship Express",
       "type": "Website",
-      "origin": "reference",
+      "origin": "project",
       "meta": "Wix",
       "page": "industry-portfolios/shop-ship-express.html",
       "pageExists": true,
@@ -987,13 +851,14 @@
       },
       "knownCaptureIssue": "Error: Source has horizontal mobile overflow",
       "visualQA": "pending",
-      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest."
+      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest.",
+      "ownership": "Built by Olalekan (confirmed by owner 2026-12-26)"
     },
     {
       "slug": "petal-escape",
       "name": "Petal Escape",
       "type": "Website",
-      "origin": "reference",
+      "origin": "project",
       "meta": "Wix",
       "page": "industry-portfolios/petal-escape.html",
       "pageExists": true,
@@ -1018,13 +883,14 @@
       },
       "knownCaptureIssue": "Error: Source has horizontal mobile overflow",
       "visualQA": "pending",
-      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest."
+      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest.",
+      "ownership": "Built by Olalekan (confirmed by owner 2026-12-26)"
     },
     {
       "slug": "unsealed-the-time-of-the-end",
       "name": "Unsealed the Time of the End",
       "type": "Website",
-      "origin": "reference",
+      "origin": "project",
       "meta": "Wix",
       "page": "industry-portfolios/unsealed-the-time-of-the-end.html",
       "pageExists": true,
@@ -1049,13 +915,14 @@
       },
       "knownCaptureIssue": "Error: Source has horizontal mobile overflow",
       "visualQA": "pending",
-      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest."
+      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest.",
+      "ownership": "Built by Olalekan (confirmed by owner 2026-12-26)"
     },
     {
       "slug": "latricia-buckner",
       "name": "Latricia Buckner",
       "type": "Website",
-      "origin": "reference",
+      "origin": "project",
       "meta": "Wix",
       "page": "industry-portfolios/latricia-buckner.html",
       "pageExists": true,
@@ -1077,13 +944,14 @@
       "walkthrough": null,
       "knownCaptureIssue": null,
       "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio.",
+      "ownership": "Built by Olalekan (confirmed by owner 2026-12-26)"
     },
     {
       "slug": "precision-dental-claims",
       "name": "Precision Dental Claims",
       "type": "Website",
-      "origin": "reference",
+      "origin": "project",
       "meta": "Wix",
       "page": "industry-portfolios/precision-dental-claims.html",
       "pageExists": true,
@@ -1108,13 +976,14 @@
       },
       "knownCaptureIssue": "Error: Source has horizontal mobile overflow",
       "visualQA": "pending",
-      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest."
+      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest.",
+      "ownership": "Built by Olalekan (confirmed by owner 2026-12-26)"
     },
     {
       "slug": "real-estate-photography-of-myrtle-beach",
       "name": "Real Estate Photography of Myrtle Beach",
       "type": "Website",
-      "origin": "reference",
+      "origin": "project",
       "meta": "Wix",
       "page": "industry-portfolios/real-estate-photography-of-myrtle-beach.html",
       "pageExists": true,
@@ -1139,13 +1008,14 @@
       },
       "knownCaptureIssue": "Error: Source has horizontal mobile overflow",
       "visualQA": "pending",
-      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest."
+      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest.",
+      "ownership": "Built by Olalekan (confirmed by owner 2026-12-26)"
     },
     {
       "slug": "sb-billing-llc",
       "name": "SB Billing LLC",
       "type": "Website",
-      "origin": "reference",
+      "origin": "project",
       "meta": "Wix",
       "page": "industry-portfolios/sb-billing-llc.html",
       "pageExists": true,
@@ -1170,13 +1040,14 @@
       },
       "knownCaptureIssue": "Error: Source has horizontal mobile overflow",
       "visualQA": "pending",
-      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest."
+      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest.",
+      "ownership": "Built by Olalekan (confirmed by owner 2026-12-26)"
     },
     {
       "slug": "tillman-tough",
       "name": "Tillman Tough",
       "type": "Website",
-      "origin": "reference",
+      "origin": "project",
       "meta": "Wix",
       "page": "industry-portfolios/tillman-tough.html",
       "pageExists": true,
@@ -1201,13 +1072,14 @@
       },
       "knownCaptureIssue": "Error: Source has horizontal mobile overflow",
       "visualQA": "pending",
-      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest."
+      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest.",
+      "ownership": "Built by Olalekan (confirmed by owner 2026-12-26)"
     },
     {
       "slug": "tuels-equipment-repair",
       "name": "Tuel's Equipment Repair",
       "type": "Website",
-      "origin": "reference",
+      "origin": "project",
       "meta": "Wix",
       "page": "industry-portfolios/tuels-equipment-repair.html",
       "pageExists": true,
@@ -1232,13 +1104,14 @@
       },
       "knownCaptureIssue": "Error: Source has horizontal mobile overflow",
       "visualQA": "pending",
-      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest."
+      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest.",
+      "ownership": "Built by Olalekan (confirmed by owner 2026-12-26)"
     },
     {
       "slug": "skyrocket-press",
       "name": "Skyrocket Press",
       "type": "Website",
-      "origin": "reference",
+      "origin": "project",
       "meta": "Wix",
       "page": "industry-portfolios/skyrocket-press.html",
       "pageExists": true,
@@ -1263,13 +1136,14 @@
       },
       "knownCaptureIssue": "Error: Source has horizontal mobile overflow",
       "visualQA": "pending",
-      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest."
+      "note": "Recorded source mobile overflow; never force a phone frame; use desktop recording and retest.",
+      "ownership": "Built by Olalekan (confirmed by owner 2026-12-26)"
     },
     {
       "slug": "bellori-couture",
       "name": "Bellori Couture",
       "type": "Website",
-      "origin": "reference",
+      "origin": "project",
       "meta": "Wix Studio",
       "page": "industry-portfolios/bellori-couture.html",
       "pageExists": true,
@@ -1291,13 +1165,14 @@
       "walkthrough": null,
       "knownCaptureIssue": null,
       "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio.",
+      "ownership": "Built by Olalekan (confirmed by owner 2026-12-26)"
     },
     {
       "slug": "donor-concierge",
       "name": "Donor Concierge",
       "type": "Website",
-      "origin": "reference",
+      "origin": "project",
       "meta": "Wix Studio",
       "page": "industry-portfolios/donor-concierge.html",
       "pageExists": true,
@@ -1319,13 +1194,14 @@
       "walkthrough": null,
       "knownCaptureIssue": null,
       "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio.",
+      "ownership": "Built by Olalekan (confirmed by owner 2026-12-26)"
     },
     {
       "slug": "laserglow",
       "name": "Laserglow",
       "type": "Website",
-      "origin": "reference",
+      "origin": "project",
       "meta": "Wix Studio",
       "page": "industry-portfolios/laserglow.html",
       "pageExists": true,
@@ -1347,13 +1223,14 @@
       "walkthrough": null,
       "knownCaptureIssue": null,
       "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio.",
+      "ownership": "Built by Olalekan (confirmed by owner 2026-12-26)"
     },
     {
       "slug": "celebrity-oceanfront-estate",
       "name": "Celebrity Oceanfront Estate",
       "type": "Website",
-      "origin": "reference",
+      "origin": "project",
       "meta": "GoDaddy",
       "page": "industry-portfolios/celebrity-oceanfront-estate.html",
       "pageExists": true,
@@ -1375,13 +1252,14 @@
       "walkthrough": null,
       "knownCaptureIssue": null,
       "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio.",
+      "ownership": "Built by Olalekan (confirmed by owner 2026-12-26)"
     },
     {
       "slug": "warm-lounge",
       "name": "Warm Lounge",
       "type": "Website",
-      "origin": "reference",
+      "origin": "project",
       "meta": "GoDaddy",
       "page": "industry-portfolios/warm-lounge.html",
       "pageExists": true,
@@ -1403,13 +1281,14 @@
       "walkthrough": null,
       "knownCaptureIssue": null,
       "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio.",
+      "ownership": "Built by Olalekan (confirmed by owner 2026-12-26)"
     },
     {
       "slug": "traveling-with-ears",
       "name": "Traveling with Ears",
       "type": "Website",
-      "origin": "reference",
+      "origin": "project",
       "meta": "GoDaddy",
       "page": "industry-portfolios/traveling-with-ears.html",
       "pageExists": true,
@@ -1439,13 +1318,14 @@
       },
       "knownCaptureIssue": null,
       "visualQA": "pending",
-      "note": "Use existing verified-file walkthrough if visual QA passes; retain original captures."
+      "note": "Use existing verified-file walkthrough if visual QA passes; retain original captures.",
+      "ownership": "Built by Olalekan (confirmed by owner 2026-12-26)"
     },
     {
       "slug": "dance-culture",
       "name": "Dance Culture",
       "type": "Website",
-      "origin": "reference",
+      "origin": "project",
       "meta": "GoDaddy",
       "page": "industry-portfolios/dance-culture.html",
       "pageExists": true,
@@ -1467,13 +1347,14 @@
       "walkthrough": null,
       "knownCaptureIssue": null,
       "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio.",
+      "ownership": "Built by Olalekan (confirmed by owner 2026-12-26)"
     },
     {
       "slug": "aunt-elsies-homestays",
       "name": "Aunt Elsie's Homestays",
       "type": "Website",
-      "origin": "reference",
+      "origin": "project",
       "meta": "WordPress",
       "page": "industry-portfolios/aunt-elsies-homestays.html",
       "pageExists": true,
@@ -1495,13 +1376,14 @@
       "walkthrough": null,
       "knownCaptureIssue": null,
       "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio.",
+      "ownership": "Built by Olalekan (confirmed by owner 2026-12-26)"
     },
     {
       "slug": "it-takes-a-village-amsa-edition",
       "name": "It Takes a Village AMSA Edition",
       "type": "Website",
-      "origin": "reference",
+      "origin": "project",
       "meta": "WordPress",
       "page": "industry-portfolios/it-takes-a-village-amsa-edition.html",
       "pageExists": true,
@@ -1523,13 +1405,14 @@
       "walkthrough": null,
       "knownCaptureIssue": null,
       "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio.",
+      "ownership": "Built by Olalekan (confirmed by owner 2026-12-26)"
     },
     {
       "slug": "molano-advisors",
       "name": "Molano Advisors",
       "type": "Website",
-      "origin": "reference",
+      "origin": "project",
       "meta": "WordPress",
       "page": "industry-portfolios/molano-advisors.html",
       "pageExists": true,
@@ -1551,13 +1434,14 @@
       "walkthrough": null,
       "knownCaptureIssue": null,
       "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio.",
+      "ownership": "Built by Olalekan (confirmed by owner 2026-12-26)"
     },
     {
       "slug": "creative-products-for-reading",
       "name": "Creative Products for Reading",
       "type": "Website",
-      "origin": "reference",
+      "origin": "project",
       "meta": "WordPress",
       "page": "industry-portfolios/creative-products-for-reading.html",
       "pageExists": true,
@@ -1579,13 +1463,14 @@
       "walkthrough": null,
       "knownCaptureIssue": null,
       "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio.",
+      "ownership": "Built by Olalekan (confirmed by owner 2026-12-26)"
     },
     {
       "slug": "fleur-du-mal",
       "name": "Fleur du Mal",
       "type": "Website",
-      "origin": "reference",
+      "origin": "unconfirmed",
       "meta": "Shopify",
       "page": "industry-portfolios/fleur-du-mal.html",
       "pageExists": true,
@@ -1607,69 +1492,14 @@
       "walkthrough": null,
       "knownCaptureIssue": null,
       "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
-    },
-    {
-      "slug": "chamberlain-coffee",
-      "name": "Chamberlain Coffee",
-      "type": "Website",
-      "origin": "reference",
-      "meta": "Shopify",
-      "page": "industry-portfolios/chamberlain-coffee.html",
-      "pageExists": true,
-      "publication": "preview-only",
-      "sourceUrl": "https://chamberlaincoffee.com/",
-      "mediaMode": "desktop-mobile",
-      "coverAssets": [
-        {
-          "path": "assets/industry-captures/chamberlain-coffee/home.webp",
-          "exists": true,
-          "bytes": 62466
-        },
-        {
-          "path": "assets/industry-captures/chamberlain-coffee/mobile.webp",
-          "exists": true,
-          "bytes": 36242
-        }
-      ],
-      "walkthrough": null,
-      "knownCaptureIssue": null,
-      "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
-    },
-    {
-      "slug": "4ocean",
-      "name": "4ocean",
-      "type": "Website",
-      "origin": "reference",
-      "meta": "Shopify",
-      "page": "industry-portfolios/4ocean.html",
-      "pageExists": true,
-      "publication": "preview-only",
-      "sourceUrl": "https://www.4ocean.com/",
-      "mediaMode": "desktop-mobile",
-      "coverAssets": [
-        {
-          "path": "assets/industry-captures/4ocean/home.webp",
-          "exists": true,
-          "bytes": 101830
-        },
-        {
-          "path": "assets/industry-captures/4ocean/mobile.webp",
-          "exists": true,
-          "bytes": 97098
-        }
-      ],
-      "walkthrough": null,
-      "knownCaptureIssue": null,
-      "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio.",
+      "ownership": "Off the portfolio until the owner confirms"
     },
     {
       "slug": "moss-ball-pets",
       "name": "Moss Ball Pets",
       "type": "Website",
-      "origin": "reference",
+      "origin": "unconfirmed",
       "meta": "Terrarium",
       "page": "industry-portfolios/moss-ball-pets.html",
       "pageExists": true,
@@ -1691,7 +1521,8 @@
       "walkthrough": null,
       "knownCaptureIssue": null,
       "visualQA": "pending",
-      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio."
+      "note": "Check desktop and mobile capture fidelity, readability and aspect ratio.",
+      "ownership": "Off the portfolio until the owner confirms"
     }
   ],
   "additionalServices": [

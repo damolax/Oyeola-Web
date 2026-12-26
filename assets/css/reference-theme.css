@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+500;600;700;800&display=swap');
 
 :root{--bg:#070707;--paper:#0d0f0d;--ink:#f5f7f5;--muted:#929a94;--line:#1b211c;--line2:#222a23;--soft:#090b09;--soft2:#0c100d;--wine:#41ca51;--wine2:#50e863;--green:#41ca51;--accent:#41ca51;--shadow:0 22px 70px rgba(0,0,0,.38);--radius:8px;--max:1180px}
 *{box-sizing:border-box}html{background:#070707}body{background:#070707;color:#f5f7f5;font-family:Poppins,Inter,"Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}::selection{background:#41ca51;color:#031005}a{color:inherit}.container{width:min(var(--max),calc(100% - 42px))}
