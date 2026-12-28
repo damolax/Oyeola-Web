@@ -32,11 +32,24 @@
     "category": "Landing Page UI/UX Design",
     "service": "website-growth-setup",
     "service_label": "Figma Landing Page UI/UX",
-    "image": "/assets/portfolio/thumbs/warranty-wizards-figma.svg",
+    "image": "/assets/portfolio/showcase/warranty-wizards-figma-title.webp",
     "website": "",
     "needed": "Make home and auto warranty coverage clear and give visitors an immediate path to request a quote.",
     "matters": "A Figma homepage concept using a coverage promise, vehicle and contact quote form, repair-cost comparison, benefits, process explanation and FAQs. Design-only, not a launched website.",
     "case_study_url": "/case-studies/warranty-wizards-figma"
+  },
+  {
+    "slug": "boing-bicycles-figma",
+    "title": "Boing Bicycles",
+    "platform": "Figma",
+    "category": "Landing Page UI/UX Design",
+    "service": "website-growth-setup",
+    "service_label": "Figma Landing Page UI/UX",
+    "image": "/assets/portfolio/showcase/boing-bicycles-figma-title.webp",
+    "website": "",
+    "needed": "Show quickly that bike repairs come to the customer, then make it easy to book or buy parts.",
+    "matters": "A Figma homepage design with booking, services, a four-step process, a parts shop, areas covered and FAQs. Design-only, not a launched website.",
+    "case_study_url": "/case-studies/boing-bicycles-figma"
   },
   {
     "slug": "one-love-beauty",
