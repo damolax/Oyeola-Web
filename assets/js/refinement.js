@@ -39,7 +39,7 @@
  if(path.includes('/case-studies/')){
    const projects=[['one-love-beauty','One Love Beauty'],['guestwork-property-management','Guestwork Property Management'],['bare-canvas-media','Bare Canvas Media'],['zentravels','ZenTravels'],['dr-akira','Dr. Akira'],['bambo-oladipo','Bambo Oladipo'],['shop-ship-express-analytics','Shop & Ship Express Analytics'],['concierge-wellness','Concierge Wellness'],['davinci-resolve-craftsman','DaVinci Resolve Craftsman'],['latonya-speaks','Latonya Speaks'],['somatra-healing','Somatra Healing'],['vapourvend','VapourVend']];
    const i=projects.findIndex(p=>p[0]===path.split('/').pop().replace('.html',''));
-   if(i>=0&&$('main')){const next=projects[(i+1)%projects.length];$('main').insertAdjacentHTML('beforeend','<nav class="next-project container" aria-label="Next portfolio project"><span>Keep exploring</span><a href="'+next[0]+'.html"><strong>'+next[1]+'</strong><span aria-hidden="true">↗</span></a></nav>')}
+   if(i>=0&&$('main')&&!$('main.px')){const next=projects[(i+1)%projects.length];$('main').insertAdjacentHTML('beforeend','<nav class="next-project container" aria-label="Next portfolio project"><span>Keep exploring</span><a href="'+next[0]+'.html"><strong>'+next[1]+'</strong><span aria-hidden="true">↗</span></a></nav>')}
  }
  if(/^\/demo-[a-z-]+(?:\.html)?$/.test(path)){const top=$('.id-demo-top');if(top&&!$('.demo-disclaimer'))top.insertAdjacentHTML('afterend','<p class="demo-disclaimer">Interactive concept · No real booking, order or personal information is submitted in this demo.</p>')}
 })();
