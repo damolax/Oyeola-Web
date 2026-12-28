@@ -3339,6 +3339,52 @@ html body .news .news-small{margin:0;font-size:13px;opacity:.85}
 .news :is(button,a,input):focus-visible{outline:3px solid #2fae48;outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){.news[open]{animation:news-in .35s cubic-bezier(.2,.8,.2,1)}@keyframes news-in{from{opacity:0;transform:translateY(24px)}}}
 @media (max-width:600px){.news{width:100%;max-width:none;margin:auto 0 0;border-radius:22px 22px 0 0}.news-body{padding:30px 22px 24px}html body .news h2{font-size:26px}}
+html body dialog.news h2:is(:focus,:focus-visible){outline:0!important;box-shadow:none!important}
+html body dialog.news .btn{width:100%!important;justify-content:center}
+html body dialog.news li,html body dialog.news li span{color:inherit!important;opacity:1}
+/* Website checker version of the popup: sample result beside the form. */
+.news-check{width:min(900px,calc(100vw - 32px))}
+.news-check[open]{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr)}
+.news-check.is-done{width:min(540px,calc(100vw - 32px))}
+.news-check.is-done[open]{display:block}
+.news-check.is-done .news-sample{display:none}
+.news-check .news-close{z-index:1}
+.news-check .news-body{padding:34px 36px 26px}
+.news-sample{display:flex;flex-direction:column;justify-content:center;gap:16px;padding:32px 28px;background:#0e3b22;color:#fff}
+html body .news .news-tag{margin:0 0 8px;font-size:13px;font-weight:600;color:#8fe3a1!important}
+html[data-theme="light"] body .news .news-body .news-tag{color:#1f6b32!important}
+html body .news .news-sample p{margin:0}
+html body .news .news-sample .news-after{font-size:14px}
+.news-card{padding:20px;border-radius:18px;background:#fff;color:#10261a}
+.news-score{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+html body .news .news-score p{margin:0;font-size:14px;line-height:1.4}
+.news-score p>*{display:block}
+.news-score>p strong{font-size:18px;overflow-wrap:anywhere}
+.news-ring{position:relative;flex:none;width:92px;height:92px}
+.news-ring svg{display:block;width:100%;transform:rotate(-90deg)}
+.news-ring circle{fill:none;stroke:currentColor;stroke-opacity:.15;stroke-width:9}
+.news-ring .news-ring-on{stroke:#1f9d4c;stroke-opacity:1}
+html body .news .news-ring p{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;line-height:1.2}
+.news-ring strong{font-size:26px;line-height:1}
+.news-check ul{margin:0;padding:0;list-style:none}
+.news-check li[data-state]{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 0;border-top:1px solid rgba(127,150,135,.3);font-size:15px;line-height:1.35}
+.news-check li b{padding:3px 10px;border-radius:99px;background:#fdf0dc;color:#8a4b00;font-size:13px;font-weight:600}
+.news-check li[data-state="Good"] b{background:#e2f5e8;color:#1b6b36}
+.news-check li[data-state="Missing"] b{background:#fde7e3;color:#a12a17}
+.news-fixes{margin-top:12px}
+.news-fixes[hidden]{display:none}
+html body .news .news-fixes h3{margin:0 0 6px;color:inherit;font-size:17px}
+.news-fixes ol{margin:0;padding-left:22px;font-size:15px;line-height:1.5}
+html body .news.is-done .news-small{margin-top:14px;text-align:center}
+.news-check form label:not(:first-child){margin-top:12px}
+html body .news :is(input[type=text]:not(.news-trap),select){width:100%;min-height:50px;padding:0 15px;border:1.5px solid rgba(255,255,255,.4)!important;border-radius:11px!important;background:transparent!important;color:inherit!important;font:inherit;font-size:16px!important}
+html[data-theme="light"] body .news :is(input[type=text],select){border-color:#7d9184!important}
+.news select option{background:#fff;color:#10271b}
+html body .news :is(input,select)[aria-invalid]{border-color:#e5533d!important}
+.news select:focus-visible{outline:3px solid #2fae48;outline-offset:2px}
+@media (max-width:800px){.news-check[open]{display:block}.news-check{width:min(540px,calc(100vw - 32px))}.news-sample{gap:8px;padding:18px 64px 18px 22px}.news-sample .news-card{padding:0;background:none;color:#fff}.news-sample :is(ul,.news-after){display:none}.news-sample .news-score{margin:0}.news-sample .news-ring{width:72px;height:72px}.news-sample .news-ring span{display:none}.news-sample .news-ring-on{stroke:#8fe3a1}.news-check:not(.is-done) .news-close{color:#fff}.news-check .news-body{padding:22px 22px 20px}}
+@media (max-width:600px){.news-check,.news-check.is-done{width:100%}html body .news-check h2{font-size:24px}html body .news-check .news-body>p{margin-bottom:14px;font-size:15px}html body .news-check .news-body>.news-tag{margin-bottom:6px;font-size:13px}html body .news-check .news-body>.news-small{margin-bottom:0;font-size:13px}}
+@media (max-width:800px) and (max-height:760px){.news-check:not(.is-done) .news-sample{display:none}.news-check:not(.is-done) .news-close{color:inherit}}
 .footer-bottom{flex-wrap:wrap;gap:8px 24px}
 
 /* Booking checklist page */
