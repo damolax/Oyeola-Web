@@ -3366,3 +3366,16 @@ html body .news .news-small{margin:0;font-size:13px;opacity:.85}
 @media(max-width:760px){.oy-showcase-grid{grid-template-columns:minmax(0,1fr)}}
 .service-related-work article>a>img[src*="/showcase/"]{height:auto;aspect-ratio:10/7}
 .pp-grid-image>.oy-showcase~.pp-media-tag{top:auto;bottom:12px}
+
+/* Pictures of a project's other pages, shown on each project page. */
+.oy-page-views{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(14px,2vw,24px)}
+.oy-page-card{grid-column:span 2;margin:0;min-width:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--oy-line);border-radius:14px;background:var(--oy-panel)}
+.oy-page-views[data-count="4"] .oy-page-card,
+.oy-page-views[data-count="5"] .oy-page-card:nth-child(-n+2){grid-column:span 3}
+.oy-page-card>a{display:block;overflow:hidden;aspect-ratio:4/3}
+.oy-page-card img{display:block;width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .35s ease}
+.oy-page-card>a:hover img{transform:scale(1.02)}
+.oy-page-card>a:focus-visible{outline:3px solid var(--oy-green);outline-offset:-3px}
+.oy-page-card figcaption{padding:13px 16px;border-top:1px solid var(--oy-line);color:var(--oy-text);font-size:14px;font-weight:650}
+@media(max-width:680px){.oy-page-views{grid-template-columns:minmax(0,1fr)}.oy-page-views .oy-page-card.oy-page-card{grid-column:auto!important}}
+@media(prefers-reduced-motion:reduce){.oy-page-card img{transition:none}.oy-page-card>a:hover img{transform:none}}
