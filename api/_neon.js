@@ -3,7 +3,7 @@ import crypto from 'node:crypto';
 
 // Resolve only syntactically valid Postgres URLs. Never log the URL or its credentials.
 export function resolveDatabaseUrl(env=process.env){
-  const names=['DATABASE_URL','NEON_DATABASE_URL','POSTGRES_URL_NON_POOLING','POSTGRES_PRISMA_URL','POSTGRES_URL'];
+  const names=['SAY_MARVEL_DATABASE_URL','SAY_MARVEL_NEON_DATABASE_URL'];
   const invalid=[];
   for(const name of names){
     const raw=env[name];

@@ -84,7 +84,7 @@
       const alert=d.owner_notification==='provider-accepted';
       const fields=[['Website',d.business_url],['Timeline',d.timeline],['Budget',d.details?.budget],['Goal',d.desired_result],['Source',d.source_page],['Score',d.score],['Result',d.result_label],...Object.entries(d.details||{}).filter(([k])=>k!=='budget')];
       const details=fields.filter(([,v])=>v!=null&&v!=='').map(([k,v])=>`<dt>${esc(k.replaceAll('_',' '))}</dt><dd>${esc(typeof v==='object'?JSON.stringify(v):v)}</dd>`).join('');
-      const reply=/^[^\s@,;<>]+@[a-z0-9.-]+$/i.test(d.email||'')?`<a href="mailto:${esc(encodeURIComponent(d.email).replace('%40','@'))}?subject=Re%3A%20Your%20Oyeola%20enquiry">Reply by email</a>`:'';
+      const reply=/^[^\s@,;<>]+@[a-z0-9.-]+$/i.test(d.email||'')?`<a href="mailto:${esc(encodeURIComponent(d.email).replace('%40','@'))}?subject=Re%3A%20Your%20SAY MARVEL%20enquiry">Reply by email</a>`:'';
       return `<article class="content-card enquiry"><div><p>${esc(date)} · ${esc(d.service_type||d.type||'Enquiry')}</p>
         <h3>${name}</h3><p>${esc(d.email)}</p>
         <div class="brief">${esc(d.problem||i.excerpt)}</div>

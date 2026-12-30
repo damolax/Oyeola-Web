@@ -3,7 +3,7 @@ import { getSql, sha256, hashPassword, verifyPassword, newToken, bearer } from '
 // Only a pre-provisioned, still inactive account can request this first sign-in.
 // Never return the address or token, accept a destination URL, or mail a password.
 async function invite(sql,email){
-  if(!process.env.RESEND_API_KEY||!process.env.OYEOLA_FROM_EMAIL)throw Error('Unavailable');
+  if(!process.env.RESEND_API_KEY||!process.env.SAY_MARVEL_FROM_EMAIL)throw Error('Unavailable');
   const token=newToken();
   const digest='invite:'+sha256(token);
   const rows=await sql`update cms_admin_config set setup_hash=${digest}, updated_at=now()
@@ -12,13 +12,14 @@ async function invite(sql,email){
     returning auth_user_id`;
   if(!rows.length)return;
   try{
-    const link='https://www.oyeolaonline.com/admin#activate='+token;
+    const siteUrl=String(process.env.SAY_MARVEL_SITE_URL||'https://say-marvel.com').replace(/\/$/,'');
+    const link=siteUrl+'/admin#activate='+token;
     const response=await fetch('https://api.resend.com/emails',{
       method:'POST',signal:AbortSignal.timeout(10000),
       headers:{'Content-Type':'application/json',Authorization:'Bearer '+process.env.RESEND_API_KEY},
-      body:JSON.stringify({from:process.env.OYEOLA_FROM_EMAIL,to:[rows[0].auth_user_id],
-        subject:'Activate your Oyeola Online admin login',
-        text:'Open your private Oyeola Online portal to save your generated password and sign in. This link works once and expires in 24 hours. Do not forward it.\n\n'+link+'\n\nIf you did not request access, ignore this email.'})
+      body:JSON.stringify({from:process.env.SAY_MARVEL_FROM_EMAIL,to:[rows[0].auth_user_id],
+        subject:'Activate your SAY MARVEL admin login',
+        text:'Open your private SAY MARVEL portal to save your generated password and sign in. This link works once and expires in 24 hours. Do not forward it.\n\n'+link+'\n\nIf you did not request access, ignore this email.'})
     });
     if(!response.ok)throw Error('Delivery unavailable');
   }catch{

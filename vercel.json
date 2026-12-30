@@ -481,6 +481,31 @@
       "source": "/demo-nonprofit.html",
       "destination": "/showroom",
       "permanent": true
+    },
+    {
+      "source": "/case-studies/:path*",
+      "destination": "/work",
+      "permanent": false
+    },
+    {
+      "source": "/blog",
+      "destination": "/insights",
+      "permanent": false
+    },
+    {
+      "source": "/blog/:path*",
+      "destination": "/insights",
+      "permanent": false
+    },
+    {
+      "source": "/showroom/:path*",
+      "destination": "/services/travel-websites",
+      "permanent": false
+    },
+    {
+      "source": "/additional-portfolios/:path*",
+      "destination": "/services",
+      "permanent": false
     }
   ],
   "$schema": "https://openapi.vercel.sh/vercel.json",

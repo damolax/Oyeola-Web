@@ -2,7 +2,7 @@
   const forms = [...document.querySelectorAll('[data-lead-form]')];
   if (!forms.length) return;
 
-  const fallbackEmail = 'hello@oyeolaonline.com';
+  const fallbackEmail = '';
   const pageParams = new URLSearchParams(location.search);
   const contextFields = ['demo','result','source','service','project','request','utm_source','utm_medium','utm_campaign'];
   const serviceLabels = {'klaviyo':'Klaviyo Email Marketing','social-media-management':'Social Media Management','social-post-design':'Social Media Post Design','virtual-assistance':'Virtual Assistance','content-video':'Content & Video','digital-planners':'Digital Planner Design','automation':'Standalone Automation'};
@@ -40,6 +40,7 @@
   });
 
   const deliverByFormSubmit = async (data) => {
+    if (!fallbackEmail) throw new Error('Enquiry email fallback is not configured.');
     const response = await fetch(`https://formsubmit.co/ajax/${fallbackEmail}`, {
       method: 'POST',
       headers: {
@@ -47,7 +48,7 @@
         Accept: 'application/json'
       },
       body: JSON.stringify({
-        _subject: `Oyeola ${data.type || 'project'} enquiry from ${data.name || data.email}`,
+        _subject: `SAY MARVEL ${data.type || 'project'} enquiry from ${data.name || data.email}`,
         _template: 'table',
         _captcha: 'false',
         _replyto: data.email || '',
@@ -88,7 +89,7 @@
         const result = await response.json().catch(() => ({}));
         saved = response.ok && result.ok === true;
         notification = result.notification;
-        rejected = [400, 413, 429].includes(response.status);
+        rejected = [400, 413, 429, 500, 502, 503].includes(response.status);
         if (rejected) { if (status) { status.textContent = result.error || 'Please review your enquiry and try again.'; status.className = 'form-status error'; } return; }
       } catch (_) {
         saved = false;
@@ -99,14 +100,14 @@
       }
 
       if (status) {
-        status.textContent = notification === 'unconfirmed' ? 'Your enquiry was saved. Email notification could not be confirmed; you can also contact hello@oyeolaonline.com.' : (form.dataset.success || 'Thanks — your details were received.');
+        status.textContent = notification === 'unconfirmed' ? 'Your enquiry was saved. Email notification could not be confirmed; please try again later if you do not hear from us.' : (form.dataset.success || 'Thanks — your details were received.');
         status.className = 'form-status success';
       }
       form.querySelectorAll('[data-unlock]').forEach(el => el.hidden = false);
-      form.dispatchEvent(new CustomEvent('oyeola:lead-saved', { bubbles: true, detail: data }));
+      form.dispatchEvent(new CustomEvent('say-marvel:lead-saved', { bubbles: true, detail: data }));
       if (form.dataset.reset !== 'false') form.reset();
     } catch (error) {
-      const subject = encodeURIComponent(`Oyeola project enquiry from ${data.name || data.email || 'website visitor'}`);
+      const subject = encodeURIComponent(`SAY MARVEL project enquiry from ${data.name || data.email || 'website visitor'}`);
       const body = encodeURIComponent([
         `Name: ${data.name || ''}`,
         `Email: ${data.email || ''}`,
@@ -125,7 +126,7 @@
         data.desired_result || ''
       ].join('\n'));
       if (status) {
-        status.innerHTML = `Automatic delivery is unavailable. <a href="mailto:${fallbackEmail}?subject=${subject}&body=${body}">Send this enquiry by email instead</a>.`;
+        status.textContent = 'Automatic enquiry delivery is not configured yet. Please try again later.';
         status.className = 'form-status error';
       }
     } finally {

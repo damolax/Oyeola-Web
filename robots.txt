@@ -1,9 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /admin
 Disallow: /admin/
-Disallow: /api/
-
-Sitemap: https://www.oyeolaonline.com/sitemap.xml
-
-Sitemap: https://www.oyeolaonline.com/blog-sitemap.xml
+Sitemap: https://say-marvel.com/sitemap.xml

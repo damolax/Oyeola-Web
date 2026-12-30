@@ -6,7 +6,7 @@
   const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
   const path = location.pathname.toLowerCase();
   let savedTheme = null;
-  try { savedTheme = localStorage.getItem('oyeola-theme'); } catch (_) { /* storage may be unavailable */ }
+  try { savedTheme = localStorage.getItem('say-marvel-theme'); } catch (_) { /* storage may be unavailable */ }
   if (!['light','dark'].includes(savedTheme)) savedTheme = null;
   const systemLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
   let theme = savedTheme || (systemLight ? 'light' : 'dark');
@@ -21,7 +21,7 @@
     : (path.includes('/case-studies/') || path.includes('/industry-portfolios/')) || /\/work(?:\.html)?$/.test(path) || /\/project(?:\.html)?$/.test(path) ? 'work'
     : path.includes('demos') || path.includes('demo-') || path.includes('smart-match') || path.includes('configure') || path.includes('planner-demo') || path.includes('/showroom/') ? 'showroom'
     : path.includes('/services/') || path.includes('services') || path.includes('website') || path.includes('operations') || path.includes('digital-planners') ? 'services'
-    : path.includes('/blog') ? 'blog' : path.includes('about') ? 'about' : /\/contact(?:\.html)?\/?$/.test(path) ? 'contact' : '';
+    : path.includes('/blog') || path.includes('/insights') ? 'blog' : path.includes('about') ? 'about' : /\/contact(?:\.html)?\/?$/.test(path) ? 'contact' : '';
   document.documentElement.classList.add('site-ready');
 
   // Continuous four-word hero: text remains meaningful if JavaScript is unavailable.
@@ -49,17 +49,17 @@
   const robotsMeta = document.querySelector('meta[name="robots"]')?.content?.toLowerCase() || '';
   const currentPath = location.pathname.replace(/\.html$/,'').replace(/\/$/,'') || '/';
   const isDemoChild = currentPath.startsWith('/showroom/') && currentPath !== '/showroom';
-  if (currentPath !== '/' && !robotsMeta.includes('noindex') && !isDemoChild && !document.getElementById('oyeola-breadcrumb-schema')) {
+  if (currentPath !== '/' && !robotsMeta.includes('noindex') && !isDemoChild && !document.getElementById('say-marvel-breadcrumb-schema')) {
     const pageLabel = (document.querySelector('h1')?.textContent || document.title.split('|')[0] || 'Page').replace(/\s+/g,' ').trim();
-    const items = [{ '@type':'ListItem', position:1, name:'Oyeola Online', item:'https://oyeolaonline.com/' }];
+    const items = [{ '@type':'ListItem', position:1, name:'SAY MARVEL', item:'https://say-marvel.com/' }];
     if (currentPath.startsWith('/services/')) {
-      items.push({ '@type':'ListItem', position:2, name:'Services', item:'https://oyeolaonline.com/services' });
+      items.push({ '@type':'ListItem', position:2, name:'Services', item:'https://say-marvel.com/services' });
     } else if (currentPath.startsWith('/case-studies/')) {
-      items.push({ '@type':'ListItem', position:2, name:'Work', item:'https://oyeolaonline.com/work' });
+      items.push({ '@type':'ListItem', position:2, name:'Work', item:'https://say-marvel.com/work' });
     }
-    items.push({ '@type':'ListItem', position:items.length + 1, name:pageLabel, item:'https://oyeolaonline.com' + currentPath });
+    items.push({ '@type':'ListItem', position:items.length + 1, name:pageLabel, item:'https://say-marvel.com' + currentPath });
     const schema = document.createElement('script');
-    schema.id = 'oyeola-breadcrumb-schema';
+    schema.id = 'say-marvel-breadcrumb-schema';
     schema.type = 'application/ld+json';
     schema.textContent = JSON.stringify({ '@context':'https://schema.org', '@type':'BreadcrumbList', itemListElement:items });
     document.head.appendChild(schema);
@@ -72,9 +72,9 @@
     const brandMark = `<span class="brand-infinity" aria-hidden="true"><svg viewBox="0 0 128 72" role="presentation"><defs><linearGradient id="oyInfinityGradient" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#08c83d"/><stop offset=".52" stop-color="#20ef58"/><stop offset="1" stop-color="#a4ff4f"/></linearGradient></defs><path class="brand-infinity-base" pathLength="100" d="M9 37C9 20 28 12 42 27L64 50C78 65 101 59 101 36C101 16 79 10 65 26L43 50C29 65 9 58 9 37Z"/><path class="brand-infinity-flow" pathLength="100" d="M9 37C9 20 28 12 42 27L64 50C78 65 101 59 101 36C101 16 79 10 65 26L43 50C29 65 9 58 9 37Z"/></svg></span>`;
     header.outerHTML = `<header class="site-header studio-header">
       <div class="container studio-header-row">
-        <a class="studio-brand" href="${root}index.html" aria-label="Oyeola Online home">
+        <a class="studio-brand" href="${root}index.html" aria-label="SAY MARVEL home">
           ${brandMark}
-          <span class="studio-brand-type"><strong>OYEOLA</strong><small>ONLINE</small></span>
+          <span class="studio-brand-type"><strong>SAY MARVEL</strong><small>TRAVEL TECHNOLOGY</small></span>
         </a>
         <div class="studio-header-actions">
           <button class="theme-toggle" type="button" aria-label="Switch to ${theme==='light'?'dark':'light'} mode" title="Switch theme"><span data-theme-icon aria-hidden="true">${theme==='light'?'☀':'◐'}</span></button>
@@ -91,20 +91,20 @@
       <div class="studio-menu-panel" role="dialog" aria-modal="true" aria-label="Site menu">
         <div class="container studio-menu-inner">
           <div class="studio-menu-top">
-            <span>Explore Oyeola Online</span>
+            <span>Explore SAY MARVEL</span>
             <button class="studio-menu-close" type="button" aria-label="Close menu">Close <span aria-hidden="true">×</span></button>
           </div>
           <nav class="studio-menu-nav" aria-label="Primary navigation">
-            <a class="${active==='work'?'active':''}" href="${root}work.html"><span>01</span>My work</a>
-            <a class="${active==='showroom'?'active':''}" href="${root}showroom/index.html"><span>02</span>Website showroom</a>
+            <a class="${active==='work'?'active':''}" href="${root}services.html"><span>01</span>Our approach</a>
+            <a class="${active==='showroom'?'active':''}" href="${root}services.html"><span>02</span>Travel solutions</a>
             <a class="${active==='services'?'active':''}" href="${root}services.html"><span>03</span>Services</a>
-            <a class="${active==='blog'?'active':''}" href="${root}blog.html"><span>04</span>Insights</a>
+            <a class="${active==='blog'?'active':''}" href="${root}insights.html"><span>04</span>Insights</a>
             <a class="${active==='about'?'active':''}" href="${root}about.html"><span>05</span>About</a>
             <a class="${active==='contact'?'active':''}" href="${root}contact.html"><span>06</span>Contact</a>
           </nav>
           <div class="studio-menu-meta">
-            <div><small>Services</small><a href="${root}websites.html">Website design</a><a href="${root}services/ecommerce-website.html">Ecommerce websites</a><a href="${root}services/ai-automation.html">AI automation</a><a href="${root}services/product-films.html">Product films</a><a href="${root}additional-services.html">Additional services</a></div>
-            <div><small>Connect</small><a href="mailto:hello@oyeolaonline.com">Email</a><a href="https://www.instagram.com/oyeola3168/" target="_blank" rel="me noopener noreferrer">Instagram ↗</a><a href="https://www.linkedin.com/in/olalekan-oyekunle/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="${root}privacy.html">Privacy policy</a></div>
+            <div><small>Services</small><a href="${root}services/booking-systems.html">Booking system setup</a><a href="${root}services/ota-distribution.html">OTA distribution</a><a href="${root}services/ai-automation.html">Booking operations</a><a href="${root}services/product-films.html">Travel websites</a><a href="${root}services.html">Additional services</a></div>
+            <div><small>Connect</small><a href="${root}contact.html">Email</a><a href="/contact.html" target="_blank" rel="me noopener noreferrer">Instagram ↗</a><a href="/contact.html" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="${root}privacy.html">Privacy policy</a></div>
             <div class="studio-menu-cta"><small>Have a project?</small><a href="${root}contact.html">Let's build it <span aria-hidden="true">↗</span></a></div>
           </div>
         </div>
@@ -118,20 +118,20 @@
     icon.rel = 'icon';
     document.head.appendChild(icon);
   }
-  icon.href = `${root}assets/logos/favicon-96.png`;
+  icon.href = `${root}assets/logos/say-marvel-mark.svg`;
   icon.type = 'image/png';
   icon.sizes = '96x96';
 
   const footer = $('footer.footer');
   if (footer) {
-    footer.outerHTML = `<footer class="footer"><div class="container"><div class="footer-grid"><div><a class="footer-logo" href="${root}index.html"><img src="${root}assets/logos/logo-horizontal-dark.svg?v=20261018-footer1" alt="Oyeola Online — white lettering with green infinity mark"></a><p>Thoughtful websites. Better customer experiences.</p><div class="footer-socials"><a class="social-icon-link" href="https://www.instagram.com/oyeola3168/" target="_blank" rel="me noopener noreferrer" aria-label="Oyeola on Instagram">${instagramIcon}</a><a class="social-icon-link" href="https://www.linkedin.com/in/olalekan-oyekunle/" target="_blank" rel="noopener noreferrer" aria-label="Oyekunle Olalekan on LinkedIn">${linkedinIcon}</a></div></div><div><strong>Explore</strong><p><a href="${root}work.html">My work</a><br><a href="${root}showroom/index.html">Website showroom</a><br><a href="${root}about.html">About Oyeola Online</a><br><a href="${root}blog.html">Insights</a></p></div><div><strong>Services</strong><p><a href="${root}websites.html">Website design</a><br><a href="${root}services/ecommerce-website.html">Ecommerce websites</a><br><a href="${root}services/website-growth-setup.html">Website improvements</a><br><a href="${root}industries.html">Industries</a><br><a href="${root}platforms.html">Platforms</a><br><a href="${root}additional-services.html">Additional services</a></p></div><div><strong>Let's talk</strong><p><a href="${root}contact.html">Start a project</a><br><a href="mailto:hello@oyeolaonline.com">hello@oyeolaonline.com</a></p><a class="footer-privacy-link" href="${root}privacy.html">Privacy policy</a></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} Oyeola Online</span><span>Designed for clarity.</span></div></div></footer>`;
+    footer.outerHTML = `<footer class="footer"><div class="container"><div class="footer-grid"><div><a class="footer-logo" href="${root}index.html"><img src="${root}assets/logos/say-marvel-logo.svg?v=20261018-footer1" alt="SAY MARVEL — white lettering with violet infinity mark"></a><p>Travel technology, OTA distribution and booking operations support.</p></div><div><strong>Explore</strong><p><a href="${root}services.html">Our approach</a><br><a href="${root}services.html">Travel solutions</a><br><a href="${root}about.html">About SAY MARVEL</a><br><a href="${root}insights.html">Insights</a></p></div><div><strong>Services</strong><p><a href="${root}services/booking-systems.html">Booking system setup</a><br><a href="${root}services/ota-distribution.html">OTA distribution</a><br><a href="${root}services/booking-operations.html">Booking operations</a><br><a href="${root}services/travel-websites.html">Travel websites</a><br><a href="${root}services.html">Supported platforms</a><br><a href="${root}services.html">Additional services</a></p></div><div><strong>Let's talk</strong><p><a href="${root}contact.html">Start a project</a><br><a href="${root}contact.html">Use the contact form</a></p><a class="footer-privacy-link" href="${root}privacy.html">Privacy policy</a></div></div><div class="footer-bottom"><span>© ${new Date().getFullYear()} SAY MARVEL</span><span>Designed for clarity.</span></div></div></footer>`;
   }
 
   const themeToggle = $('.theme-toggle');
   const applyTheme = next => {
     theme = next;
     document.documentElement.dataset.theme = next;
-    try { localStorage.setItem('oyeola-theme', next); } catch (_) { /* session theme still works */ }
+    try { localStorage.setItem('say-marvel-theme', next); } catch (_) { /* session theme still works */ }
     const logo = $('[data-theme-logo]');
     if (logo) logo.src = root + 'assets/logos/' + (next === 'light' ? 'logo-horizontal-light.svg' : 'logo-horizontal-dark.svg');
     const toggle = $('.theme-toggle');
@@ -280,7 +280,7 @@
       if (state.area === 'website') {
         title = 'Start with a website experience.';
         copy = 'Explore my website work, then tell me what you want to improve.';
-        href = 'work.html';
+        href = 'services.html';
         label = 'See my work';
       } else if (state.area === 'operations') {
         title = 'Make your day-to-day work easier.';
@@ -295,7 +295,7 @@
       }
       result.innerHTML = `<p class="eyebrow">Recommended next step</p><h3>${title}</h3><p>${copy}</p><a class="btn small" href="${href}">${label}</a>`;
       result.classList.remove('hidden');
-      window.oyeolaTrack?.('start_here_recommendation', { area: state.area, outcome: state.outcome });
+      window.sayMarvelTrack?.('start_here_recommendation', { area: state.area, outcome: state.outcome });
     };
     $$('[data-choice]', finder).forEach(button => button.addEventListener('click', () => {
       const group = button.dataset.group;
@@ -324,7 +324,7 @@
         $(`[data-metric="${i}"]`, demo).textContent = view[(i - 1) * 2 + 1];
         $(`[data-label="${i}"]`, demo).textContent = view[(i - 1) * 2 + 2];
       }
-      window.oyeolaTrack?.('operations_demo_view', { view: button.dataset.demoView });
+      window.sayMarvelTrack?.('operations_demo_view', { view: button.dataset.demoView });
     }));
   }
 
@@ -520,14 +520,14 @@
     applyFilter();
   }
 
-  window.oyeolaTrack = window.oyeolaTrack || ((eventName, detail = {}) => {
-    window.dispatchEvent(new CustomEvent('oyeola:track', { detail: { eventName, ...detail } }));
+  window.sayMarvelTrack = window.sayMarvelTrack || ((eventName, detail = {}) => {
+    window.dispatchEvent(new CustomEvent('say-marvel:track', { detail: { eventName, ...detail } }));
   });
 
   $$('a[href],button').forEach(element => element.addEventListener('click', () => {
     const label = (element.textContent || '').trim().replace(/\s+/g, ' ').slice(0, 120);
     if (/check|start|enquir|planner|demo|case study|contact|build|project/i.test(label)) {
-      window.oyeolaTrack('conversion_click', { label, href: element.getAttribute('href') || '' });
+      window.sayMarvelTrack('conversion_click', { label, href: element.getAttribute('href') || '' });
     }
   }));
 
@@ -542,7 +542,7 @@
     }
     $$('.pp-back').forEach(a => {
       if (/all portfolio projects|all projects/i.test(a.textContent)) {
-        a.href = root + 'work.html?type=reference';
+        a.href = root + 'services.html?type=reference';
         a.textContent = '← All design references';
       }
     });
