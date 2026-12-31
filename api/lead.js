@@ -1,7 +1,9 @@
 import { getSql, logDatabaseError } from './_neon.js';
 import crypto from 'node:crypto';
 import { notifyOwner, persistOwnerNotification } from './_lead-notification.js';
-const allowedTypes=new Set(['contact','website-check','operations-check','planner-download','start-here']);
+const allowedTypes=new Set(['contact','website-check','operations-check','planner-download','start-here','smart-match-enquiry']);
+// Only quote requests go to the CRM; checks and downloads are not enquiries for a quote.
+const crmTypes=new Set(['contact','start-here','smart-match-enquiry']);
 const fallbackEmail='hello@oyeolaonline.com';
 const clean=(v,max=2000)=>String(v??'').trim().slice(0,max);
 const recentAttempts=new Map();
@@ -56,6 +58,16 @@ async function deliverByEmail(payload){
   const result=await response.json().catch(()=>null);
   if(!response.ok||!result||![true,'true'].includes(result.success)) throw new Error('FormSubmit fallback failed');
 }
+// Copy a quote request to the CRM (n8n). A failure here never affects the visitor's enquiry.
+async function sendToCrm(payload,receiptSent){
+  const url=process.env.CRM_WEBHOOK_URL||(process.env.VERCEL_ENV==='production'?'https://n8n.oyeolaonline.com/webhook/oyeola-enquiry':'');
+  if(!url||!crmTypes.has(payload.type))return;
+  const {details,score,result_label,created_at,...fields}=payload;
+  try{
+    const response=await fetch(url,{method:'POST',signal:AbortSignal.timeout(3000),headers:{'Content-Type':'application/json',...(process.env.CRM_WEBHOOK_SECRET?{'x-crm-secret':process.env.CRM_WEBHOOK_SECRET}:{})},body:JSON.stringify({...details,...fields,receipt_sent:receiptSent})});
+    if(!response.ok)console.warn('CRM copy not accepted: '+response.status);
+  }catch{console.warn('CRM copy unconfirmed')}
+}
 export default async function handler(req,res){
   if(req.method!=='POST') return res.status(405).json({error:'Method not allowed'});
   const body=req.body||{}; if(clean(body.company_fax,100)) return res.status(200).json({ok:true});
@@ -63,7 +75,7 @@ export default async function handler(req,res){
   if(isRateLimited(req))return res.status(429).json({error:'Too many requests. Please try again later.'});
   const type=clean(body.type,50),email=String(body.email??'').trim().toLowerCase();
   if(!allowedTypes.has(type)||!isMailbox(email)) return res.status(400).json({error:'Please provide a valid email and enquiry type.'});
-  const payload={type,name:singleLine(clean(body.name,160)),email,service_type:clean(body.service_type,120),business_url:clean(body.business_url,1000),problem:clean(body.problem,4000),desired_result:clean(body.desired_result,4000),timeline:clean(body.timeline,200),source_page:clean(body.source_page,500),score:body.score!=null && body.score!=="" && Number.isFinite(Number(body.score))?Number(body.score):null,result_label:clean(body.result_label,120),details:{...(body.details&&typeof body.details==='object'&&!Array.isArray(body.details)?body.details:{}),...Object.fromEntries(['demo','result','source','service','project','request','utm_source','utm_medium','utm_campaign','budget'].filter(key=>typeof body[key]==='string'&&body[key].trim()).map(key=>[key,clean(body[key],500)]))},created_at:new Date().toISOString()};
+  const payload={type,name:singleLine(clean(body.name,160)),email,service_type:clean(body.service_type,120),business_url:clean(body.business_url,1000),problem:clean(body.problem,4000),desired_result:clean(body.desired_result,4000),timeline:clean(body.timeline,200),source_page:clean(body.source_page,500),score:body.score!=null && body.score!=="" && Number.isFinite(Number(body.score))?Number(body.score):null,result_label:clean(body.result_label,120),details:{...(body.details&&typeof body.details==='object'&&!Array.isArray(body.details)?body.details:{}),...Object.fromEntries(['demo','result','source','service','project','request','utm_source','utm_medium','utm_campaign','budget','smart_match_summary'].filter(key=>typeof body[key]==='string'&&body[key].trim()).map(key=>[key,clean(body[key],500)]))},created_at:new Date().toISOString()};
   let capture='', savedSlug='', savedSql=null;
   try{
     const sql=getSql(),slug='lead-'+Date.now()+'-'+crypto.randomBytes(5).toString('hex');
@@ -76,7 +88,9 @@ export default async function handler(req,res){
   // Save is independent of notification. Never report an email as sent unless the provider accepts it.
   const receipt=type==='planner-download'
     ? 'Your requested planner sample is unlocked on the page.'
-    : 'Your enquiry has been received.';
+    : crmTypes.has(type)
+      ? 'Your enquiry has been received. You will get a written fixed quote with a breakdown within 12 hours.'
+      : 'Your enquiry has been received.';
   const note=ownerSummary(payload,capture);
   const resendConfigured=Boolean(process.env.RESEND_API_KEY&&process.env.OYEOLA_FROM_EMAIL);
   const notification=await notifyOwner({
@@ -91,10 +105,12 @@ export default async function handler(req,res){
     try{await persistOwnerNotification(savedSql,savedSlug,notification)}
     catch(error){logDatabaseError('Lead notification status update failed',error)}
   }
+  let receiptSent=false;
   if(resendConfigured){
-    try{await sendResendMail(email,'Oyeola received your enquiry','<div style="font-family:Arial,sans-serif;line-height:1.6"><h2>Thanks'+(payload.name?', '+safeHtml(payload.name):'')+'.</h2><p>'+safeHtml(receipt)+'</p><p>If you need to add anything, reply to this email.</p></div>',fallbackEmail)}
+    try{await sendResendMail(email,'Oyeola received your enquiry','<div style="font-family:Arial,sans-serif;line-height:1.6"><h2>Thanks'+(payload.name?', '+safeHtml(payload.name):'')+'.</h2><p>'+safeHtml(receipt)+'</p><p>If you need to add anything, reply to this email.</p></div>',fallbackEmail);receiptSent=true}
     catch{console.warn('Lead receipt notification unconfirmed')}
   }
+  await sendToCrm(payload,receiptSent);
 
   return res.status(200).json({ok:true,capture,notification});
 }
