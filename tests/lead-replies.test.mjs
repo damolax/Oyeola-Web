@@ -55,3 +55,23 @@ test('preserves fallback when owner delivery fails',async()=>{
   assert.match(sent[1][0],/^https:\/\/formsubmit\.co/);
   assert.equal(sent[2][1].reply_to,'hello@oyeolaonline.com');
 });
+test('copies quote requests to the CRM after the normal emails',async()=>{
+  process.env.CRM_WEBHOOK_URL='https://crm.example/webhook';
+  try{
+    for(const type of ['contact','start-here','smart-match-enquiry']){
+      const {sent,code}=await submit({type,smart_match_summary:'Needs bookings'});
+      assert.equal(code,200);
+      assert.equal(sent.length,3);
+      const [url,copy]=sent[2];
+      assert.equal(url,'https://crm.example/webhook');
+      assert.equal(copy.receipt_sent,true);
+      assert.equal(copy.email,visitor);
+      assert.equal(copy.budget,'Under $500');
+      assert.equal(copy.smart_match_summary,'Needs bookings');
+    }
+    for(const type of ['website-check','operations-check','planner-download']){
+      const {sent}=await submit({type});
+      assert.equal(sent.length,2);
+    }
+  }finally{delete process.env.CRM_WEBHOOK_URL}
+});
